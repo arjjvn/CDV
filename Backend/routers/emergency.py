@@ -201,19 +201,12 @@ async def report_emergency_endpoint(
     # Map urgency to platform severity
     if urgency_label in ("high", "urgent", "critical"):
         severity = "Urgent"
-        task_urgency = "Urgent"
-        required_vols = 3
     elif urgency_label == "low":
         severity = "Low"
-        task_urgency = "Active"
-        required_vols = 1
     else:
         severity = "Medium"
-        task_urgency = "Active"
-        required_vols = 2
 
     clean_disaster_type = disaster_label.capitalize() if disaster_label != "Unknown" else "Emergency"
-    clean_skill = skill_label if skill_label != "Unknown" else "General Relief"
 
     location_str = ", ".join(filter(None, [place, district])) or "Kerala"
 
@@ -231,12 +224,14 @@ async def report_emergency_endpoint(
             place, district
         )
 
-    # 2. Create Disaster Record
+    # 2. Create Disaster Record (Incident Alert for Coordinator to review and dispatch tasks)
     disaster_title = f"{clean_disaster_type} Alert at {location_str}"
+    full_description = f"{text}\n(Reported by: {contact_name or 'Citizen'}, Phone: {contact_phone or 'N/A'})" if (contact_name or contact_phone) else text
+
     new_disaster = Disaster(
         title=disaster_title[:150],
         disaster_type=clean_disaster_type[:100],
-        description=text,
+        description=full_description,
         district=district,
         place=place,
         severity=severity,
@@ -253,47 +248,6 @@ async def report_emergency_endpoint(
         logger.error("Failed to save disaster record: %s", exc)
         raise HTTPException(status_code=500, detail="Database failure creating disaster record.")
 
-    # 3. Create Corresponding Task with predicted need
-    task_title = f"Dispatch: {clean_skill} Support ({clean_disaster_type})"
-    new_task = Task(
-        disaster_id=new_disaster.id,
-        title=task_title[:150],
-        description=f"{text}\n(Contact: {contact_name or 'N/A'}, Phone: {contact_phone or 'N/A'})" if (contact_name or contact_phone) else text,
-        location=location_str[:150],
-        urgency=task_urgency,
-        status="active",
-        skills_required=clean_skill,
-        required_volunteer_count=required_vols,
-        created_by=coordinator_id,
-    )
-    db.add(new_task)
-
-    try:
-        db.commit()
-        db.refresh(new_task)
-    except Exception as exc:
-        db.rollback()
-        logger.error("Failed to save task record: %s", exc)
-        raise HTTPException(status_code=500, detail="Database failure creating response task.")
-
-    # 4. Trigger Volunteer Matching via ML model
-    matched_volunteers = []
-    try:
-        volunteers = (
-            db.query(User)
-            .filter(User.role == "volunteer", User.is_approved.is_(True))
-            .all()
-        )
-        match_result = await find_volunteer_matches(
-            task=new_task,
-            volunteers=volunteers,
-            city=place or district,
-            top_n=5,
-        )
-        matched_volunteers = match_result.get("matches", [])
-    except Exception as exc:
-        logger.warning("Automated volunteer matching non-critical warning: %s", exc)
-
     coordinator_info = None
     if coordinator:
         coordinator_name = f"{coordinator.first_name or ''} {coordinator.last_name or ''}".strip() or coordinator.username
@@ -308,18 +262,10 @@ async def report_emergency_endpoint(
 
     return {
         "success": True,
-        "message": f"Emergency alert registered and dispatched to Coordinator for {place or district or 'Kerala'}.",
+        "message": f"Emergency alert registered and forwarded to Coordinator for {place or district or 'Kerala'}.",
         "coordinator": coordinator_info,
         "disaster_id": new_disaster.id,
-        "task_id": new_task.id,
         "location": location_str,
-        "task": {
-            "id": new_task.id,
-            "title": new_task.title,
-            "urgency": new_task.urgency,
-            "skills_required": new_task.skills_required,
-            "required_volunteers": new_task.required_volunteer_count,
-        },
         "disaster": {
             "id": new_disaster.id,
             "title": new_disaster.title,
@@ -335,8 +281,6 @@ async def report_emergency_endpoint(
             "skill_conf": analysis.get("skill_conf"),
             "is_emergency": analysis.get("is_emergency"),
         },
-        "matched_volunteers": matched_volunteers,
-        "matched_count": len(matched_volunteers),
     }
 
 

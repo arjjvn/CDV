@@ -149,14 +149,21 @@
         const mobileMenu = document.getElementById("mobile-menu");
         if (!hamburger || !mobileMenu) return;
 
-        hamburger.addEventListener("click", function () {
-            mobileMenu.classList.toggle("open");
+        hamburger.addEventListener("click", function (e) {
+            e.stopPropagation();
+            mobileMenu.classList.toggle("hidden");
         });
 
         mobileMenu.querySelectorAll("a").forEach(function (link) {
             link.addEventListener("click", function () {
-                mobileMenu.classList.remove("open");
+                mobileMenu.classList.add("hidden");
             });
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                mobileMenu.classList.add("hidden");
+            }
         });
     }
 
@@ -738,10 +745,51 @@
     window.openNewTaskModal = function () {
         const modal = document.getElementById('newTaskModal');
         if (modal) {
+            const form = modal.querySelector('form');
+            if (form) form.reset();
+            const disasterInput = document.getElementById('taskDisasterId');
+            if (disasterInput) disasterInput.value = '';
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.classList.add('overflow-hidden');
             const titleInput = modal.querySelector('input[name="title"]');
+            if (titleInput) setTimeout(() => titleInput.focus(), 100);
+        }
+    };
+
+    window.openNewTaskModalForDisaster = function (disasterId, title, location, severity) {
+        const modal = document.getElementById('newTaskModal');
+        if (modal) {
+            const form = modal.querySelector('form');
+            if (form) form.reset();
+
+            const disasterInput = document.getElementById('taskDisasterId');
+            if (disasterInput) disasterInput.value = disasterId || '';
+
+            const titleInput = document.getElementById('taskTitleInput') || modal.querySelector('input[name="title"]');
+            if (titleInput) {
+                titleInput.value = title ? `Dispatch: ${title}` : '';
+            }
+
+            const locInput = document.getElementById('taskLocationInput') || modal.querySelector('input[name="location"]');
+            if (locInput) {
+                locInput.value = location || '';
+            }
+
+            const urgencySelect = document.getElementById('taskUrgencySelect') || modal.querySelector('select[name="urgency"]');
+            if (urgencySelect && severity) {
+                const s = String(severity).toLowerCase();
+                if (s.includes('urgent') || s.includes('high')) {
+                    urgencySelect.value = 'Urgent';
+                } else {
+                    urgencySelect.value = 'Active';
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
             if (titleInput) setTimeout(() => titleInput.focus(), 100);
         }
     };

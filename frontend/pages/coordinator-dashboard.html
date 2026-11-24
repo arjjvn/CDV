@@ -360,6 +360,18 @@
                                                         </form>
                                                     </div>
                                                 </div>
+                                            {% else %}
+                                                <div class="border border-dashed border-gray-300 bg-gray-50/70 rounded-lg p-3 text-xs mb-3 flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <span class="text-gray-600 font-semibold block">No response task dispatched</span>
+                                                        <span class="text-[10px] text-gray-400">Review incident and create deployment task</span>
+                                                    </div>
+                                                    <button type="button"
+                                                            onclick="openNewTaskModalForDisaster('{{ disaster.id }}', '{{ disaster.title|replace('\'', '\\\'') }}', '{{ ((disaster.place or '') + (', ' + disaster.district if disaster.district else ''))|replace('\'', '\\\'') }}', '{{ disaster.severity }}')"
+                                                            class="btn-ripple btn-curved bg-brand-navy hover:bg-[#152e59] text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition shadow-xs shrink-0 flex items-center gap-1">
+                                                        + Create Task
+                                                    </button>
+                                                </div>
                                             {% endif %}
                                     </div>
 
@@ -948,19 +960,20 @@
                 </div>
                 <button type="button" onclick="closeNewTaskModal()" class="text-gray-400 hover:text-white text-2xl font-bold transition">&times;</button>
             </div>
-            <form action="/coordinator/tasks/create" method="post" class="p-6 space-y-4">
+            <form id="createTaskForm" action="/coordinator/tasks/create" method="post" class="p-6 space-y-4">
+                <input type="hidden" name="disaster_id" id="taskDisasterId" value="">
                 <div>
                     <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Task Title *</label>
-                    <input type="text" name="title" required placeholder="e.g. Emergency Sandbagging & Triage" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
+                    <input type="text" name="title" id="taskTitleInput" required placeholder="e.g. Emergency Sandbagging & Triage" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Location / Sector *</label>
-                    <input type="text" name="location" required placeholder="e.g. Chengannur Town Relief Center" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
+                    <input type="text" name="location" id="taskLocationInput" required placeholder="e.g. Chengannur Town Relief Center" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Urgency Level</label>
-                        <select name="urgency" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
+                        <select name="urgency" id="taskUrgencySelect" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
                             <option value="Urgent">Urgent (Immediate)</option>
                             <option value="Active" selected>Active (Normal)</option>
                             <option value="Pending">Pending (Standby)</option>
@@ -968,12 +981,12 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Required Volunteers</label>
-                        <input type="number" name="required_volunteer_count" value="2" min="1" max="50" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
+                        <input type="number" name="required_volunteer_count" id="taskVolunteersInput" value="2" min="1" max="50" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Required Skill *</label>
-                    <select name="skills_required" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
+                    <select name="skills_required" id="taskSkillSelect" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
                         <option value="" disabled selected>Select Primary Skill</option>
                         <option value="Medical">Medical (First Aid, CPR, Triage, Clinical Support)</option>
                         <option value="Rescue">Rescue (Search & Rescue, Water Safety, Evacuation)</option>
@@ -984,7 +997,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Deployment Instructions</label>
-                    <textarea name="description" rows="3" placeholder="Brief deployment instructions..." class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy resize-none"></textarea>
+                    <textarea name="description" id="taskDescInput" rows="3" placeholder="Brief deployment instructions..." class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy resize-none"></textarea>
                 </div>
                 <div class="flex justify-end gap-3 pt-3 border-t border-gray-200">
                     <button type="button" onclick="closeNewTaskModal()" class="btn-curved px-4 py-2 border border-gray-300 text-xs font-bold text-gray-700 hover:bg-gray-100 transition">Cancel</button>
@@ -1065,7 +1078,7 @@
     <footer class="bg-brand-navy text-gray-300 py-12 border-t border-white/10 mt-auto reveal">
         <div class="max-w-[1600px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
             <div>
-                <span class="font-display font-bold text-2xl text-white block mb-3">CDVH<span class="text-brand-red">.</span></span>
+                <a href="/" aria-label="CDVH Home" class="inline-block group"><span class="font-display font-bold text-2xl text-white block mb-3 group-hover:text-brand-red transition">CDVH<span class="text-brand-red">.</span></span></a>
                 <p class="text-gray-400 text-xs leading-relaxed">Community Disaster Volunteer Hub. Integrated platform for rapid emergency response coordination across Kerala.</p>
             </div>
             <div>
@@ -1113,13 +1126,6 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    {% if chat_history %}
-                    <form action="/chat/clear" method="post" class="inline m-0">
-                        <button type="submit" title="Clear chat history" class="text-xs text-gray-300 hover:text-white px-2 py-1 bg-white/10 rounded-md transition">
-                            Clear
-                        </button>
-                    </form>
-                    {% endif %}
                     <button id="chatCloseButton" type="button" class="text-gray-300 hover:text-white transition" aria-label="Close chat">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
@@ -1129,19 +1135,6 @@
                 <div class="bg-white p-3 rounded-lg border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-sm">
                     Hello {{ user.first_name or 'Coordinator' }}! I am your CDVH Assistant. Ask about disaster SOPs, triage protocols, or evacuation guidelines.
                 </div>
-                {% if chat_history %}
-                    {% for msg in chat_history %}
-                        {% if msg.sender == 'user' %}
-                            <div class="bg-brand-navy text-white p-3 rounded-lg text-sm self-end max-w-[85%] shadow-sm">
-                                {{ msg.text }}
-                            </div>
-                        {% else %}
-                            <div class="bg-white p-3 rounded-lg border border-gray-200 text-sm text-gray-800 self-start max-w-[85%] shadow-sm leading-relaxed whitespace-pre-wrap bot-markdown">
-                                {{ msg.text | render_markdown | safe }}
-                            </div>
-                        {% endif %}
-                    {% endfor %}
-                {% endif %}
             </div>
             <form id="chatForm" method="POST" action="/chat#chatWindow" class="p-3 bg-white border-t border-gray-200 flex gap-2">
                 <input type="text" name="question" id="chatInput" placeholder="Ask about guidelines..." required autocomplete="off" class="flex-1 px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">

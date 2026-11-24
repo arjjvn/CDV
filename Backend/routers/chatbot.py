@@ -1,37 +1,51 @@
-from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+import logging
+from typing import Optional
+from fastapi import APIRouter, Form, Request
+from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.concurrency import run_in_threadpool
-import json
-from urllib.parse import quote, unquote
 
 from RAG.retrieval import rag
-router = APIRouter(prefix="/chatbot", tags=["chatbot"])
 
-class ChatRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=1000)
+logger = logging.getLogger(__name__)
+router = APIRouter(tags=["Chatbot"])
 
 
 @router.post("/chat")
-async def chat(payload: ChatRequest, request: Request):
-    question = payload.question.strip()
-    if not question:
-        raise HTTPException(status_code=400, detail="Question cannot be empty.")
-    try:
-        answer = await run_in_threadpool(rag, question)
+@router.post("/chatbot/chat")
+async def chat_endpoint(
+    request: Request,
+    question: Optional[str] = Form(None)
+):
+    """
+    Real-time AI Chatbot for official disaster guidelines.
+    Optimized: No cookie storage or session history persistence.
+    """
+    clean_q = (question or "").strip()
 
-        raw_history = request.cookies.get("cdvh_chat_history")
+    if not clean_q:
         try:
-            chat_history = json.loads(unquote(raw_history)) if raw_history else []
+            body = await request.json()
+            clean_q = (body.get("question") or body.get("message") or "").strip()
         except Exception:
-            chat_history = []
+            pass
 
-        chat_history.append({"sender": "user", "text": question})
-        chat_history.append({"sender": "bot", "text": answer})
-        chat_history = chat_history[-10:]
+    if not clean_q:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "answer": "Please ask a question."}
+        )
 
-        res = JSONResponse(content={"success": True, "answer": answer, "history": chat_history})
-        res.set_cookie(key="cdvh_chat_history", value=quote(json.dumps(chat_history)), max_age=86400, path="/")
-        return res
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    try:
+        bot_answer = await run_in_threadpool(rag, clean_q)
+    except Exception as exc:
+        logger.error("RAG retrieval error: %s", exc)
+        bot_answer = "I am currently unable to retrieve specific disaster guidelines. Please contact the 112 Emergency Hotline for immediate relief."
+
+    is_html_browser = "text/html" in request.headers.get("accept", "") and "application/json" not in request.headers.get("accept", "") and "application/json" not in request.headers.get("content-type", "")
+
+    if is_html_browser:
+        referer = request.headers.get("referer") or "/"
+        clean_target = referer.split("#")[0]
+        return RedirectResponse(url=f"{clean_target}#chatWindow", status_code=303)
+
+    return JSONResponse(content={"success": True, "answer": bot_answer})

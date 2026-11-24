@@ -11,9 +11,6 @@ from starlette.concurrency import run_in_threadpool
 
 logger = logging.getLogger(__name__)
 
-# ----------------------------------------------------------------------
-# PATH CONFIGURATION
-# ----------------------------------------------------------------------
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = PROJECT_DIR / "ML and DL"
@@ -21,11 +18,6 @@ DL_MODEL_PATH = MODEL_DIR / "dl_urgency_model.joblib"
 FIELDS = ["skill", "urgency", "disaster"]
 
 _BUNDLE = None
-
-
-# ----------------------------------------------------------------------
-# MODEL LOADER
-# ----------------------------------------------------------------------
 
 def load_dl_model():
     """Load the trained multi-head neural network bundle."""
@@ -40,10 +32,6 @@ def load_dl_model():
     logger.info("Deep Learning Urgency Model loaded successfully from %s", DL_MODEL_PATH)
     return _BUNDLE
 
-
-# ----------------------------------------------------------------------
-# SYNCHRONOUS INFERENCE
-# ----------------------------------------------------------------------
 
 def understand_message_sync(text: str) -> dict:
     """
@@ -97,11 +85,8 @@ def understand_message_sync(text: str) -> dict:
     result["is_emergency"] = is_high_urgency or (has_recognized_disaster and has_recognized_skill)
     return result
 
-
-# ----------------------------------------------------------------------
-# ASYNCHRONOUS PUBLIC INTERFACE
-# ----------------------------------------------------------------------
-
 async def analyze_emergency_message(text: str) -> dict:
     """Asynchronous wrapper for threadpool execution."""
     return await run_in_threadpool(understand_message_sync, text)
+
+

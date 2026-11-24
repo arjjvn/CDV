@@ -791,44 +791,26 @@
 
                                     <td class="px-6 py-4">
 
-                                        {% if account.role == 'coordinator'
-                                              and not account.is_approved %}
+                                        <div class="flex items-center gap-2">
+                                            {% if account.role == 'coordinator' and not account.is_approved %}
+                                                <form method="POST" action="/admin/users/{{ account.id }}/approve" onsubmit="return confirm('Approve coordinator {{ account.first_name or account.username }}?');">
+                                                    <button type="submit" class="bg-green-700 hover:bg-green-800 text-white px-2.5 py-1.5 rounded text-xs font-semibold whitespace-nowrap">
+                                                        ✓ Approve
+                                                    </button>
+                                                </form>
+                                            {% endif %}
 
-                                            <form method="post"
-                                                  action="/admin/users/{{ account.id }}/approve"
-                                                  onsubmit="return confirm('Approve this coordinator account?');">
-
-                                                <button type="submit"
-                                                        class="bg-green-700
-                                                               hover:bg-green-800
-                                                               text-white px-3 py-2
-                                                               rounded text-xs
-                                                               font-semibold">
-                                                    Approve
-                                                </button>
-
-                                            </form>
-
-                                        {% elif account.role == 'coordinator' %}
-
-                                            <span class="text-green-700
-                                                         text-xs font-semibold">
-                                                Approved
-                                            </span>
-
-                                        {% elif account.role == 'volunteer' %}
-
-                                            <span class="text-gray-500 text-xs">
-                                                No approval required
-                                            </span>
-
-                                        {% else %}
-
-                                            <span class="text-gray-500 text-xs">
-                                                Administrator
-                                            </span>
-
-                                        {% endif %}
+                                            {% if account.id != user.id %}
+                                                <form method="POST" action="/admin/users/{{ account.id }}/delete" onsubmit="return confirm('Permanently delete account for {{ account.first_name or account.username }} ({{ account.email }})?');">
+                                                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition" title="Delete Account">
+                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            {% else %}
+                                                <span class="text-xs text-gray-400 italic">You</span>
+                                            {% endif %}
+                                        </div>
 
                                     </td>
 
@@ -1019,9 +1001,11 @@
 
         <div class="max-w-[1600px] mx-auto px-6 lg:px-16">
 
-            <span class="font-display font-bold text-2xl text-white">
-                CDVH<span class="text-brand-red">.</span>
-            </span>
+            <a href="/" aria-label="CDVH Home" class="inline-block group">
+                <span class="font-display font-bold text-2xl text-white group-hover:text-brand-red transition">
+                    CDVH<span class="text-brand-red">.</span>
+                </span>
+            </a>
 
             <p class="text-gray-400 text-sm mt-3">
                 Community Disaster Volunteer Hub.
@@ -1137,38 +1121,17 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    {% if chat_history %}
-                    <form action="/chat/clear" method="post" class="inline m-0">
-                        <button type="submit" title="Clear chat history" class="text-xs text-gray-300 hover:text-white px-2 py-1 rounded bg-white/10 transition">
-                            Clear
-                        </button>
-                    </form>
-                    {% endif %}
                     <button id="chatCloseButton" type="button" class="text-gray-300 hover:text-white transition" aria-label="Close chat">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
             </div>
 
-            <!-- Chat Messages Container (Jinja Server-Side Rendered) -->
+            <!-- Chat Messages Container -->
             <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3">
                 <div class="bg-white p-3 rounded-lg rounded-tl-none border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-sm">
                     Hello Administrator{% if user and user.first_name %} {{ user.first_name }}{% endif %}! I am your CDVH AI Assistant. Ask about disaster safety guidelines, relief camps, evacuation protocols, or system administrative SOPs.
                 </div>
-
-                {% if chat_history %}
-                    {% for msg in chat_history %}
-                        {% if msg.sender == 'user' %}
-                            <div class="bg-brand-navy text-white p-3 rounded-lg rounded-tr-none text-sm self-end max-w-[85%] shadow-sm">
-                                {{ msg.text }}
-                            </div>
-                        {% else %}
-                            <div class="bg-white p-3 rounded-lg rounded-tl-none border border-gray-200 text-sm text-gray-800 self-start max-w-[85%] shadow-sm leading-relaxed whitespace-pre-wrap bot-markdown">
-                                {{ msg.text | render_markdown | safe }}
-                            </div>
-                        {% endif %}
-                    {% endfor %}
-                {% endif %}
             </div>
 
             <!-- Chat Form (Submits via Backend POST or AJAX) -->
