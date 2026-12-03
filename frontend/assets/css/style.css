@@ -258,23 +258,25 @@ header.nav-scrolled {
     height: min(76vh, 720px) !important;
     min-height: 400px !important;
     max-height: 85vh !important;
-    border: 1px solid #dce4ee !important;
-    border-radius: 18px !important;
-    background: #ffffff !important;
-    box-shadow: 0 20px 60px rgba(11, 27, 54, 0.22) !important;
+    border: 1px solid rgba(17, 17, 17, 0.1) !important;
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 20px 60px rgba(17, 17, 17, 0.18) !important;
 }
 
-/* Header */
+/* Chat header */
 #chatWindow > div:first-child {
     min-height: 76px;
     padding: 15px 18px !important;
-    background: #0b1b36 !important;
+    background: #111111 !important;
     border-bottom: 3px solid #e62429;
 }
 
 /* Message area */
 #chatMessages {
-    background: #f4f7fb !important;
+    background: #fafafa !important;
     padding: 16px !important;
     gap: 12px !important;
     scroll-behavior: smooth;
@@ -288,12 +290,12 @@ header.nav-scrolled {
     font-size: 14px !important;
     line-height: 1.55 !important;
     overflow-wrap: anywhere;
-    box-shadow: 0 2px 5px rgba(11, 27, 54, 0.04);
+    box-shadow: 0 2px 5px rgba(17, 17, 17, 0.04);
 }
 
 /* User messages */
 #chatMessages > .self-end {
-    background: #0b1b36 !important;
+    background: #111111 !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 14px 14px 4px 14px !important;
@@ -489,18 +491,144 @@ header.nav-scrolled {
 }
 
 /* ======================================================================
-   CDVH | Global Decorated Background Overlay (Visible & Atmospheric)
-   Applied across all pages with enhanced opacity
+   CDVH | Editorial Black, White, Red Design System & Native Dialog Rules
    ====================================================================== */
 .site-bg-overlay {
-    position: fixed;
-    inset: 0;
-    background-image: url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1920&q=80');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0.10;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    z-index: 0;
+    display: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll lock & backdrop */
+dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(92vw, 34rem);
+    width: 100%;
+}
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(17, 17, 17, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* Accessible high-contrast focus ring */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid #e62429;
+    outline-offset: 2px;
+}
+
+/* Responsive accessible table wrapper */
+.table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    scrollbar-gutter: stable;
+}
+
+.bg-blush {
+    background: radial-gradient(circle at 15% 20%, rgba(230, 36, 41, 0.055), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(17, 17, 17, 0.035), transparent 45%),
+                #fdf5f5;
+}
+
+.text-ink {
+    color: #111111;
+}
+
+.bg-ink {
+    background-color: #111111;
+}
+
+/* Minimalist Frosted Glass Chrome & Panels */
+.glass-header {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+}
+
+.glass-dark {
+    background: rgba(17, 17, 17, 0.52);
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ======================================================================
+   Minimalist Bento Card Curves, Alignment & Frosted Glass Elevation
+   ====================================================================== */
+.bento-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 20px -6px rgba(17, 17, 17, 0.06);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bento-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 32px -10px rgba(17, 17, 17, 0.10);
+    border-color: rgba(17, 17, 17, 0.11);
+}
+
+.bento-surface {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 20px -6px rgba(17, 17, 17, 0.06);
+}
+
+.bento-tile {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 14px;
+}
+
+/* Connected Chevron Timeline Bar */
+.chevron-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+@media (max-width: 767px) {
+    .chevron-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 768px) {
+    .chevron-step {
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%);
+    }
+    .chevron-step:first-child {
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+        border-top-left-radius: 9999px;
+        border-bottom-left-radius: 9999px;
+    }
+    .chevron-step:last-child {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%);
+        border-top-right-radius: 9999px;
+        border-bottom-right-radius: 9999px;
+    }
 }

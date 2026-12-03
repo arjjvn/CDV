@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b1b36">
+    <meta name="theme-color" content="#111111">
     <title>CDVH | Volunteer Dashboard</title>
 
     <!-- Anti-Cache & Back-Button Logout Protection -->
@@ -11,7 +11,6 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <script>
-        // Immediately kick user to login if navigating back to protected page after logout
         window.addEventListener("pageshow", function (event) {
             var navEntries = (window.performance && window.performance.getEntriesByType) ? window.performance.getEntriesByType("navigation") : [];
             var isBackForward = (navEntries.length > 0 && navEntries[0].type === "back_forward") ||
@@ -25,7 +24,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
 
     <!-- Tailwind CSS -->
@@ -40,20 +39,17 @@
                     },
                     colors: {
                         brand: {
-                            navy: "#0b1b36",
+                            navy: "#111111",
+                            ink: "#111111",
                             red: "#e62429",
-                            blue: "#2a7bbd",
-                            dark: "#1a1a1a",
+                            blue: "#111111",
+                            dark: "#111111",
                             yellow: "#f0c040",
-                            beige: "#f8f5f0",
-                            textDark: "#1a1a1a",
+                            blush: "#fdf5f5",
+                            beige: "#fdf5f5",
+                            textDark: "#111111",
                             textMuted: "#6b7280"
                         }
-                    },
-                    boxShadow: {
-                        soft: "0 10px 40px -10px rgba(0,0,0,0.08)",
-                        card: "0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03)",
-                        float: "0 10px 40px -10px rgba(0,0,0,0.15)"
                     }
                 }
             }
@@ -63,1286 +59,985 @@
     <link rel="stylesheet" href="/assets/css/volunteer.css">
 
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            min-height: 100vh;
-        }
-
-        .btn-ripple {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-ripple::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 255, 255, 0.18);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s ease;
-            pointer-events: none;
-        }
-
-        .btn-ripple:hover::after {
-            transform: scaleX(1);
-        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { min-height: 100vh; background-color: #ffffff; color: #111111; }
 
         .profile-label {
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             color: #6b7280;
-            margin-bottom: 0.375rem;
+            margin-bottom: 0.35rem;
         }
-
         .profile-value {
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            color: #0b1b36;
+            color: #111111;
             overflow-wrap: anywhere;
         }
-
         .profile-card {
             min-width: 0;
             overflow-wrap: anywhere;
         }
-
         .skill-tag {
             display: inline-flex;
             align-items: center;
-            border-radius: 4px;
-            background: #0b1b36;
-            color: white;
-            padding: 6px 12px;
+            border-radius: 9999px;
+            background: #111111;
+            color: #ffffff;
+            padding: 6px 14px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
-        #chatMessages {
-            overflow-wrap: anywhere;
+        /* ===== Deployments (Editorial Black / White / Red) ===== */
+        .dp { --ink: #111111; --red: #e62429; --ease: cubic-bezier(.22,1,.36,1); }
+        .dp [hidden] { display: none !important; }
+        .dp-tabs { display: none; }
+        .dp-js .dp-tabs {
+            display: flex;
+            position: relative;
+            gap: 1.5rem;
+            padding: 0 0 0.1rem;
+            margin-bottom: 1.75rem;
+            width: max-content;
+            max-width: 100%;
+            overflow-x: auto;
+            border-bottom: 1px solid #e5e7eb;
         }
-
+        .dp-pill {
+            position: absolute;
+            bottom: 0;
+            top: auto;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e62429;
+            border-radius: 2px;
+            transition: transform 0.35s var(--ease), width 0.35s var(--ease);
+        }
+        .dp-tab {
+            position: relative;
+            z-index: 1;
+            padding: 0.55rem 0.2rem 0.75rem;
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            white-space: nowrap;
+            transition: color 0.25s;
+        }
+        .dp-tab b {
+            margin-left: 0.4rem;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+        .dp-tab[aria-pressed=true] { color: #111111; }
+        .dp-tab[aria-pressed=true] b { background: #111111; color: #ffffff; }
+        .dp-list { display: grid; gap: 1.25rem; }
+        .dp-card {
+            --c: #d1d5db;
+            position: relative;
+            display: block;
+            padding: 1.5rem 1.5rem 1.5rem 1.85rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(14px) saturate(130%);
+            -webkit-backdrop-filter: blur(14px) saturate(130%);
+            border: 1px solid rgba(17, 17, 17, 0.06);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 20px -6px rgba(17, 17, 17, 0.06);
+            transition: transform 0.24s var(--ease), box-shadow 0.24s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .dp-pending { --c: #e62429; }
+        .dp-accepted { --c: #111111; }
+        .dp-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 4px;
+            border-radius: 20px 0 0 20px;
+            background: var(--c);
+        }
+        .dp-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 32px -10px rgba(17, 17, 17, 0.10);
+            border-color: rgba(17, 17, 17, 0.11);
+        }
+        .dp-rejected { background: #fafafa; opacity: 0.88; }
+        .dp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+        .dp-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.65rem; }
+        .dp-badge {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+        }
+        .dp-navy { background: #111111; color: #ffffff; }
+        .dp-urgent { background: #e62429; color: #ffffff; }
+        .dp-green { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .dp-amber { background: #fdf5f5; color: #e62429; border: 1px solid #fecaca; }
+        .dp-grey { background: #f3f4f6; color: #4b5563; }
+        .dp-title { font: 700 1.3rem/1.25 Oswald, sans-serif; color: #111111; text-transform: uppercase; }
+        .dp-loc { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.4rem; font-size: 12px; color: #6b7280; }
+        .dp-loc svg { color: #e62429; flex: none; }
+        .dp-loc strong { color: #111111; }
+        .dp-ring {
+            --p: 0;
+            position: relative;
+            flex: none;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            cursor: help;
+            background: conic-gradient(#e62429 calc(var(--p) * 1%), #e5e7eb 0);
+        }
+        .dp-ring::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+        .dp-pct { position: relative; font: 700 12px/1 Oswald, sans-serif; color: #111111; }
+        .dp-tip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            right: 0;
+            white-space: nowrap;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            background: #111111;
+            color: #ffffff;
+            font: 500 11px/1 Inter, sans-serif;
+            font-style: normal;
+            opacity: 0;
+            transform: translateY(4px);
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.25s var(--ease);
+            z-index: 2;
+        }
+        .dp-ring:hover .dp-tip, .dp-ring:focus-visible .dp-tip { opacity: 1; transform: none; }
+        .dp-desc { margin: 1rem 0 0.85rem; font-size: 14px; line-height: 1.65; color: #374151; white-space: pre-wrap; max-width: 72ch; }
+        .dp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 12px; color: #4b5563; }
+        .dp-k { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #6b7280; }
+        .dp-meta .dp-k { color: #111111; font-size: 12px; text-transform: none; letter-spacing: 0; }
+        .dp-chip { padding: 0.25rem 0.7rem; border-radius: 9999px; background: #fdf5f5; color: #111111; border: 1px solid #fecaca; font-weight: 600; }
+        .dp-by { margin-left: auto; }
+        .dp-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.15rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f3f4f6;
+        }
+        .dp-actions p { font-size: 12px; font-weight: 500; color: #4b5563; max-width: 48ch; }
+        .dp-btns { display: flex; gap: 0.6rem; }
+        .dp-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: background 0.2s, transform 0.2s var(--ease);
+        }
+        .dp-btn:hover { transform: translateY(-1px); }
+        .dp-ok { color: #ffffff; background: #111111; }
+        .dp-ok:hover { background: #e62429; }
+        .dp-no { color: #e62429; background: #ffffff; border: 1px solid #e5e7eb; }
+        .dp-no:hover { background: #fdf5f5; border-color: #fca5a5; }
+        .dp-link { font-size: 12px; font-weight: 600; color: #111111; text-decoration: underline; text-underline-offset: 3px; }
+        .dp-link:hover { color: #e62429; }
+        .dp-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+            margin-top: 1.15rem;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            font: 700 12px/1 Oswald, sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #111111;
+            background: #fdf5f5;
+            border: 1px solid #fee2e2;
+            transition: background 0.2s;
+        }
+        .dp-toggle:hover { background: #fce8e8; }
+        .dp-toggle svg { transition: transform 0.35s var(--ease); }
+        .dp-toggle[aria-expanded=false] svg { transform: rotate(-90deg); }
+        .dp-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.4s var(--ease); }
+        .dp-fold > div { min-height: 0; overflow: hidden; }
+        .dp-fold.shut { grid-template-rows: 0fr; }
+        .dp-note { margin: 0.85rem 0; font-size: 12px; line-height: 1.6; color: #4b5563; }
+        .dp-contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; padding-bottom: 2px; }
+        .dp-tile { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; padding: 0.85rem; border-radius: 12px; background: #ffffff; border: 1px solid #e5e7eb; }
+        .dp-tile strong { font-size: 14px; color: #111111; }
+        .dp-tile small { font-size: 11px; color: #6b7280; }
+        .dp-red { font-size: 14px; font-weight: 700; color: #e62429; }
+        .dp-mail { font-size: 13px; font-weight: 600; color: #111111; overflow: hidden; text-overflow: ellipsis; }
+        .dp-red:hover, .dp-mail:hover { text-decoration: underline; }
+        .dp-empty {
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+        .dp-empty h4 { font: 700 1.05rem Oswald, sans-serif; text-transform: uppercase; color: #111111; margin-bottom: 0.35rem; }
+        .dp-empty p { font-size: 13px; color: #6b7280; max-width: 30rem; margin: 0 auto; }
+        @media (max-width: 640px) {
+            .dp-card { padding: 1.25rem 1.1rem 1.25rem 1.35rem; }
+            .dp-by { margin-left: 0; width: 100%; }
+            .dp-btns, .dp-btns form, .dp-btns .dp-btn { width: 100%; justify-content: center; }
+        }
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-            }
+            .dp *, .dp *::before, .dp *::after { animation: none !important; transition-duration: .01ms !important; }
         }
-        /* ===== Deployments redesign (scoped to .dp) ===== */
-        .dp{--navy:#0b1b36;--red:#e62429;--blue:#2a7bbd;--ease:cubic-bezier(.22,1,.36,1)}
-        .dp [hidden]{display:none!important}
-        .dp-tabs{display:none}
-        .dp-js .dp-tabs{display:flex;position:relative;gap:.25rem;padding:.25rem;margin-bottom:1.5rem;width:max-content;max-width:100%;overflow-x:auto;background:#f3f4f6;border-radius:10px}
-        .dp-pill{position:absolute;top:.25rem;bottom:.25rem;left:0;width:0;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(11,27,54,.18);transition:transform .45s var(--ease),width .45s var(--ease)}
-        .dp-tab{position:relative;z-index:1;padding:.5rem .9rem;font-size:12px;font-weight:600;color:#6b7280;white-space:nowrap;border-radius:8px;transition:color .25s}
-        .dp-tab b{margin-left:.4rem;font-weight:700;opacity:.55}
-        .dp-tab[aria-pressed=true]{color:var(--navy)}
-        .dp :is(.dp-tab,.dp-btn,.dp-toggle,.dp-link,.dp-ring):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-        .dp-list{display:grid;gap:1.25rem}
-        .dp-card{--c:#9ca3af;position:relative;display:block;padding:1.5rem 1.5rem 1.5rem 2rem;border-radius:12px;overflow:hidden;background:#ffffff;border:1px solid #e5e7eb;box-shadow:0 1px 3px rgba(11,27,54,.05);transition:transform .28s cubic-bezier(0.16, 1, 0.3, 1),box-shadow .28s ease,border-color .2s ease}
-        .dp-pending{--c:#f59e0b}.dp-accepted{--c:#16a34a}
-        .dp-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c)}
-        .dp-card:hover{transform:translateY(-4px)!important;box-shadow:0 14px 28px -4px rgba(11,27,54,.10),0 4px 10px -2px rgba(11,27,54,.04)!important;border-color:#cbd5e1}
-        .dp-rejected{background:#f9fafb}
-        .dp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-        .dp-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
-        .dp-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.2rem .55rem;border-radius:999px}
-        .dp-navy{background:var(--navy);color:#fff}.dp-urgent{background:linear-gradient(135deg,var(--red),#b91c1c);color:#fff}
-        .dp-green{background:#dcfce7;color:#166534}.dp-amber{background:#fef3c7;color:#92400e}.dp-grey{background:#e5e7eb;color:#374151}
-        .dp-title{font:700 1.35rem/1.25 Oswald,sans-serif;color:var(--navy)}
-        .dp-loc{display:flex;align-items:center;gap:.35rem;margin-top:.45rem;font-size:12px;color:#6b7280}
-        .dp-loc svg{color:var(--red);flex:none}.dp-loc strong{color:var(--navy)}
-        .dp-ring{--p:0;position:relative;flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;cursor:help;background:conic-gradient(var(--blue) calc(var(--p)*1%),#e5e7eb 0);filter:drop-shadow(0 6px 10px rgba(42,123,189,.25))}
-        .dp-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
-        .dp-pct{position:relative;font:700 13px/1 Oswald,sans-serif;color:var(--navy)}
-        .dp-tip{position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap;padding:.4rem .6rem;border-radius:6px;background:var(--navy);color:#fff;font:500 11px/1 Inter,sans-serif;font-style:normal;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .25s var(--ease);z-index:2}
-        .dp-ring:hover .dp-tip,.dp-ring:focus-visible .dp-tip{opacity:1;transform:none}
-        .dp-desc{margin:1.1rem 0 .9rem;font-size:14px;line-height:1.65;color:#374151;white-space:pre-wrap;max-width:70ch}
-        .dp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-size:12px;color:#4b5563}
-        .dp-k{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#9ca3af}
-        .dp-meta .dp-k{color:var(--navy);font-size:12px;text-transform:none;letter-spacing:0}
-        .dp-chip{padding:.2rem .6rem;border-radius:6px;background:#eef2f7;color:var(--navy);font-weight:600}
-        .dp-by{margin-left:auto}
-        .dp-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.25rem;padding-top:1.1rem;border-top:1px dashed color-mix(in srgb,var(--c) 50%,#e5e7eb)}
-        .dp-actions p{font-size:12px;font-weight:500;color:#78350f;max-width:46ch}
-        .dp-quiet p{color:#6b7280}
-        .dp-btns{display:flex;gap:.6rem}
-        .dp-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.2rem;border-radius:9px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transition:transform .2s var(--ease),box-shadow .25s,background .2s}
-        .dp-btn:hover{transform:translateY(-2px)}.dp-btn:active{transform:scale(.97)}
-        .dp-ok{color:#fff;background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 10px 20px -10px rgba(22,163,74,.8)}
-        .dp-no{color:#dc2626;background:#fff;border:1px solid #fca5a5}.dp-no:hover{background:#fef2f2}
-        .dp-btn.busy{pointer-events:none;opacity:.7}
-        .dp-btn.busy::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:dpSpin .7s linear infinite}
-        .dp-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:dpRip .6s ease-out forwards;pointer-events:none}
-        .dp-no .dp-ripple{background:rgba(220,38,38,.18)}
-        .dp-link{font-size:12px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-        .dp-toggle{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;margin-top:1.25rem;padding:.75rem 1rem;border-radius:10px;font:700 12px/1 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:linear-gradient(135deg,#eaf3fb,#f4f8fc);border:1px solid rgba(42,123,189,.25);transition:background .25s}
-        .dp-toggle:hover{background:#e0eef9}
-        .dp-toggle svg{transition:transform .45s var(--ease)}
-        .dp-toggle[aria-expanded=false] svg{transform:rotate(-90deg)}
-        .dp-fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--ease)}
-        .dp-fold>div{min-height:0;overflow:hidden}
-        .dp-fold.shut{grid-template-rows:0fr}
-        .dp-note{margin:.9rem 0;font-size:12px;line-height:1.6;color:#374151}
-        .dp-contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;padding-bottom:2px}
-        .dp-tile{display:flex;flex-direction:column;gap:.2rem;min-width:0;padding:.85rem;border-radius:10px;background:rgba(255,255,255,.8);backdrop-filter:blur(6px);border:1px solid rgba(42,123,189,.18);transition:transform .3s var(--ease),box-shadow .3s}
-        .dp-tile:hover{transform:translateY(-3px);box-shadow:0 12px 22px -14px rgba(11,27,54,.35)}
-        .dp-tile strong{font-size:14px;color:var(--navy)}.dp-tile small{font-size:10px;color:#6b7280}
-        .dp-red{font-size:14px;font-weight:700;color:var(--red)}.dp-mail{font-size:13px;font-weight:600;color:var(--navy);overflow:hidden;text-overflow:ellipsis}
-        .dp-red:hover,.dp-mail:hover{text-decoration:underline}
-        .dp-tile .dp-live{color:#16a34a;font-weight:600}
-        .dp-empty{position:relative;padding:2.5rem 1.5rem;text-align:center;border-radius:14px;border:1px dashed #cbd5e1;background:radial-gradient(circle at 50% 0,#eaf3fb,#f8fafc 70%)}
-        .dp-empty h4{font:700 1rem Oswald,sans-serif;text-transform:uppercase;color:var(--navy);margin-bottom:.35rem}
-        .dp-empty p{font-size:12px;color:#6b7280;max-width:28rem;margin:0 auto}
-        .dp-empty-icon{width:56px;height:56px;margin:0 auto 1rem;display:grid;place-items:center;border-radius:50%;background:#eff6ff;border:1px solid #bfdbfe;font-size:1.5rem}
-        @media (max-width:640px){.dp-card{padding:1.25rem 1.1rem 1.25rem 1.5rem}.dp-by{margin-left:0;width:100%}.dp-btns,.dp-btns form,.dp-btns .dp-btn{width:100%}.dp-btns .dp-btn{justify-content:center}}
-        @media (prefers-reduced-motion:reduce){.dp *,.dp *::before,.dp *::after{animation:none!important;transition-duration:.01ms!important}}
     </style>
 </head>
 
-<body class="bg-white text-brand-textDark font-sans flex flex-col min-h-screen overflow-x-hidden relative">
+<body class="bg-white text-[#111111] font-sans flex flex-col min-h-screen overflow-x-hidden relative">
 
-    <div class="site-bg-overlay" aria-hidden="true"></div>
+    <a href="#dashboard" class="visually-hidden bg-[#111111] text-white px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full top-3 left-3 z-50">Skip to main content</a>
 
     <!-- HEADER -->
-    <header
-        id="main-header"
-        class="bg-white sticky top-0 z-40 border-b border-gray-100 transition-shadow duration-300"
-    >
-        <div class="max-w-[1600px] w-full mx-auto px-6 lg:px-16 py-4 flex justify-between items-center gap-5">
+    <header id="main-header" class="glass-header sticky top-0 z-40 transition-shadow">
+        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex justify-between items-center gap-4">
 
-            <!-- Logo -->
-            <a href="/" class="flex items-center gap-2 group" aria-label="CDVH Home">
-                <div class="flex flex-col gap-0.5" aria-hidden="true">
-                    <div class="flex gap-0.5">
-                        <div class="w-3.5 h-3.5 bg-brand-red"></div>
-                        <div class="w-3.5 h-3.5 bg-brand-navy"></div>
-                    </div>
-
-                    <div class="flex gap-0.5">
-                        <div class="w-3.5 h-3.5 bg-brand-navy"></div>
-                        <div class="w-3.5 h-3.5 bg-brand-red"></div>
-                    </div>
+            <a href="/" class="flex items-center gap-3 shrink-0" aria-label="CDVH Home">
+                <div class="grid grid-cols-2 gap-1" aria-hidden="true">
+                    <span class="w-3 h-3 bg-brand-red"></span>
+                    <span class="w-3 h-3 bg-[#111111]"></span>
+                    <span class="w-3 h-3 bg-[#111111]"></span>
+                    <span class="w-3 h-3 bg-brand-red"></span>
                 </div>
-
-                <span class="text-xl font-display font-bold tracking-tight text-brand-navy ml-1 group-hover:text-brand-red transition">
+                <span class="text-2xl font-display font-bold tracking-tight text-[#111111]">
                     CDVH<span class="text-brand-red">.</span>
-                </span>
-
-                <span class="hidden sm:block text-[10px] uppercase tracking-widest text-gray-400 ml-1 leading-none">
-                    Disaster<br>Volunteer Hub
                 </span>
             </a>
 
-            <!-- Navigation -->
-            <nav
-                class="hidden lg:flex items-center gap-8 text-sm font-medium text-brand-textDark"
-                aria-label="Main navigation"
-            >
-                <a href="#dashboard" class="text-brand-red font-semibold">
-                    My Dashboard
-                </a>
-
-                <a href="#deployments" class="text-gray-700 hover:text-brand-red transition flex items-center gap-1.5">
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#111111]" aria-label="Primary">
+                <a href="#dashboard" class="text-brand-red font-semibold">My Dashboard</a>
+                <a href="#deployments" class="hover:text-brand-red transition flex items-center gap-1.5">
                     <span>Deployments</span>
                     {% if assignments %}
-                        <span class="bg-brand-red text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                        <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                             {{ assignments|length }}
                         </span>
                     {% endif %}
                 </a>
-
-                <a href="#profile" class="text-gray-700 hover:text-brand-red transition">
-                    My Profile
-                </a>
-
-                <a href="#capabilities" class="text-gray-700 hover:text-brand-red transition">
-                    My Skills
-                </a>
-
-                <a href="/profile" class="text-gray-700 hover:text-brand-red transition">
-                    Edit Profile
-                </a>
+                <a href="#profile" class="hover:text-brand-red transition">My Profile</a>
+                <a href="#capabilities" class="hover:text-brand-red transition">My Skills</a>
+                <a href="/profile" class="hover:text-brand-red transition">Edit Profile</a>
             </nav>
 
-            <!-- User and Logout -->
-            <div class="flex items-center gap-4 border-l border-gray-200 pl-4 sm:pl-6">
-
+            <div class="flex items-center gap-3.5">
                 <div class="text-right hidden sm:block max-w-44">
-                    <div
-                        id="userDisplayName"
-                        class="text-sm font-bold text-brand-navy leading-tight truncate"
-                    >
+                    <div id="userDisplayName" class="text-xs font-bold text-[#111111] leading-tight truncate">
                         {{ user.first_name or '' }} {{ user.last_name or '' }}
                     </div>
-
-                    <div class="text-[10px] font-semibold text-brand-red uppercase tracking-wider">
+                    <div class="text-[10px] font-bold text-brand-red uppercase tracking-wider">
                         Volunteer
                     </div>
                 </div>
 
-                <a
-                    href="/profile"
-                    class="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold border-2 border-white shadow-sm overflow-hidden"
-                    title="View Profile"
-                >
+                <a href="/profile" class="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs border border-gray-200 overflow-hidden hover:ring-2 hover:ring-brand-red transition" title="View Profile">
                     {% if user.profile_image %}
-                        <img src="{{ user.profile_image }}" alt="{{ user.first_name }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
+                        <img src="{{ user.profile_image }}" alt="{{ user.first_name or 'Volunteer' }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
                     {% else %}
-                        <span id="userInitials">
-                            {{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'V' }}
-                        </span>
+                        <span id="userInitials">{{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'V' }}</span>
                     {% endif %}
                 </a>
 
-                <a
-                    id="logoutButton"
-                    href="/auth/logout"
-                    onclick="try{localStorage.clear();sessionStorage.clear();}catch(e){}"
-                    class="btn-ripple bg-white border border-gray-200 hover:border-brand-red hover:text-brand-red text-brand-navy text-xs font-semibold px-3 py-2 rounded transition"
-                >
-                    Sign out
+                <a id="logoutButton"
+                   href="/auth/logout"
+                   onclick="try{localStorage.clear();sessionStorage.clear();}catch(e){}"
+                   class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white pl-4 pr-2 py-1.5 rounded-full text-xs font-semibold transition">
+                    <span>Sign out</span>
+                    <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </span>
                 </a>
             </div>
         </div>
     </header>
 
-
     <!-- MAIN DASHBOARD -->
-    <main id="dashboard" class="flex-1 pb-16 bg-[#f8f9fa]">
+    <main id="dashboard" tabindex="-1" class="flex-1 pb-20">
 
-        <!-- HERO SECTION -->
-        <section class="w-full">
+        <!-- HERO BANNER (FULL-WIDTH PHOTO + DIRECTIONAL OPACITY + FIELD PICTURES) -->
+        <section class="w-full relative overflow-hidden bg-[#111111] min-h-[460px] flex items-center mb-12 border-b-4 border-brand-red">
+            <img
+                src="https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=1800&q=85"
+                alt="Community disaster relief volunteers in action"
+                class="absolute inset-0 w-full h-full object-cover opacity-75"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1800&q=85';"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#111111]/90 via-[#111111]/68 to-[#111111]/28"></div>
 
-            <div class="relative w-full flex flex-col md:flex-row min-h-[480px] overflow-hidden bg-brand-navy">
-
-                <!-- Left Content -->
-                <div class="text-white w-full md:w-[60%] px-6 py-14 md:py-20 md:pl-16 lg:pl-32 flex flex-col justify-center z-10">
-
-                    <span class="text-brand-red font-bold text-xs sm:text-sm tracking-widest uppercase mb-4 block reveal">
+            <div class="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="text-brand-red font-bold text-xs tracking-[0.2em] uppercase mb-4 block">
                         Volunteer Portal
                     </span>
 
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold uppercase mb-5 leading-tight reveal delay-100">
-                        Ready to Respond,<br>
-
-                        <span id="heroName" class="text-brand-yellow">
-                            {{ user.first_name or 'Volunteer' }}.
-                        </span>
+                    <h1 class="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-6xl leading-[1.15] text-white tracking-tight">
+                        <span class="inline-block bg-white text-[#111111] px-2.5 py-0.5 mr-1 mb-1">READY</span>
+                        <span class="inline-block bg-brand-red text-white px-2.5 py-0.5 mr-1 mb-1">TO RESPOND,</span>
+                        <span id="heroName" class="block mt-1">{{ user.first_name or 'Volunteer' }}.</span>
                     </h1>
 
-                    <p class="text-gray-300 text-sm md:text-base leading-relaxed max-w-xl mb-7 font-light reveal delay-200">
-                        Your skills help strengthen disaster response.
-                        Keep your profile and availability up to date so
-                        coordinators can identify suitable support when needed.
+                    <p class="text-gray-100 text-sm sm:text-base leading-relaxed max-w-xl mt-5">
+                        Your skills strengthen Kerala disaster response. Keep your profile and availability up to date so coordinators can dispatch support when needed.
                     </p>
 
-                    <div class="flex flex-wrap gap-4 reveal delay-300">
-                        <a
-                            href="#profile"
-                            class="btn-ripple bg-brand-red hover:bg-red-700 text-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition shadow-md inline-flex items-center gap-2 rounded"
-                        >
-                            View My Profile
-                            <span aria-hidden="true">→</span>
+                    <div class="flex flex-wrap items-center gap-3 mt-7">
+                        <a href="#deployments" class="inline-flex items-center gap-2.5 bg-white hover:bg-gray-100 text-[#111111] pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition shadow-md">
+                            <span>View Deployments</span>
+                            <span class="w-7 h-7 rounded-full bg-brand-red text-white inline-flex items-center justify-center" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </span>
                         </a>
-
-                        <a
-                            href="#capabilities"
-                            class="btn-ripple border border-white/40 hover:bg-white/10 text-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wider transition rounded"
-                        >
-                            View My Skills
+                        <a href="#capabilities" class="inline-flex items-center gap-2.5 bg-[#111111]/60 backdrop-blur-sm border border-white/50 hover:bg-white/15 text-white pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                            <span>My Skills</span>
+                            <span class="w-7 h-7 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </span>
                         </a>
                     </div>
 
-                    <p
-                        id="profileMessage"
-                        class="mt-5 text-xs text-gray-300 reveal delay-400"
-                        role="status"
-                        aria-live="polite"
-                    >
-                        Your profile information has been loaded from CDVH.
-                    </p>
+                    <!-- Compact Frosted Glass Metrics Bar -->
+                    <div class="mt-8 inline-grid grid-cols-3 gap-6 sm:gap-8 glass-dark rounded-2xl px-6 py-3.5 text-white">
+                        <div>
+                            <div id="profileStatusValue" class="text-xl sm:text-2xl font-display font-bold uppercase text-white">Active</div>
+                            <div class="text-[10px] text-gray-300 uppercase tracking-wider">Status</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold text-brand-red">{{ assignments|length }}</div>
+                            <div class="text-[10px] text-gray-300 uppercase tracking-wider">Tasks</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold text-white">{{ skills|length }}</div>
+                            <div class="text-[10px] text-gray-300 uppercase tracking-wider">Skills</div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Right Image -->
-                <div class="bg-brand-red w-full md:w-[40%] relative hidden md:block reveal-right delay-200">
-                    <div class="absolute top-1/2 -translate-y-1/2 -left-20 w-[115%] z-20 shadow-2xl">
-                        <img
-                            src="https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=800&q=80"
-                            alt="Community disaster response volunteers"
-                            class="w-full h-auto object-cover border-8 border-white"
-                            loading="lazy"
-                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80';"
-                        >
-                    </div>
-                </div>
-            </div>
-
-            <!-- STATUS STRIP -->
-            <div class="bg-brand-red text-white border-t border-red-500/30">
-                <div class="max-w-[1600px] mx-auto py-8 px-6 lg:px-16 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/20 text-center gap-4 sm:gap-0">
-
-                    <div class="px-4 py-2 reveal delay-100">
-                        <div
-                            id="profileStatusValue"
-                            class="text-3xl lg:text-4xl font-display font-bold uppercase mb-1"
-                        >
-                            Active
+                <!-- Right: Real Multi-Photo Field Collage -->
+                <div class="lg:col-span-5 hidden md:block">
+                    <div class="relative max-w-md ml-auto">
+                        <div class="rounded-2xl overflow-hidden border-4 border-white shadow-2xl aspect-[4/3] bg-[#111111]">
+                            <img
+                                src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85"
+                                alt="Disaster relief team supporting community residents"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=900&q=85';"
+                            >
                         </div>
-
-                        <div class="text-[11px] sm:text-xs uppercase tracking-wider text-red-100 font-semibold">
-                            Account Status
+                        <div class="absolute -bottom-6 -left-8 w-44 rounded-xl overflow-hidden border-4 border-white shadow-xl aspect-[4/3] bg-[#111111]">
+                            <img
+                                src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=85"
+                                alt="Emergency medical support volunteers"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=85';"
+                            >
                         </div>
-                    </div>
-
-                    <div class="px-4 py-2 reveal delay-200">
-                        <div class="text-3xl lg:text-4xl font-display font-bold mb-1">
-                            {{ assignments|length }}
-                        </div>
-
-                        <div class="text-[11px] sm:text-xs uppercase tracking-wider text-red-100 font-semibold">
-                            Assigned Deployments
-                        </div>
-                    </div>
-
-                    <div class="px-4 py-2 reveal delay-300">
-                        <div class="text-3xl lg:text-4xl font-display font-bold mb-1">
-                            {{ skills|length }}
-                        </div>
-
-                        <div class="text-[11px] sm:text-xs uppercase tracking-wider text-red-100 font-semibold">
-                            Registered Skills
+                        <div class="absolute -top-4 -right-4 bg-brand-red text-white rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-wider border-2 border-white shadow-lg">
+                            Active Responder
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <div class="space-y-14">
 
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 space-y-10 mt-12">
-
-            <!-- FIELD DEPLOYMENTS & TASK ASSIGNMENTS -->
-            <section
-                id="deployments"
-                class="bg-white rounded-xl border border-gray-100 shadow-card p-6 md:p-10 reveal"
-            >
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-gray-100">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-brand-red animate-ping"></span>
-                            <span class="text-brand-red text-xs font-bold uppercase tracking-widest">
+            <!-- ======================================= -->
+            <!-- SECTION 1: MY DEPLOYMENT ASSIGNMENTS    -->
+            <!-- ======================================= -->
+            <section id="deployments" class="bg-brand-blush py-12 border-y border-red-100">
+                <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                        <div>
+                            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1.5">
                                 Operational Dispatch
                             </span>
+                            <h2 class="text-3xl md:text-4xl font-display font-bold uppercase text-[#111111]">
+                                My Deployment Assignments
+                            </h2>
+                            <p class="text-sm text-gray-600 mt-1">
+                                Tasks assigned to you by emergency coordinators with ML capability matching scores.
+                            </p>
                         </div>
 
-                        <h2 class="text-2xl md:text-3xl font-display font-bold uppercase text-brand-navy mt-1">
-                            My Deployment Assignments
-                        </h2>
-
-                        <p class="text-xs text-gray-500 mt-0.5">
-                            Tasks assigned to you by emergency coordinators based on ML model capability matching.
-                        </p>
-                    </div>
-
-                    <div class="flex items-center gap-2 self-start sm:self-auto">
-                        <span class="text-xs font-semibold px-3 py-1 rounded bg-blue-50 text-brand-navy border border-blue-100">
+                        <span class="self-start sm:self-auto text-xs font-bold px-4 py-2 rounded-full bg-white text-[#111111] border border-gray-200">
                             {{ assignments|length }} Total Task(s)
                         </span>
                     </div>
-                </div>
 
-                <div class="dp">
-                {% if assignments %}
-                    <div class="dp-tabs" role="group" aria-label="Filter assignments">
-                        <span class="dp-pill" aria-hidden="true"></span>
-                        <button type="button" class="dp-tab" data-filter="all" aria-pressed="true">All<b>{{ assignments|length }}</b></button>
-                        <button type="button" class="dp-tab" data-filter="pending" aria-pressed="false">Awaiting response<b>{{ assignments|selectattr('status','equalto','pending')|list|length }}</b></button>
-                        <button type="button" class="dp-tab" data-filter="accepted" aria-pressed="false">Accepted<b>{{ assignments|selectattr('status','equalto','accepted')|list|length }}</b></button>
-                        <button type="button" class="dp-tab" data-filter="rejected" aria-pressed="false">Declined<b>{{ assignments|selectattr('status','equalto','rejected')|list|length }}</b></button>
-                    </div>
+                    <div class="dp">
+                    {% if assignments %}
+                        <div class="dp-tabs" role="group" aria-label="Filter assignments">
+                            <span class="dp-pill" aria-hidden="true"></span>
+                            <button type="button" class="dp-tab" data-filter="all" aria-pressed="true">All<b>{{ assignments|length }}</b></button>
+                            <button type="button" class="dp-tab" data-filter="pending" aria-pressed="false">Awaiting response<b>{{ assignments|selectattr('status','equalto','pending')|list|length }}</b></button>
+                            <button type="button" class="dp-tab" data-filter="accepted" aria-pressed="false">Accepted<b>{{ assignments|selectattr('status','equalto','accepted')|list|length }}</b></button>
+                            <button type="button" class="dp-tab" data-filter="rejected" aria-pressed="false">Declined<b>{{ assignments|selectattr('status','equalto','rejected')|list|length }}</b></button>
+                        </div>
 
-                    <div class="dp-list">
-                        {% for asg in assignments %}
-                            <article class="dp-card dp-{{ asg.status }}" data-status="{{ asg.status }}">
-                                <div class="dp-head">
-                                    <div class="dp-main">
-                                        <div class="dp-badges">
-                                            <span class="dp-badge {% if asg.task.urgency == 'Urgent' %}dp-urgent{% else %}dp-navy{% endif %}">{{ asg.task.urgency or 'Active' }} Priority</span>
-                                            <span class="dp-badge {% if asg.status == 'accepted' %}dp-green{% elif asg.status == 'pending' %}dp-amber{% else %}dp-grey{% endif %}">
-                                                {% if asg.status == 'accepted' %}✓ Deployment Accepted{% elif asg.status == 'pending' %}⚡ Awaiting Your Response{% else %}Declined{% endif %}
-                                            </span>
+                        <div class="dp-list">
+                            {% for asg in assignments %}
+                                <article class="dp-card dp-{{ asg.status }}" data-status="{{ asg.status }}">
+                                    <div class="dp-head">
+                                        <div class="dp-main">
+                                            <div class="dp-badges">
+                                                <span class="dp-badge {% if asg.task.urgency == 'Urgent' %}dp-urgent{% else %}dp-navy{% endif %}">{{ asg.task.urgency or 'Active' }} Priority</span>
+                                                <span class="dp-badge {% if asg.status == 'accepted' %}dp-green{% elif asg.status == 'pending' %}dp-amber{% else %}dp-grey{% endif %}">
+                                                    {% if asg.status == 'accepted' %}Deployment Accepted{% elif asg.status == 'pending' %}Awaiting Your Response{% else %}Declined{% endif %}
+                                                </span>
+                                            </div>
+                                            <h3 class="dp-title">{{ asg.task.title }}</h3>
+                                            <div class="dp-loc">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                                <strong>{{ asg.task.location or 'Kerala' }}</strong>
+                                            </div>
                                         </div>
-                                        <h3 class="dp-title">{{ asg.task.title }}</h3>
-                                        <div class="dp-loc">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                            <strong>{{ asg.task.location or 'Kerala' }}</strong>
-                                        </div>
+                                        {% if asg.match_score %}
+                                            <div class="dp-ring" tabindex="0" style="--p:{{ asg.match_score|round(1) }}" data-p="{{ asg.match_score|round(1) }}" aria-label="{{ asg.match_score|round(1) }}% ML Match">
+                                                <span class="dp-pct">{{ asg.match_score|round(1) }}%</span>
+                                                <em class="dp-tip" role="tooltip">ML skill match score</em>
+                                            </div>
+                                        {% endif %}
                                     </div>
-                                    {% if asg.match_score %}
-                                        <div class="dp-ring" tabindex="0" style="--p:{{ asg.match_score|round(1) }}" data-p="{{ asg.match_score|round(1) }}" aria-label="{{ asg.match_score|round(1) }}% ML Match">
-                                            <span class="dp-pct">{{ asg.match_score|round(1) }}%</span>
-                                            <em class="dp-tip" role="tooltip">🤖 ML Match for your skills</em>
+
+                                    <p class="dp-desc">{{ asg.task.description or 'Emergency coordination and field relief assistance required.' }}</p>
+
+                                    <div class="dp-meta">
+                                        <span class="dp-k">Required Capabilities:</span>
+                                        <span class="dp-chip">{{ asg.task.skills_required or 'General Relief' }}</span>
+                                        <span class="dp-by">Assigned by: <strong>{{ asg.assigner.first_name }} {{ asg.assigner.last_name }}</strong></span>
+                                    </div>
+
+                                    {% if asg.status == 'pending' %}
+                                        <div class="dp-actions">
+                                            <p>An emergency coordinator dispatched this task to you. Please accept or decline:</p>
+                                            <div class="dp-btns">
+                                                <form action="/volunteer/assignments/{{ asg.id }}/respond" method="post" class="m-0">
+                                                    <input type="hidden" name="action" value="accept">
+                                                    <button type="submit" class="dp-btn dp-ok">
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                        Accept Task
+                                                    </button>
+                                                </form>
+                                                <form action="/volunteer/assignments/{{ asg.id }}/respond" method="post" class="m-0">
+                                                    <input type="hidden" name="action" value="reject">
+                                                    <button type="submit" class="dp-btn dp-no">Decline</button>
+                                                </form>
+                                            </div>
                                         </div>
                                     {% endif %}
-                                </div>
 
-                                <p class="dp-desc">{{ asg.task.description or 'Emergency coordination and field relief assistance required.' }}</p>
+                                    {% if asg.status == 'accepted' %}
+                                        <button type="button" class="dp-toggle" aria-expanded="true" aria-controls="dp-contact-{{ asg.id }}">
+                                            <span>Assigned Coordinator Contact Details</span>
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                        </button>
+                                        <div class="dp-fold" id="dp-contact-{{ asg.id }}">
+                                            <div>
+                                                <p class="dp-note">You accepted this deployment. Reach out to your coordinator for staging location, gear, and operational instructions:</p>
+                                                <div class="dp-contacts">
+                                                    <div class="dp-tile">
+                                                        <span class="dp-k">Field Coordinator</span>
+                                                        <strong>{{ asg.assigner.first_name }} {{ asg.assigner.last_name }}</strong>
+                                                        <small>{{ asg.assigner.organization or asg.assigner.department or 'Kerala Disaster Hub' }}</small>
+                                                    </div>
+                                                    <div class="dp-tile">
+                                                        <span class="dp-k">Phone / Direct Hotline</span>
+                                                        <a href="tel:{{ asg.assigner.phone }}" class="dp-red">{{ asg.assigner.phone or '+91 94000 12345 (Hub Line)' }}</a>
+                                                        <small>Dispatch Line Active</small>
+                                                    </div>
+                                                    <div class="dp-tile">
+                                                        <span class="dp-k">Official Email</span>
+                                                        <a href="mailto:{{ asg.assigner.email }}" class="dp-mail">{{ asg.assigner.email }}</a>
+                                                        <small>Official In-System Contact</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endif %}
 
-                                <div class="dp-meta">
-                                    <span class="dp-k">Required Capabilities:</span>
-                                    <span class="dp-chip">{{ asg.task.skills_required or 'General Relief' }}</span>
-                                    <span class="dp-by">Assigned by: <strong>{{ asg.assigner.first_name }} {{ asg.assigner.last_name }}</strong></span>
-                                </div>
-
-                                {% if asg.status == 'pending' %}
-                                    <div class="dp-actions">
-                                        <p>⚠️ An emergency coordinator has dispatched this task to you. Please accept or decline immediately:</p>
-                                        <div class="dp-btns">
+                                    {% if asg.status == 'rejected' %}
+                                        <div class="dp-actions">
+                                            <p>You declined this deployment assignment. The coordinator has been notified.</p>
                                             <form action="/volunteer/assignments/{{ asg.id }}/respond" method="post" class="m-0">
                                                 <input type="hidden" name="action" value="accept">
-                                                <button type="submit" class="dp-btn dp-ok">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                                    Accept Task
-                                                </button>
-                                            </form>
-                                            <form action="/volunteer/assignments/{{ asg.id }}/respond" method="post" class="m-0">
-                                                <input type="hidden" name="action" value="reject">
-                                                <button type="submit" class="dp-btn dp-no">Decline</button>
+                                                <button type="submit" class="dp-link">Re-accept if available</button>
                                             </form>
                                         </div>
-                                    </div>
-                                {% endif %}
-
-                                {% if asg.status == 'accepted' %}
-                                    <button type="button" class="dp-toggle" aria-expanded="true" aria-controls="dp-contact-{{ asg.id }}">
-                                        <span>Assigned Coordinator Contact Details</span>
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                                    </button>
-                                    <div class="dp-fold" id="dp-contact-{{ asg.id }}">
-                                      <div>
-                                        <p class="dp-note">You have accepted this deployment. Please reach out to your assigned coordinator immediately for staging checkpoint location, protective gear, and operational instructions:</p>
-                                        <div class="dp-contacts">
-                                            <div class="dp-tile">
-                                                <span class="dp-k">Field Coordinator</span>
-                                                <strong>{{ asg.assigner.first_name }} {{ asg.assigner.last_name }}</strong>
-                                                <small>{{ asg.assigner.organization or asg.assigner.department or 'Kerala Disaster Hub' }}</small>
-                                            </div>
-                                            <div class="dp-tile">
-                                                <span class="dp-k">Phone / Direct Hotline</span>
-                                                <a href="tel:{{ asg.assigner.phone }}" class="dp-red">📞 {{ asg.assigner.phone or '+91 94000 12345 (Hub Line)' }}</a>
-                                                <small class="dp-live">● Dispatch Line Active</small>
-                                            </div>
-                                            <div class="dp-tile">
-                                                <span class="dp-k">Official Email</span>
-                                                <a href="mailto:{{ asg.assigner.email }}" class="dp-mail">✉️ {{ asg.assigner.email }}</a>
-                                                <small>Official In-System Contact</small>
-                                            </div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                {% endif %}
-
-                                {% if asg.status == 'rejected' %}
-                                    <div class="dp-actions dp-quiet">
-                                        <p>You declined this deployment assignment. The coordinator has been notified to reassign another candidate.</p>
-                                        <form action="/volunteer/assignments/{{ asg.id }}/respond" method="post" class="m-0">
-                                            <input type="hidden" name="action" value="accept">
-                                            <button type="submit" class="dp-link">Re-accept if available</button>
-                                        </form>
-                                    </div>
-                                {% endif %}
-                            </article>
-                        {% endfor %}
+                                    {% endif %}
+                                </article>
+                            {% endfor %}
+                        </div>
+                        <div class="dp-empty dp-none" hidden>
+                            <h4>Nothing in this view</h4>
+                            <p>Switch to another filter tab to view your remaining deployment assignments.</p>
+                        </div>
+                    {% else %}
+                        <div class="dp-empty">
+                            <h4>No Active Deployment Dispatches</h4>
+                            <p>You are active in the volunteer pool. When a coordinator dispatches a task matching your skills and locality, it will appear here.</p>
+                        </div>
+                    {% endif %}
                     </div>
-                    <div class="dp-empty dp-none" hidden>
-                        <h4>Nothing in this view</h4>
-                        <p>Switch to another tab to see your other assignments.</p>
-                    </div>
-                {% else %}
-                    <div class="dp-empty">
-                        <div class="dp-empty-icon" aria-hidden="true"><span>🛡️</span></div>
-                        <h4>No Active Deployment Dispatches</h4>
-                        <p>You are active in the volunteer pool. When an incident coordinator matches a task to your skills and locality, it will appear here with instant accept/reject options and coordinator contact details.</p>
-                    </div>
-                {% endif %}
                 </div>
             </section>
 
-            <section
-                id="profile"
-                class="bg-white rounded border border-gray-100 shadow-card p-6 md:p-10"
-            >
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-gray-100">
-
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-xl overflow-hidden border-2 border-brand-navy shadow-sm shrink-0">
-                            {% if user.profile_image %}
-                                <img src="{{ user.profile_image }}" alt="{{ user.first_name }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
-                            {% else %}
-                                <span>{{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'V' }}</span>
-                            {% endif %}
+            <!-- ======================================= -->
+            <!-- SECTION 2: MY VOLUNTEER PROFILE (BENTO) -->
+            <!-- ======================================= -->
+            <section id="profile" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Profile Bento Card (Photo Mosaic + Overlapping Avatar + Paired Actions) -->
+                <div class="lg:col-span-4 bento-card overflow-hidden">
+                    <div class="grid grid-cols-3 gap-1 p-1.5 pb-0 h-32">
+                        <div class="col-span-2 rounded-tl-[14px] overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80" alt="Volunteer response" class="w-full h-full object-cover">
                         </div>
-                        <div>
-                            <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                                Your Information
+                        <div class="col-span-1 grid grid-rows-2 gap-1">
+                            <div class="rounded-tr-[14px] overflow-hidden bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=400&q=80" alt="Relief team" class="w-full h-full object-cover">
+                            </div>
+                            <div class="overflow-hidden bg-[#111111] relative">
+                                <img src="https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=400&q=80" alt="Supply support" class="w-full h-full object-cover opacity-80">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6">
+                        <div class="flex items-end justify-between -mt-10 mb-4 relative z-10">
+                            <div class="w-20 h-20 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xl overflow-hidden border-4 border-white shadow-md shrink-0">
+                                {% if user.profile_image %}
+                                    <img src="{{ user.profile_image }}" alt="{{ user.first_name or 'Volunteer' }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
+                                {% else %}
+                                    <span>{{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'V' }}</span>
+                                {% endif %}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#111111] text-white">
+                                Active Volunteer
                             </span>
-
-                            <h2 class="text-2xl md:text-3xl font-display font-bold uppercase text-brand-navy">
-                                My Volunteer Profile
-                            </h2>
-
-                            <p class="text-xs text-gray-500 mt-0.5">
-                                Your profile information registered with the CDVH network.
-                            </p>
                         </div>
-                    </div>
 
-                    <div class="flex flex-col sm:items-end gap-2">
-                        <span class="inline-flex self-start sm:self-auto items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">
-                            Active Volunteer
-                        </span>
-                        <form action="/profile/upload-photo" method="post" enctype="multipart/form-data" class="flex items-center gap-2 mt-1">
-                            <label class="cursor-pointer text-xs font-semibold text-brand-navy hover:text-brand-red underline">
-                                <span>Upload Photo</span>
-                                <input type="file" name="file" accept="image/*" class="hidden" onchange="this.form.submit()">
-                            </label>
-                            <noscript><button type="submit" class="text-xs bg-gray-200 px-2 py-0.5 rounded">Save</button></noscript>
-                        </form>
+                        <h2 class="text-2xl font-display font-bold uppercase text-[#111111] leading-tight">
+                            {{ user.first_name or '' }} {{ user.last_name or '' }}
+                        </h2>
+                        <div class="flex flex-wrap gap-1.5 mt-2.5">
+                            {% for skill in skills %}
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#fdf5f5] border border-red-100 text-brand-red text-[10px] font-bold uppercase tracking-wider">{{ skill }}</span>
+                            {% else %}
+                                <span class="px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[10px] font-bold uppercase">General Relief</span>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 space-y-2.5 text-xs text-gray-600">
+                            <div class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-gray-400 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <span>{{ user.place or 'Kerala' }}{% if user.district %}, {{ user.district }}{% endif %}</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-gray-400 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <span class="truncate">{{ user.email }}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-gray-100">
+                            <form action="/profile/upload-photo" method="post" enctype="multipart/form-data" class="m-0">
+                                <label class="cursor-pointer w-full inline-flex items-center justify-center gap-1.5 border border-gray-200 hover:border-[#111111] bg-white text-[#111111] py-2 px-3 rounded-xl text-xs font-semibold transition">
+                                    <span>Upload Photo</span>
+                                    <input type="file" name="file" accept="image/*" class="hidden" onchange="this.form.submit()">
+                                </label>
+                                <noscript><button type="submit" class="text-xs bg-gray-200 px-2 py-0.5 rounded">Save</button></noscript>
+                            </form>
+                            <a href="/profile" class="w-full inline-flex items-center justify-center gap-1.5 border border-gray-200 hover:border-[#111111] bg-[#fdf5f5] text-[#111111] py-2 px-3 rounded-xl text-xs font-semibold transition">
+                                Full Profile
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <p
-                    id="profileError"
-                    class="hidden mb-6 p-4 rounded bg-red-50 text-brand-red border border-red-200 text-sm font-medium"
-                    role="alert"
-                ></p>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">Full Name</div>
-
-                        <div class="profile-value">
-                            {{ user.first_name or '' }} {{ user.last_name or '' }}
+                <!-- Right Profile Bento Details Grid -->
+                <div class="lg:col-span-8 bento-surface p-6 md:p-8">
+                    <div class="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
+                        <div>
+                            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1">Your Information</span>
+                            <h3 class="text-2xl font-display font-bold uppercase text-[#111111]">My Volunteer Profile</h3>
                         </div>
+                        <span class="text-xs font-mono text-gray-500">ID #{{ user.id }}</span>
                     </div>
 
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">Email Address</div>
+                    <p id="profileError" class="hidden mb-6 p-4 rounded-xl bg-red-50 text-brand-red border border-red-200 text-sm font-medium" role="alert"></p>
 
-                        <div class="profile-value">
-                            {{ user.email }}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">Full Name</div>
+                            <div class="profile-value">{{ user.first_name or '' }} {{ user.last_name or '' }}</div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">Phone Number</div>
-
-                        <div class="profile-value">
-                            {{ user.phone or 'Not provided' }}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">Email Address</div>
+                            <div class="profile-value">{{ user.email }}</div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">District</div>
-
-                        <div class="profile-value">
-                            {{ user.district or 'Not provided' }}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">Phone Number</div>
+                            <div class="profile-value">{{ user.phone or 'Not provided' }}</div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">Town / Place</div>
-
-                        <div class="profile-value">
-                            {{ user.place or 'Not provided' }}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">District</div>
+                            <div class="profile-value">{{ user.district or 'Not provided' }}</div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">PIN Code</div>
-
-                        <div class="profile-value">
-                            {{ user.pincode or 'Not provided' }}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">Town / Place</div>
+                            <div class="profile-value">{{ user.place or 'Not provided' }}</div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">Date of Birth</div>
-
-                        <div class="profile-value">
-                            {% if user.date_of_birth %}
-                                {{ user.date_of_birth.strftime('%Y-%m-%d') }}
-                            {% else %}
-                                Not provided
-                            {% endif %}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">PIN Code</div>
+                            <div class="profile-value">{{ user.pincode or 'Not provided' }}</div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">Gender</div>
-
-                        <div class="profile-value">
-                            {{ user.gender or 'Not provided' }}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">Date of Birth</div>
+                            <div class="profile-value">
+                                {% if user.date_of_birth %}{{ user.date_of_birth.strftime('%Y-%m-%d') }}{% else %}Not provided{% endif %}
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5">
-                        <div class="profile-label">Blood Group</div>
-
-                        <div class="profile-value">
-                            {{ user.blood_group or 'Not provided' }}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">Gender</div>
+                            <div class="profile-value">{{ user.gender or 'Not provided' }}</div>
                         </div>
-                    </div>
-
-                    <div class="profile-card rounded border border-gray-100 bg-gray-50/80 p-5 sm:col-span-2 lg:col-span-3">
-                        <div class="profile-label">Residential Address</div>
-
-                        <div class="profile-value">
-                            {{ user.address or 'Not provided' }}
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4">
+                            <div class="profile-label">Blood Group</div>
+                            <div class="profile-value text-brand-red">{{ user.blood_group or 'Not provided' }}</div>
+                        </div>
+                        <div class="profile-card bento-tile bg-[#fdf5f5]/50 p-4 sm:col-span-2 lg:col-span-3">
+                            <div class="profile-label">Residential Address</div>
+                            <div class="profile-value">{{ user.address or 'Not provided' }}</div>
                         </div>
                     </div>
                 </div>
             </section>
 
+            <!-- ======================================= -->
+            <!-- SECTION 3: SKILLS & READINESS (2-COL)   -->
+            <!-- ======================================= -->
+            <section id="capabilities" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-            <section id="capabilities" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-                <div class="bg-white rounded border border-gray-100 shadow-card p-6 md:p-8 flex flex-col justify-between">
-
+                <!-- Skills Card -->
+                <div class="bento-card p-6 md:p-8 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded bg-blue-50 text-brand-blue flex items-center justify-center text-xl font-bold">
-                                    ✓
-                                </div>
-
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-11 h-11 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </span>
                                 <div>
-                                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest block">
-                                        Competencies
-                                    </span>
-
-                                    <h2 class="text-xl font-display font-bold uppercase text-brand-navy">
-                                        My Skills
-                                    </h2>
+                                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest block">Competencies</span>
+                                    <h2 class="text-xl font-display font-bold uppercase text-[#111111]">My Skills</h2>
                                 </div>
                             </div>
 
-                            <button
-                                type="button"
-                                onclick="openVolunteerSkillModal()"
-                                class="btn-ripple bg-brand-navy hover:bg-[#152e59] text-white px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded transition flex items-center gap-1.5 shadow-sm"
-                            >
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            <button type="button" onclick="openVolunteerSkillModal()" class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white pl-4 pr-2 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition">
                                 <span>Update Skills</span>
+                                <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </span>
                             </button>
                         </div>
 
                         <p class="text-xs text-gray-500 mb-4">
-                            Skills registered in your profile for volunteer coordination.
+                            Skills registered in your profile for volunteer coordination. Only you can edit your skills.
                         </p>
 
-                        <div class="flex flex-wrap gap-2.5 min-h-[44px]">
+                        <div class="flex flex-wrap gap-2 min-h-[40px]">
                             {% for skill in skills %}
-                                <span class="skill-tag">
-                                    {{ skill }}
-                                </span>
+                                <span class="skill-tag">{{ skill }}</span>
                             {% else %}
-                                <span class="text-sm text-gray-500">
-                                    No skills registered yet.
-                                </span>
+                                <span class="text-sm text-gray-500">No skills registered yet.</span>
                             {% endfor %}
                         </div>
                     </div>
 
                     <div class="border-t border-gray-100 mt-8 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                        <div class="p-4 bg-gray-50 rounded border border-gray-100">
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
                             <div class="profile-label">Years of Experience</div>
-
-                            <div class="text-sm font-semibold text-brand-navy">
-                                {% if user.years_experience is not none %}
-                                    {{ user.years_experience }} year(s)
-                                {% else %}
-                                    Not provided
-                                {% endif %}
+                            <div class="text-sm font-semibold text-[#111111]">
+                                {% if user.years_experience is not none %}{{ user.years_experience }} year(s){% else %}Not provided{% endif %}
                             </div>
                         </div>
-
-                        <div class="p-4 bg-gray-50 rounded border border-gray-100">
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
                             <div class="profile-label">Spoken Languages</div>
-
-                            <div class="text-sm font-semibold text-brand-navy">
-                                {{ user.languages or 'Not provided' }}
-                            </div>
+                            <div class="text-sm font-semibold text-[#111111]">{{ user.languages or 'Not provided' }}</div>
                         </div>
-
-                        <div class="sm:col-span-2 p-4 bg-gray-50 rounded border border-gray-100">
+                        <div class="sm:col-span-2 p-4 bg-gray-50 rounded-xl border border-gray-200">
                             <div class="profile-label">Previous Experience Summary</div>
-
-                            <div class="text-sm text-gray-700 whitespace-pre-wrap break-words">
-                                {{ user.previous_experience or 'Not provided' }}
-                            </div>
+                            <div class="text-sm text-gray-700 whitespace-pre-wrap break-words">{{ user.previous_experience or 'Not provided' }}</div>
                         </div>
                     </div>
                 </div>
 
-
-                <div
-                    id="readiness"
-                    class="bg-white rounded border border-gray-100 shadow-card p-6 md:p-8 flex flex-col justify-between"
-                >
+                <!-- Emergency Readiness Card -->
+                <div id="readiness" class="bento-card p-6 md:p-8 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center gap-4 mb-6">
-                            <div class="w-12 h-12 rounded bg-red-50 text-brand-red flex items-center justify-center text-xl font-bold">
-                                ⚡
-                            </div>
-
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <span class="w-11 h-11 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </span>
                             <div>
-                                <span class="text-brand-red text-xs font-bold uppercase tracking-widest block">
-                                    Deployment Status
-                                </span>
-
-                                <h2 class="text-xl font-display font-bold uppercase text-brand-navy">
-                                    Emergency Readiness
-                                </h2>
+                                <span class="text-brand-red text-xs font-bold uppercase tracking-widest block">Deployment Status</span>
+                                <h2 class="text-xl font-display font-bold uppercase text-[#111111]">Emergency Readiness</h2>
                             </div>
                         </div>
 
-                        <p class="text-xs text-gray-500 mb-4">
-                            Your registered availability and location information.
-                        </p>
+                        <p class="text-xs text-gray-500 mb-4">Your registered availability and location information.</p>
 
-                        <div class="space-y-4">
-
-                            <!-- Availability -->
-                            <div class="flex items-center justify-between gap-4 p-4 bg-gray-50 border border-gray-100 rounded">
-
+                        <div class="space-y-3.5">
+                            <div class="flex items-center justify-between gap-4 p-4 bg-gray-50 border border-gray-200 rounded-xl">
                                 <div>
-                                    <div class="text-[11px] font-bold text-brand-navy uppercase">
-                                        Availability Window
-                                    </div>
-
+                                    <div class="text-[11px] font-bold text-[#111111] uppercase">Availability Window</div>
                                     <div class="text-sm text-gray-700 font-medium mt-1">
                                         {% if user.available_from and user.available_to %}
-                                            {{ user.available_from.strftime('%H:%M') }}
-                                            –
-                                            {{ user.available_to.strftime('%H:%M') }}
+                                            {{ user.available_from.strftime('%H:%M') }} – {{ user.available_to.strftime('%H:%M') }}
                                         {% else %}
                                             Not provided
                                         {% endif %}
                                     </div>
                                 </div>
-
-                                <span class="text-xs font-semibold px-3 py-1 rounded
-                                    {% if user.available_from and user.available_to %}
-                                        bg-green-100 text-green-700
-                                    {% else %}
-                                        bg-gray-100 text-gray-600
-                                    {% endif %}">
-
-                                    {% if user.available_from and user.available_to %}
-                                        Set
-                                    {% else %}
-                                        Not set
-                                    {% endif %}
+                                <span class="text-xs font-bold uppercase px-3 py-1 rounded-full {% if user.available_from and user.available_to %}bg-[#111111] text-white{% else %}bg-gray-200 text-gray-700{% endif %}">
+                                    {% if user.available_from and user.available_to %}Set{% else %}Not set{% endif %}
                                 </span>
                             </div>
 
-                            <!-- Location -->
-                            <div class="p-4 bg-gray-50 border border-gray-100 rounded">
-                                <div class="text-[11px] font-bold text-brand-navy uppercase mb-1">
-                                    Registered Location
-                                </div>
-
+                            <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl">
+                                <div class="text-[11px] font-bold text-[#111111] uppercase mb-1">Registered Location</div>
                                 <div class="text-sm text-gray-700 font-medium">
-                                    {{ user.district or 'District not provided' }}
-                                    ·
-                                    {{ user.place or 'Place not provided' }}
+                                    {{ user.district or 'District not provided' }} · {{ user.place or 'Place not provided' }}
                                 </div>
                             </div>
 
-                            <!-- Blood Group -->
-                            <div class="p-4 bg-gray-50 border border-gray-100 rounded">
-                                <div class="text-[11px] font-bold text-brand-navy uppercase mb-1">
-                                    Blood Group
-                                </div>
-
-                                <div class="text-sm text-gray-700 font-medium">
-                                    {{ user.blood_group or 'Not provided' }}
-                                </div>
+                            <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl">
+                                <div class="text-[11px] font-bold text-[#111111] uppercase mb-1">Blood Group</div>
+                                <div class="text-sm text-brand-red font-bold">{{ user.blood_group or 'Not provided' }}</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- EMERGENCY CONTACT -->
-                    <div class="bg-brand-navy text-white p-5 rounded flex items-center justify-between gap-4 mt-8">
-
+                    <div class="bg-[#111111] text-white p-5 rounded-2xl flex items-center justify-between gap-4 mt-8">
                         <div>
-                            <div class="text-[10px] font-bold uppercase tracking-widest text-red-300">
-                                Emergency Dispatch
-                            </div>
-
-                            <div class="text-lg font-display font-bold text-white">
-                                Call 112 Hotline
-                            </div>
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-brand-red">Emergency Dispatch</div>
+                            <div class="text-lg font-display font-bold text-white">Call 112 Hotline</div>
                         </div>
-
-                        <a
-                            href="tel:112"
-                            class="btn-ripple bg-brand-red hover:bg-red-700 text-white px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider transition shadow"
-                        >
+                        <a href="tel:112" class="inline-flex items-center gap-2 bg-brand-red hover:bg-white hover:text-[#111111] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">
                             Call Now
                         </a>
                     </div>
                 </div>
             </section>
 
-
-            <!-- ACCOUNT INFORMATION -->
-            <section class="bg-white rounded border border-gray-100 shadow-card p-6 md:p-8">
-
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-4 border-b border-gray-100">
-
-                    <div>
-                        <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                            System Account
-                        </span>
-
-                        <h2 class="text-2xl font-display font-bold uppercase text-brand-navy">
-                            Account Information
-                        </h2>
-                    </div>
-
-                    <div class="text-sm text-gray-500">
-                        Account ID:
-                        <span class="font-semibold text-brand-navy font-mono">
-                            {{ user.id }}
-                        </span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
-                    <div class="p-5 bg-gray-50 border border-gray-100 rounded">
-                        <div class="profile-label">System Role</div>
-
-                        <div class="text-base font-semibold text-brand-navy">
-                            {{ user.role|capitalize }}
+            <!-- ======================================= -->
+            <!-- SECTION 4: ACCOUNT INFORMATION          -->
+            <!-- ======================================= -->
+            <section class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="bento-surface p-6 md:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-4 border-b border-gray-200">
+                        <div>
+                            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1">System Account</span>
+                            <h2 class="text-2xl font-display font-bold uppercase text-[#111111]">Account Information</h2>
+                        </div>
+                        <div class="text-sm text-gray-500">
+                            Account ID: <span class="font-semibold text-[#111111] font-mono">{{ user.id }}</span>
                         </div>
                     </div>
 
-                    <div class="p-5 bg-gray-50 border border-gray-100 rounded">
-                        <div class="profile-label">Account Status</div>
-
-                        <div class="text-base font-semibold text-green-700">
-                            Active
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 bg-[#fdf5f5]/60 border border-gray-200 rounded-xl">
+                            <div class="profile-label">System Role</div>
+                            <div class="text-base font-semibold text-[#111111]">{{ user.role|capitalize }}</div>
                         </div>
-                    </div>
-
-                    <div class="p-5 bg-gray-50 border border-gray-100 rounded">
-                        <div class="profile-label">Organization</div>
-
-                        <div class="text-sm font-semibold text-brand-navy">
-                            {{ user.organization or 'Not provided' }}
+                        <div class="p-4 bg-[#fdf5f5]/60 border border-gray-200 rounded-xl">
+                            <div class="profile-label">Account Status</div>
+                            <div class="text-base font-semibold text-[#111111]">Active</div>
                         </div>
-                    </div>
-
-                    <div class="p-5 bg-gray-50 border border-gray-100 rounded">
-                        <div class="profile-label">Region</div>
-
-                        <div class="text-sm font-semibold text-brand-navy">
-                            {{ user.region or 'Not provided' }}
+                        <div class="p-4 bg-[#fdf5f5]/60 border border-gray-200 rounded-xl">
+                            <div class="profile-label">Organization</div>
+                            <div class="text-sm font-semibold text-[#111111]">{{ user.organization or 'Not provided' }}</div>
+                        </div>
+                        <div class="p-4 bg-[#fdf5f5]/60 border border-gray-200 rounded-xl">
+                            <div class="profile-label">Region</div>
+                            <div class="text-sm font-semibold text-[#111111]">{{ user.region or 'Not provided' }}</div>
                         </div>
                     </div>
                 </div>
             </section>
-
         </div>
     </main>
 
-
-    <!-- FOOTER -->
-    <footer class="bg-brand-navy text-gray-300 py-14 border-t border-white/10 mt-auto">
-
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
-
+    <!-- FOOTER (BLACK & RED EDITORIAL) -->
+    <footer class="bg-[#111111] text-gray-300 py-14 border-t border-gray-800 mt-auto">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
             <div>
                 <a href="/" aria-label="CDVH Home" class="inline-block group">
-                    <span class="font-display font-bold text-2xl text-white block mb-3 group-hover:text-brand-red transition">
-                        CDVH<span class="text-brand-red">.</span>
-                    </span>
+                    <span class="font-display font-bold text-2xl text-white block mb-3 group-hover:text-brand-red transition">CDVH<span class="text-brand-red">.</span></span>
                 </a>
-
-                <p class="text-gray-400 text-xs leading-relaxed">
-                    Community Disaster Volunteer Hub. AI-assisted platform
-                    for rapid response coordination across Kerala.
-                </p>
+                <p class="text-gray-400 text-xs leading-relaxed">Community Disaster Volunteer Hub. Integrated platform for rapid response coordination across Kerala.</p>
             </div>
-
             <div>
-                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">
-                    Platform
-                </h4>
-
+                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">Quick Links</h4>
                 <ul class="space-y-2 text-gray-400 text-xs">
-                    <li>
-                        <a href="#capabilities" class="hover:text-white transition">
-                            Volunteer Skills
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#readiness" class="hover:text-white transition">
-                            Readiness
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/pages/login.html?mode=register" class="hover:text-white transition">
-                            Create Account
-                        </a>
-                    </li>
+                    <li><a href="#capabilities" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Volunteer Skills</a></li>
+                    <li><a href="#readiness" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Readiness</a></li>
+                    <li><a href="/pages/login.html?mode=register" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Create Account</a></li>
                 </ul>
             </div>
-
             <div>
-                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">
-                    Resources
-                </h4>
-
+                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">Resources</h4>
                 <ul class="space-y-2 text-gray-400 text-xs">
-                    <li>
-                        <a href="/coordinator/dashboard" class="hover:text-white transition">
-                            Coordinator Dashboard
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/docs" class="hover:text-white transition">
-                            API Documentation
-                        </a>
-                    </li>
+                    <li><a href="/coordinator/dashboard" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Coordinator Dashboard</a></li>
+                    <li><a href="/docs" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>API Documentation</a></li>
                 </ul>
             </div>
-
             <div>
-                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">
-                    Emergency Contact
-                </h4>
-
-                <ul class="space-y-2 text-gray-400 text-xs">
-                    <li>112 · Emergency Line</li>
-                    <li>Kerala, India</li>
+                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">Contact Us</h4>
+                <ul class="space-y-2.5 text-gray-400 text-xs">
+                    <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0 text-[10px] font-bold">112</span><span>Emergency Line</span></li>
+                    <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0 text-[10px] font-bold">KL</span><span>Kerala, India</span></li>
                 </ul>
             </div>
         </div>
-
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 mt-10 pt-6 border-t border-white/10 text-center text-xs text-gray-500">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mt-10 pt-6 border-t border-white/10 text-center text-xs text-gray-500">
             &copy; 2026 Community Disaster Volunteer Hub. All rights reserved.
         </div>
     </footer>
 
-
     <!-- FLOATING RAG CHATBOT -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-
-        <!-- Chat Window -->
-        <div
-            id="chatWindow"
-            class="bg-white w-[calc(100vw-2rem)] sm:w-[50vw] lg:w-[45vw] max-w-2xl h-[75vh] min-h-[350px] max-h-[80vh] rounded-xl shadow-2xl border border-gray-200 mb-4 {% if not chat_open %}hidden{% else %}flex{% endif %} flex-col overflow-hidden animate-fade-in"
-        >
-            <!-- Chat Header -->
-            <div class="bg-brand-navy p-4 flex justify-between items-center text-white">
-
+        <div id="chatWindow" class="bg-white w-[calc(100vw-2rem)] sm:w-[450px] h-[500px] rounded-2xl shadow-2xl border border-gray-200 mb-4 {% if not chat_open %}hidden{% else %}flex{% endif %} flex-col overflow-hidden">
+            <div class="bg-[#111111] p-4 flex justify-between items-center text-white border-b-2 border-brand-red">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded bg-brand-red flex items-center justify-center font-bold" aria-hidden="true">
-                        💬
+                    <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center font-bold" aria-hidden="true">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                     </div>
-
                     <div>
-                        <h4 class="font-semibold text-sm">
-                            CDVH Assistant
-                        </h4>
-
-                        <p class="text-[10px] text-gray-300 uppercase tracking-widest">
-                            RAG Knowledge Base
-                        </p>
+                        <h4 class="font-semibold text-sm">CDVH Assistant</h4>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest">RAG Knowledge Base</p>
                     </div>
                 </div>
-
-                <div class="flex items-center gap-2">
-                    <button
-                        id="chatCloseButton"
-                        type="button"
-                        class="text-gray-300 hover:text-white transition"
-                        aria-label="Close chat"
-                    >
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M6 18L18 6M6 6l12 12"
-                            />
-                        </svg>
-                    </button>
+                <button id="chatCloseButton" type="button" class="text-gray-300 hover:text-white transition" aria-label="Close chat">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3" aria-live="polite" aria-label="Chat messages">
+                <div class="bg-white p-3 rounded-xl border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-xs">
+                    Hello {{ user.first_name or 'volunteer' }}! I can help you find information in the available disaster guidelines.
                 </div>
             </div>
-
-            <!-- Chat Messages -->
-            <div
-                id="chatMessages"
-                class="flex-1 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3"
-                aria-live="polite"
-                aria-label="Chat messages"
-            >
-                <div class="bg-white p-3 rounded-lg rounded-tl-none border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-sm">
-                    Hello {{ user.first_name or 'volunteer' }}!
-                    I can help you find information in the available disaster guidelines.
-                </div>
-            </div>
-
-            <!-- Chat Input -->
-            <form
-                id="chatForm"
-                method="POST"
-                action="/chat#chatWindow"
-                class="p-3 bg-white border-t border-gray-200 flex gap-2"
-            >
-                <input
-                    type="text"
-                    name="question"
-                    id="chatInput"
-                    placeholder="Ask a question..."
-                    required
-                    autocomplete="off"
-                    maxlength="1000"
-                    class="flex-1 min-w-0 px-3 py-2 bg-gray-100 border-none rounded text-sm focus:outline-none focus:ring-1 focus:ring-brand-navy"
-                >
-
-                <button
-                    type="submit"
-                    class="bg-brand-red hover:bg-red-700 text-white px-3 py-2 rounded transition"
-                    aria-label="Send message"
-                >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-                        />
-                    </svg>
+            <form id="chatForm" method="POST" action="/chat#chatWindow" class="p-3 bg-white border-t border-gray-200 flex gap-2">
+                <label for="chatInput" class="visually-hidden">Ask a question</label>
+                <input type="text" name="question" id="chatInput" placeholder="Ask a question..." required autocomplete="off" maxlength="1000" class="flex-1 min-w-0 px-3 py-2 bg-gray-100 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111]">
+                <button type="submit" class="bg-brand-red hover:bg-[#111111] text-white px-3.5 py-2 rounded-xl transition" aria-label="Send message">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
                 </button>
             </form>
         </div>
 
-        <!-- Chat Toggle -->
-        <button
-            id="chatToggleButton"
-            type="button"
-            class="w-14 h-14 bg-brand-navy hover:bg-[#152e59] text-white rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 border-2 border-white"
-            aria-label="Open CDVH chat"
-            aria-expanded="false"
-            aria-controls="chatWindow"
-        >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-                />
-            </svg>
+        <button id="chatToggleButton" type="button" class="w-12 h-12 bg-[#111111] hover:bg-brand-red text-white rounded-full flex items-center justify-center shadow-xl transition border-2 border-white" aria-label="Open CDVH chat" aria-expanded="false" aria-controls="chatWindow">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
         </button>
     </div>
 
-
-    <!-- Application Scripts (Animations Only) -->
-    <script src="/assets/js/animations.js" defer></script>
-
-
-    <!-- LOGOUT -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const logoutButton = document.getElementById("logoutButton");
-
-            if (!logoutButton) {
-                return;
-            }
-
-            logoutButton.addEventListener("click", async () => {
-                const originalText = logoutButton.textContent;
-
-                logoutButton.disabled = true;
-                logoutButton.textContent = "Signing out...";
-
-                try {
-                    const response = await fetch("/auth/logout", {
-                        method: "POST",
-                        credentials: "same-origin",
-                        headers: {
-                            "Accept": "application/json"
-                        }
-                    });
-
-                    if (!response.ok) {
-                        console.error(
-                            "Logout request failed:",
-                            response.status
-                        );
-                    }
-                } catch (error) {
-                    console.error("Logout request error:", error);
-                } finally {
-                    localStorage.removeItem("cdvh_access_token");
-                    localStorage.removeItem("cdvh_user");
-                    localStorage.removeItem("cdvh_user_role");
-
-                    window.location.replace("/pages/login.html");
-                }
-            });
-        });
-
-        // Skill Modal Handlers
-        function openVolunteerSkillModal() {
-            const modal = document.getElementById("volunteerSkillModal");
-            if (modal) {
-                modal.classList.remove("hidden");
-                document.body.classList.add("overflow-hidden");
-            }
-        }
-
-        function closeVolunteerSkillModal() {
-            const modal = document.getElementById("volunteerSkillModal");
-            if (modal) {
-                modal.classList.add("hidden");
-                document.body.classList.remove("overflow-hidden");
-            }
-        }
-
-        // Close on escape key
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                closeVolunteerSkillModal();
-            }
-        });
-    </script>
-
-    <!-- UPDATE SKILLS MODAL -->
-    <div id="volunteerSkillModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeVolunteerSkillModal()">
-        <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative border border-gray-100 animate-fade-in my-8" onclick="event.stopPropagation()">
-            <!-- Close Button -->
-            <button type="button" onclick="closeVolunteerSkillModal()" class="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition" aria-label="Close modal">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <div class="w-10 h-10 rounded bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-lg">
-                    ✓
-                </div>
+    <!-- UPDATE SKILLS NATIVE <dialog> MODAL -->
+    <dialog id="volunteerSkillModal" closedby="any" aria-labelledby="volunteerSkillModalTitle">
+        <div class="bg-white rounded-2xl shadow-2xl w-full overflow-hidden border border-gray-200">
+            <div class="bg-[#111111] p-6 text-white flex justify-between items-center border-b-2 border-brand-red">
                 <div>
                     <span class="text-brand-red text-[10px] font-bold uppercase tracking-widest block">Deployment Competencies</span>
-                    <h3 class="text-xl font-display font-bold uppercase text-brand-navy">Update Volunteer Skills</h3>
+                    <h1 id="volunteerSkillModalTitle" class="text-xl font-display font-bold uppercase">Update Volunteer Skills</h1>
                 </div>
+                <button type="button" onclick="closeVolunteerSkillModal()" class="text-gray-300 hover:text-white transition text-2xl font-bold leading-none" aria-label="Close modal">&times;</button>
             </div>
 
-            <form action="/volunteer/skills/update" method="post" class="space-y-4">
-                <!-- Skill 1 (Primary) -->
+            <form action="/volunteer/skills/update" method="post" class="p-6 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1.5 uppercase tracking-wider">
-                        Primary Skill <span class="text-brand-red">*</span>
-                    </label>
-                    <select name="skill1" required class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm focus:outline-none focus:border-brand-navy focus:bg-white transition">
+                    <label for="volSkill1" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Primary Skill <span class="text-brand-red">*</span></label>
+                    <select id="volSkill1" name="skill1" autofocus required class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] focus:bg-white transition">
                         <option value="" disabled {% if not user.skill1 %}selected{% endif %}>Select primary skill</option>
                         <option value="Medical" {% if user.skill1 == 'Medical' %}selected{% endif %}>Medical (First Aid, CPR, Triage, Clinical Support)</option>
-                        <option value="Rescue" {% if user.skill1 == 'Rescue' %}selected{% endif %}>Rescue (Search & Rescue, Water Safety, Evacuation)</option>
+                        <option value="Rescue" {% if user.skill1 == 'Rescue' %}selected{% endif %}>Rescue (Search &amp; Rescue, Water Safety, Evacuation)</option>
                         <option value="Food Supply" {% if user.skill1 == 'Food Supply' %}selected{% endif %}>Food Supply (Logistics, Ration Packing, Clean Water)</option>
                         <option value="Ambulance" {% if user.skill1 == 'Ambulance' %}selected{% endif %}>Ambulance (Emergency Patient Transport, EMT Support)</option>
                         <option value="Driving" {% if user.skill1 == 'Driving' %}selected{% endif %}>Driving (Supply Transit, Heavy Transport, Evac Vans)</option>
                     </select>
                 </div>
 
-                <!-- Skill 2 (Secondary) -->
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1.5 uppercase tracking-wider">
-                        Secondary Skill (Optional)
-                    </label>
-                    <select name="skill2" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm focus:outline-none focus:border-brand-navy focus:bg-white transition">
+                    <label for="volSkill2" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Secondary Skill (Optional)</label>
+                    <select id="volSkill2" name="skill2" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] focus:bg-white transition">
                         <option value="" {% if not user.skill2 %}selected{% endif %}>None / Not applicable</option>
                         <option value="Medical" {% if user.skill2 == 'Medical' %}selected{% endif %}>Medical (First Aid, CPR, Triage, Clinical Support)</option>
-                        <option value="Rescue" {% if user.skill2 == 'Rescue' %}selected{% endif %}>Rescue (Search & Rescue, Water Safety, Evacuation)</option>
+                        <option value="Rescue" {% if user.skill2 == 'Rescue' %}selected{% endif %}>Rescue (Search &amp; Rescue, Water Safety, Evacuation)</option>
                         <option value="Food Supply" {% if user.skill2 == 'Food Supply' %}selected{% endif %}>Food Supply (Logistics, Ration Packing, Clean Water)</option>
                         <option value="Ambulance" {% if user.skill2 == 'Ambulance' %}selected{% endif %}>Ambulance (Emergency Patient Transport, EMT Support)</option>
                         <option value="Driving" {% if user.skill2 == 'Driving' %}selected{% endif %}>Driving (Supply Transit, Heavy Transport, Evac Vans)</option>
                     </select>
                 </div>
 
-                <!-- Skill 3 (Tertiary) -->
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1.5 uppercase tracking-wider">
-                        Tertiary Skill (Optional)
-                    </label>
-                    <select name="skill3" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm focus:outline-none focus:border-brand-navy focus:bg-white transition">
+                    <label for="volSkill3" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Tertiary Skill (Optional)</label>
+                    <select id="volSkill3" name="skill3" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] focus:bg-white transition">
                         <option value="" {% if not user.skill3 %}selected{% endif %}>None / Not applicable</option>
                         <option value="Medical" {% if user.skill3 == 'Medical' %}selected{% endif %}>Medical (First Aid, CPR, Triage, Clinical Support)</option>
-                        <option value="Rescue" {% if user.skill3 == 'Rescue' %}selected{% endif %}>Rescue (Search & Rescue, Water Safety, Evacuation)</option>
+                        <option value="Rescue" {% if user.skill3 == 'Rescue' %}selected{% endif %}>Rescue (Search &amp; Rescue, Water Safety, Evacuation)</option>
                         <option value="Food Supply" {% if user.skill3 == 'Food Supply' %}selected{% endif %}>Food Supply (Logistics, Ration Packing, Clean Water)</option>
                         <option value="Ambulance" {% if user.skill3 == 'Ambulance' %}selected{% endif %}>Ambulance (Emergency Patient Transport, EMT Support)</option>
                         <option value="Driving" {% if user.skill3 == 'Driving' %}selected{% endif %}>Driving (Supply Transit, Heavy Transport, Evac Vans)</option>
                     </select>
                 </div>
 
-                <!-- Years of Experience -->
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1.5 uppercase tracking-wider">
-                        Years of Experience
-                    </label>
-                    <input type="number" name="years_experience" min="0" max="60" value="{{ user.years_experience if user.years_experience is not none else 0 }}"
-                           class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm focus:outline-none focus:border-brand-navy focus:bg-white transition">
+                    <label for="volExpInput" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Years of Experience</label>
+                    <input id="volExpInput" type="number" name="years_experience" min="0" max="60" value="{{ user.years_experience if user.years_experience is not none else 0 }}" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] focus:bg-white transition">
                 </div>
 
-                <!-- Prior Experience Summary -->
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1.5 uppercase tracking-wider">
-                        Prior Experience Summary
-                    </label>
-                    <textarea name="previous_experience" rows="3" placeholder="Briefly describe past relief work, certifications, or field deployments..."
-                              class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm focus:outline-none focus:border-brand-navy focus:bg-white transition resize-none">{{ user.previous_experience or '' }}</textarea>
+                    <label for="volPrevExpInput" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Prior Experience Summary</label>
+                    <textarea id="volPrevExpInput" name="previous_experience" rows="3" placeholder="Briefly describe past relief work, certifications, or field deployments..." class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] focus:bg-white transition">{{ user.previous_experience or '' }}</textarea>
                 </div>
 
-                <!-- Modal Actions -->
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
-                    <button type="button" onclick="closeVolunteerSkillModal()" class="px-4 py-2.5 border border-gray-200 text-gray-600 rounded text-xs font-semibold hover:bg-gray-50 transition">
-                        Cancel
-                    </button>
-                    <button type="submit" class="btn-ripple bg-brand-navy hover:bg-[#152e59] text-white px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider transition shadow-md">
-                        Save Skills
-                    </button>
+                    <button type="button" onclick="closeVolunteerSkillModal()" class="px-5 py-2 border border-gray-300 text-gray-700 rounded-full text-xs font-bold uppercase hover:bg-gray-100 transition">Cancel</button>
+                    <button type="submit" class="bg-[#111111] hover:bg-brand-red text-white px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition">Save Skills</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
+
+    <script src="/assets/js/animations.js" defer></script>
 
     <script>
-    /* Deployments: clean classic scroll reveal, tab filters, fold, ripple */
     (function () {
         var root = document.querySelector('#deployments .dp');
         if (!root) return;
@@ -1365,11 +1060,7 @@
             cards.forEach(function (c) {
                 var show = f === 'all' || c.dataset.status === f;
                 c.style.display = show ? '' : 'none';
-                if (show) {
-                    n++;
-                    c.classList.add('visible');
-                    c.classList.add('active');
-                }
+                if (show) { n++; }
             });
             if (none) none.hidden = n > 0;
         }
@@ -1385,19 +1076,6 @@
             if (!b) return;
             var shut = document.getElementById(b.getAttribute('aria-controls')).classList.toggle('shut');
             b.setAttribute('aria-expanded', !shut);
-        });
-        root.addEventListener('pointerdown', function (e) {
-            var b = e.target.closest('.dp-btn');
-            if (!b || RM) return;
-            var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2, d = document.createElement('span');
-            d.className = 'dp-ripple';
-            d.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
-            b.appendChild(d);
-            setTimeout(function () { d.remove(); }, 650);
-        });
-        root.addEventListener('submit', function (e) {
-            var b = e.target.querySelector('.dp-btn');
-            if (b) b.classList.add('busy');
         });
     })();
     </script>

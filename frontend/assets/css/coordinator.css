@@ -1,210 +1,120 @@
 /* ======================================================================
-   CDVH | Coordinator Dashboard Refined Curved Design System
-   Matches admin-dashboard.html and index.html classic visual identity
-   Refined curved geometry (rounded-xl, 12px radius) with smooth animations
-   Background image decorations, real imagery across tasks and alerts
-   NO AI ideas, NO blinking dots, NO neon gradients, NO progress bars
-   Palette: #0b1b36 (Navy), #e62429 (Red), #2a7bbd (Blue), #f0c040 (Yellow)
+   CDVH | Coordinator Dashboard Editorial Design System
+   Clean Black (#111111), White (#ffffff), Bold Red (#e62429), Soft Blush (#fdf5f5)
    ====================================================================== */
 @import url("style.css");
 
-/* --- Base Body & Clean Canvas --- */
 body {
     font-family: 'Inter', sans-serif;
-    background-color: #f8f9fa;
+    background-color: #ffffff;
+    color: #111111;
     margin: 0;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
 
-/* --- Clean Custom Scrollbar --- */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+::-webkit-scrollbar-track { background: #f3f4f6; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 
-/* --- Refined Curved Card with Smooth Hover Elevation --- */
+/* Editorial Minimalist Glass Cards & Panels */
 .curved-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 20px -6px rgba(17, 17, 17, 0.06);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
     position: relative;
     overflow: hidden;
 }
 
 .curved-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px -4px rgba(11, 27, 54, 0.10), 0 4px 10px -2px rgba(11, 27, 54, 0.04);
-    border-bottom-color: #cbd5e1;
-    border-left-color: #cbd5e1;
-    border-right-color: #cbd5e1;
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 32px -10px rgba(17, 17, 17, 0.10);
+    border-color: rgba(17, 17, 17, 0.11);
 }
 
-/* --- Refined Curved Panel Container (Matches Admin Sections) --- */
 .curved-panel {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px -2px rgba(11, 27, 54, 0.05);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 20px -6px rgba(17, 17, 17, 0.06);
     overflow: hidden;
     position: relative;
 }
 
-/* --- Curved Image Container with Smooth Hover Zoom --- */
-.curved-img-wrap {
-    overflow: hidden;
-    position: relative;
-    background-color: #f3f4f6;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-.curved-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.curved-card:hover .curved-img-wrap img {
-    transform: scale(1.06);
-}
-
-/* --- Refined Curved Badges --- */
 .badge-curved {
-    border-radius: 6px;
+    border-radius: 9999px;
     font-size: 0.6875rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 0.25rem 0.6rem;
+    padding: 0.25rem 0.7rem;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
 }
 
-/* --- Refined Curved Buttons --- */
 .btn-curved {
-    border-radius: 8px;
+    border-radius: 9999px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     transition: all 0.2s ease;
 }
 
-/* --- Button Ripple Animation (Matches Index & Admin) --- */
 .btn-ripple {
     position: relative;
     overflow: hidden;
 }
-.btn-ripple::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.16);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-.btn-ripple:hover::after {
-    transform: scaleX(1);
-}
 
-/* --- Refined Filter Tabs --- */
 .filter-tab-btn {
-    border-radius: 6px;
+    border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid #e5e7eb;
-    background: #ffffff;
+    letter-spacing: 0.04em;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid transparent;
+    background: transparent;
     color: #4b5563;
     transition: all 0.2s ease;
 }
 .filter-tab-btn.active {
-    background: #0b1b36;
+    background: #111111;
     color: #ffffff;
-    border-color: #0b1b36;
-    box-shadow: 0 2px 6px rgba(11, 27, 54, 0.12);
+    border-color: #111111;
 }
 .filter-tab-btn:hover:not(.active) {
-    background: #f8fafc;
-    color: #0b1b36;
-    border-color: #cbd5e1;
+    background: #ffffff;
+    color: #111111;
 }
 
-/* --- Background Image Decorations with Subtle Low Opacity --- */
+.site-bg-overlay,
 .bg-decorated-layer {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    pointer-events: none;
+    display: none;
 }
 
-.site-bg-overlay {
-    position: fixed;
-    inset: 0;
-    background-image: url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1920&q=80');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0.10;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* --- Modal Overlay & Curved Pop-In Animation --- */
-.modal-overlay {
-    background-color: rgba(11, 27, 54, 0.65);
-    backdrop-filter: blur(4px);
-}
-@keyframes modalPopIn {
-    from {
-        opacity: 0;
-        transform: scale(0.96) translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-.modal-card {
-    border-radius: 12px;
-    animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* --- Tabular Numbers for Counters --- */
 .counter-num {
     font-variant-numeric: tabular-nums;
 }
 
-/* --- Accessible Form Controls --- */
-:is(#newTaskModal, #coordinatorSkillModal, #reports) :is(input, select, textarea) {
-    border-radius: 8px;
+:is(#newTaskModal, #reports) :is(input, select, textarea) {
+    border-radius: 10px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-:is(#newTaskModal, #coordinatorSkillModal, #reports) :is(input, select, textarea):focus {
-    border-color: #0b1b36 !important;
+:is(#newTaskModal, #reports) :is(input, select, textarea):focus {
+    border-color: #111111 !important;
     outline: none !important;
-    box-shadow: 0 0 0 3px rgba(11, 27, 54, 0.12) !important;
+    box-shadow: 0 0 0 3px rgba(230, 36, 41, 0.14) !important;
 }
 
-/* --- Staggered Entrance Utility --- */
-.stagger-item {
-    animation: itemFadeIn 0.35s ease-out forwards;
-}
-@keyframes itemFadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* --- Motion Reduction Accessibility --- */
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
         animation-duration: 0.01ms !important;
@@ -213,9 +123,6 @@ body {
         scroll-behavior: auto !important;
     }
     .curved-card:hover {
-        transform: none !important;
-    }
-    .curved-card:hover .curved-img-wrap img {
         transform: none !important;
     }
 }

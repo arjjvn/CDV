@@ -21,19 +21,9 @@ app = FastAPI(
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
-ASSETS_DIR = FRONTEND_DIR / "assets"
-PAGES_DIR = FRONTEND_DIR / "pages"
+ASSETS_DIR = BASE_DIR / "Frontend" / "assets"
 
-
-@app.on_event("startup")
-def startup():
-    create_tables()
-
-
-# Static File Mounts
 app.mount("/assets", StaticFiles(directory=ASSETS_DIR), name="assets")
-app.mount("/pages", StaticFiles(directory=PAGES_DIR), name="pages")
 
 app.include_router(emergency.router)
 app.include_router(auth_routes.router)

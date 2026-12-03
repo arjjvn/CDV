@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b1b36">
+    <meta name="theme-color" content="#111111">
 
     <title>CDVH | Coordinator Dashboard</title>
 
@@ -25,7 +25,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
 
     <!-- Tailwind CSS CDN -->
@@ -41,77 +41,65 @@
                     },
                     colors: {
                         brand: {
-                            navy:      '#0b1b36',
+                            navy:      '#111111',
+                            ink:       '#111111',
                             red:       '#e62429',
-                            blue:      '#2a7bbd',
+                            blue:      '#111111',
                             yellow:    '#f0c040',
-                            beige:     '#f8f5f0',
-                            textDark:  '#111827',
+                            blush:     '#fdf5f5',
+                            beige:     '#fdf5f5',
+                            textDark:  '#111111',
                             textMuted: '#6b7280'
                         }
-                    },
-                    boxShadow: {
-                        card:  '0 2px 6px rgba(0,0,0,0.06)',
-                        curved: '0 4px 14px rgba(11,27,54,0.07)'
                     }
                 }
             }
         };
     </script>
 
-    <!-- Coordinator Refined Curved Stylesheet -->
     <link rel="stylesheet" href="/assets/css/coordinator.css">
-
-    <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; }
-    </style>
 </head>
 
-<body class="bg-[#f8f9fa] text-brand-textDark flex flex-col min-h-screen relative">
+<body class="bg-white text-[#111111] flex flex-col min-h-screen relative">
 
-    <!-- Global Subtle Low-Opacity Background Image Overlay -->
-    <div class="site-bg-overlay" aria-hidden="true"></div>
+    <a href="#main-content" class="visually-hidden bg-[#111111] text-white px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full top-3 left-3 z-50">Skip to main content</a>
 
     <!-- ============================================= -->
-    <!-- HEADER (CLASSIC CDVH NAV)                     -->
+    <!-- HEADER (MINIMALIST GLASS BAR)                 -->
     <!-- ============================================= -->
-    <header class="bg-white/95 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-40 transition-shadow">
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 py-3.5 flex justify-between items-center gap-5">
-            <!-- Brand Logo -->
-            <a href="/" class="flex items-center gap-3" aria-label="CDVH Home">
+    <header class="glass-header sticky top-0 z-40 transition-shadow">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex justify-between items-center gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0" aria-label="CDVH Home">
                 <div class="grid grid-cols-2 gap-1" aria-hidden="true">
-                    <span class="w-3.5 h-3.5 bg-brand-red rounded-xs"></span>
-                    <span class="w-3.5 h-3.5 bg-brand-navy rounded-xs"></span>
-                    <span class="w-3.5 h-3.5 bg-brand-navy rounded-xs"></span>
-                    <span class="w-3.5 h-3.5 bg-brand-red rounded-xs"></span>
+                    <span class="w-3 h-3 bg-brand-red"></span>
+                    <span class="w-3 h-3 bg-[#111111]"></span>
+                    <span class="w-3 h-3 bg-[#111111]"></span>
+                    <span class="w-3 h-3 bg-brand-red"></span>
                 </div>
-                <span class="text-2xl font-display font-bold text-brand-navy">
+                <span class="text-2xl font-display font-bold tracking-tight text-[#111111]">
                     CDVH<span class="text-brand-red">.</span>
                 </span>
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex gap-6 text-sm font-semibold">
-                <a href="#dl-alerts" class="text-brand-red flex items-center gap-1.5 hover:text-red-700 transition">
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#111111]">
+                <a href="#dl-alerts" class="text-brand-red font-semibold flex items-center gap-1.5 hover:opacity-80 transition">
                     <span>Emergency Alerts</span>
                     {% if disasters %}
-                        <span class="bg-brand-red text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                        <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                             {{ disasters|length }}
                         </span>
                     {% endif %}
                 </a>
-                <a href="#active-tasks" class="text-gray-700 hover:text-brand-red transition">Deployments</a>
-                <a href="#volunteer-pool" class="text-gray-700 hover:text-brand-red transition">Volunteer Roster</a>
-                <a href="#reports" class="text-gray-700 hover:text-brand-red transition">Field Reports</a>
-                <a href="/profile" class="text-gray-700 hover:text-brand-red transition">My Profile</a>
+                <a href="#active-tasks" class="hover:text-brand-red transition">Deployments</a>
+                <a href="#volunteer-pool" class="hover:text-brand-red transition">Volunteer Roster</a>
+                <a href="#sectors" class="hover:text-brand-red transition">Sectors</a>
+                <a href="#reports" class="hover:text-brand-red transition">Field Reports</a>
+                <a href="/profile" class="hover:text-brand-red transition">Profile</a>
             </nav>
 
-            <!-- User Info & Sign Out -->
-            <div class="flex items-center gap-4 border-l border-gray-200 pl-4">
+            <div class="flex items-center gap-3.5">
                 <div class="hidden sm:block text-right">
-                    <div class="text-sm font-bold text-brand-navy">
+                    <div class="text-xs font-bold text-[#111111]">
                         {{ user.first_name or 'Coordinator' }} {{ user.last_name or '' }}
                     </div>
                     <div class="text-[10px] uppercase tracking-wider font-bold text-brand-red">
@@ -119,718 +107,781 @@
                     </div>
                 </div>
 
-                <a href="/profile" class="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold border-2 border-white shadow-sm overflow-hidden hover:ring-2 hover:ring-brand-red transition" title="View Profile">
+                <a href="/profile" class="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs border border-gray-200 overflow-hidden hover:ring-2 hover:ring-brand-red transition" title="View Profile">
                     {% if user.profile_image %}
-                        <img src="{{ user.profile_image }}" alt="{{ user.first_name }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
+                        <img src="{{ user.profile_image }}" alt="{{ user.first_name or 'Coordinator' }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
                     {% else %}
                         <span>{{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'C' }}</span>
                     {% endif %}
                 </a>
 
-                <a id="logoutButton" href="/auth/logout" onclick="try{localStorage.clear();sessionStorage.clear();}catch(e){}" class="btn-ripple text-xs text-gray-700 hover:text-brand-red border border-gray-300 px-3 py-1.5 rounded-lg font-semibold transition bg-white shadow-xs">
-                    Sign out
+                <a id="logoutButton" href="/auth/logout" onclick="try{localStorage.clear();sessionStorage.clear();}catch(e){}" class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white pl-4 pr-2 py-1.5 rounded-full text-xs font-semibold transition">
+                    <span>Sign out</span>
+                    <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </span>
                 </a>
             </div>
         </div>
     </header>
 
-
     <!-- ============================================= -->
     <!-- MAIN CONTENT                                  -->
     <!-- ============================================= -->
-    <main class="flex-1 pb-16 relative">
+    <main id="main-content" tabindex="-1" class="flex-1 pb-20">
 
-        <!-- ========================================= -->
-        <!-- HERO & STATISTICS WITH BACKGROUND PHOTO   -->
-        <!-- ========================================= -->
-        <section id="overview" class="relative">
-            <div class="relative w-full flex flex-col md:flex-row min-h-[420px] bg-brand-navy overflow-hidden">
-                <!-- Decorative Photographic Background Layer (Subtle Low Opacity) -->
-                <div class="absolute inset-0 bg-cover bg-center opacity-8 pointer-events-none mix-blend-luminosity"
-                     style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=80');">
-                </div>
-                <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/95 to-brand-navy/80 z-[1]"></div>
+        <!-- HERO BANNER (FULL-WIDTH PHOTO + DIRECTIONAL OPACITY + FIELD PICTURES) -->
+        <section id="overview" class="w-full relative overflow-hidden bg-[#111111] min-h-[460px] flex items-center mb-12 border-b-4 border-brand-red">
+            <img
+                src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1800&q=85"
+                alt="Kerala disaster volunteer coordination network"
+                class="absolute inset-0 w-full h-full object-cover opacity-75"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1800&q=85';"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#111111]/90 via-[#111111]/68 to-[#111111]/28"></div>
 
-                <!-- Left 60% Content -->
-                <div class="relative z-10 w-full md:w-[60%] text-white px-6 py-14 md:px-16 lg:px-28 flex flex-col justify-center">
-                    <span class="text-brand-red uppercase font-bold tracking-widest text-xs mb-3.5 inline-block reveal">
+            <div class="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-4">
                         Coordinator Command Center
                     </span>
 
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold uppercase leading-tight reveal delay-100">
-                        Disaster Relief<br>
-                        <span class="text-brand-yellow">
-                            Operations Hub.
-                        </span>
+                    <h1 class="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-6xl leading-[1.15] text-white tracking-tight">
+                        <span class="inline-block bg-white text-[#111111] px-2.5 py-0.5 mr-1 mb-1">DISASTER</span>
+                        <span class="inline-block bg-brand-red text-white px-2.5 py-0.5 mr-1 mb-1">RELIEF</span>
+                        <span class="inline-block bg-white text-[#111111] px-2.5 py-0.5 mb-1">OPERATIONS</span>
+                        <span class="block mt-1">HUB FOR KERALA.</span>
                     </h1>
 
-                    <p class="text-gray-300 leading-relaxed max-w-xl mt-4 text-sm sm:text-base font-normal reveal delay-200">
-                        Welcome back, {{ user.first_name or 'Coordinator' }}. Triage incoming distress transmissions, dispatch field response tasks, and coordinate verified volunteers across all Kerala sectors.
+                    <p class="text-gray-100 text-sm sm:text-base mt-5 max-w-xl leading-relaxed">
+                        Welcome back, {{ user.first_name or 'Coordinator' }}. Review incoming distress reports, create deployment tasks manually, and assign verified volunteers across Kerala sectors.
                     </p>
 
-                    <div class="flex flex-wrap gap-4 mt-7 reveal delay-300">
-                        <button onclick="openNewTaskModal()" class="btn-ripple btn-curved bg-brand-red hover:bg-red-700 text-white px-6 py-3 text-xs font-bold uppercase tracking-wider transition shadow-md">
-                            + Create Deployment Task
+                    <div class="flex flex-wrap items-center gap-3 mt-7">
+                        <button type="button" onclick="openNewTaskModal()" class="inline-flex items-center gap-2.5 bg-white hover:bg-gray-100 text-[#111111] pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition shadow-md">
+                            <span>Create Deployment Task</span>
+                            <span class="w-7 h-7 rounded-full bg-brand-red text-white inline-flex items-center justify-center" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                            </span>
                         </button>
-                        <a href="#dl-alerts" class="btn-curved border border-white/40 hover:bg-white/10 text-white px-6 py-3 text-xs font-bold uppercase tracking-wider transition">
-                            View Alerts
+                        <a href="#dl-alerts" class="inline-flex items-center gap-2.5 bg-[#111111]/60 backdrop-blur-sm border border-white/50 hover:bg-white/15 text-white pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                            <span>View Incident Alerts</span>
+                            <span class="w-7 h-7 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </span>
                         </a>
                     </div>
-                </div>
 
-                <!-- Right 40% Image with Soft Curved Frame -->
-                <div class="relative z-10 hidden md:block md:w-[40%] bg-brand-red reveal-right">
-                    <img
-                        src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=80"
-                        alt="CDVH disaster response operations"
-                        class="w-full h-full object-cover border-l-8 border-white"
-                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80';"
-                    >
-                </div>
-            </div>
-
-            <!-- CLASSIC SOLID RED STATISTICS STRIP WITH SUBTLE BG IMAGE -->
-            <div class="relative bg-brand-red text-white overflow-hidden border-b border-red-700">
-                <!-- Background Decoration Layer (Subtle Low Opacity) -->
-                <div class="absolute inset-0 bg-cover bg-center opacity-8 pointer-events-none mix-blend-overlay"
-                     style="background-image: url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1600&q=80');">
-                </div>
-
-                <div class="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-16 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                    <div class="border-r border-red-500/40 last:border-r-0 reveal delay-100">
-                        <div class="text-3xl lg:text-5xl font-display font-bold counter-num" data-counter="{{ disasters|length }}">
-                            {{ disasters|length }}
+                    <!-- Compact Frosted Glass Metrics Bar -->
+                    <div class="mt-8 inline-grid grid-cols-4 gap-5 sm:gap-8 glass-dark rounded-2xl px-5 py-3.5 text-white">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold counter-num" data-counter="{{ disasters|length }}">{{ disasters|length }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Incidents</div>
                         </div>
-                        <div class="text-xs uppercase font-bold tracking-wider mt-1 text-white/90">
-                            Active Incidents
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold text-brand-red counter-num" data-counter="{{ urgent_alerts_count }}">{{ urgent_alerts_count }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Urgent</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold counter-num" data-counter="{{ active_tasks_count }}">{{ active_tasks_count }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Deployments</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold counter-num" data-counter="{{ volunteers|length }}">{{ volunteers|length }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Volunteers</div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="border-r border-red-500/40 last:border-r-0 reveal delay-200">
-                        <div class="text-3xl lg:text-5xl font-display font-bold counter-num" data-counter="{{ active_tasks_count }}">
-                            {{ active_tasks_count }}
+                <!-- Right: Real Multi-Photo Field Collage -->
+                <div class="lg:col-span-5 hidden md:block">
+                    <div class="relative max-w-md ml-auto">
+                        <div class="rounded-2xl overflow-hidden border-4 border-white shadow-2xl aspect-[4/3] bg-[#111111]">
+                            <img
+                                src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=900&q=85"
+                                alt="Emergency responders coordinating disaster aid"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85';"
+                            >
                         </div>
-                        <div class="text-xs uppercase font-bold tracking-wider mt-1 text-white/90">
-                            Active Deployments
+                        <div class="absolute -bottom-6 -left-8 w-44 rounded-xl overflow-hidden border-4 border-white shadow-xl aspect-[4/3] bg-[#111111]">
+                            <img
+                                src="https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=600&q=85"
+                                alt="Flood rescue unit on standby"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=600&q=85';"
+                            >
                         </div>
-                    </div>
-
-                    <div class="border-r border-red-500/40 last:border-r-0 reveal delay-300">
-                        <div class="text-3xl lg:text-5xl font-display font-bold counter-num" data-counter="{{ volunteers|length }}">
-                            {{ volunteers|length }}
-                        </div>
-                        <div class="text-xs uppercase font-bold tracking-wider mt-1 text-white/90">
-                            Verified Volunteers
-                        </div>
-                    </div>
-
-                    <div class="reveal delay-400">
-                        <div class="text-3xl lg:text-5xl font-display font-bold text-yellow-300 counter-num" data-counter="{{ urgent_alerts_count }}">
-                            {{ urgent_alerts_count }}
-                        </div>
-                        <div class="text-xs uppercase font-bold tracking-wider mt-1 text-yellow-200">
-                            Urgent Priority
+                        <div class="absolute -top-4 -right-4 bg-brand-red text-white rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-wider border-2 border-white shadow-lg">
+                            Kerala · 24/7 Ops
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <div class="space-y-14">
 
-        <!-- ========================================= -->
-        <!-- MAIN CONTENT PANELS (REFINED CURVED)      -->
-        <!-- ========================================= -->
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 mt-12 space-y-12">
+            <!-- ======================================= -->
+            <!-- RESPONSE PIPELINE (CHEVRON TIMELINE)    -->
+            <!-- ======================================= -->
+            <section class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 -mt-4">
+                <div class="bento-surface p-6 md:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <h2 class="text-lg font-display font-bold uppercase text-[#111111] tracking-wide">Response Pipeline</h2>
+                        <span class="text-xs text-gray-500 font-medium">Live Kerala Operations Flow</span>
+                    </div>
+
+                    <div class="chevron-bar">
+                        <div class="text-center">
+                            <div class="chevron-step bg-brand-red text-white py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">
+                                1. Distress Alerts
+                            </div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">{{ disasters|length }} Reported &bull; {{ urgent_alerts_count }} Urgent</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="chevron-step bg-[#111111] text-white py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">
+                                2. Active Tasks
+                            </div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">{{ active_tasks_count }} Open Deployments</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="chevron-step bg-[#fdf5f5] border border-red-100 text-[#111111] py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">
+                                3. Responder Pool
+                            </div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">{{ volunteers|length }} Verified Volunteers</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="chevron-step bg-gray-100 text-[#111111] py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">
+                                4. Sector Units
+                            </div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">3 Specialized Branches</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- ======================================= -->
             <!-- SECTION 1: EMERGENCY INCIDENT ALERTS    -->
             <!-- ======================================= -->
-            <section id="dl-alerts" class="curved-panel reveal">
-                <!-- Section Header -->
-                <div class="p-6 md:p-8 border-b border-gray-200 bg-white">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                        Real-Time Incident Stream
-                    </span>
-
-                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-1">
+            <section id="dl-alerts" class="bg-brand-blush py-12 border-y border-red-100">
+                <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-display font-bold uppercase text-brand-navy">
+                            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1.5">
+                                Real-Time Incident Stream
+                            </span>
+                            <h2 class="text-3xl md:text-4xl font-display font-bold uppercase text-[#111111]">
                                 Emergency Incident Alerts
                             </h2>
-                            <p class="text-sm text-gray-500 mt-1">
-                                Verified citizen distress transmissions prioritized by emergency severity, sector jurisdiction, and relief specialization.
+                            <p class="text-sm text-gray-600 mt-1.5 max-w-2xl">
+                                Verified citizen distress reports prioritized by severity. Review incoming reports and create deployment tasks manually when responders are needed.
                             </p>
                         </div>
 
                         <!-- Search & Filter Controls -->
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                             <div class="relative">
-                                <input type="text" id="alertSearchInput" placeholder="Filter alerts (e.g. Aluva, Flood)..." class="w-full sm:w-60 pl-8 pr-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs font-medium text-gray-700 placeholder-gray-400 focus:outline-none focus:border-brand-navy">
-                                <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                <label for="alertSearchInput" class="visually-hidden">Filter emergency alerts</label>
+                                <input type="search" id="alertSearchInput" placeholder="Filter alerts (e.g. Aluva, Flood)..." class="w-full sm:w-64 pl-9 pr-3 py-2.5 bg-white border border-gray-300 rounded-full text-xs font-medium text-[#111111] placeholder-gray-400 focus:outline-none focus:border-[#111111]">
+                                <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             </div>
-                            <div id="alertFilterTabs" class="flex items-center gap-1 bg-gray-100 p-1 rounded-lg border border-gray-200">
-                                <button type="button" data-filter="all" class="filter-tab-btn active text-xs">All ({{ disasters|length }})</button>
-                                <button type="button" data-filter="critical" class="filter-tab-btn text-xs">Urgent</button>
-                                <button type="button" data-filter="active" class="filter-tab-btn text-xs">Active</button>
-                                <button type="button" data-filter="resolved" class="filter-tab-btn text-xs">Resolved</button>
+                            <div id="alertFilterTabs" role="group" aria-label="Filter incident alerts" class="flex items-center gap-1 bg-white p-1 rounded-full border border-gray-200">
+                                <button type="button" data-filter="all" class="filter-tab-btn active">All ({{ disasters|length }})</button>
+                                <button type="button" data-filter="critical" class="filter-tab-btn">Urgent</button>
+                                <button type="button" data-filter="active" class="filter-tab-btn">Active</button>
+                                <button type="button" data-filter="resolved" class="filter-tab-btn">Resolved</button>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- Section Body: Curved Alert Cards -->
-                <div class="p-6 md:p-8 bg-gray-50/60 relative overflow-hidden">
-                    <!-- Visible Atmospheric Background Image Decoration -->
-                    <div class="bg-decorated-layer opacity-10 mix-blend-multiply"
-                         style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=80');"></div>
 
                     {% if disasters %}
-                        <div id="alertsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+                        <div id="alertsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {% for disaster in disasters %}
-                                <div class="alert-item curved-card flex flex-col justify-between border-t-4 {% if disaster.severity in ('Urgent', 'High') %}border-t-brand-red{% elif disaster.severity == 'Medium' %}border-t-amber-500{% else %}border-t-green-600{% endif %} reveal delay-{{ ((loop.index0 % 3) + 1) * 100 }}"
-                                     data-severity="{{ disaster.severity }}"
-                                     data-status="{{ disaster.status }}">
+                                <article class="alert-item curved-card flex flex-col justify-between"
+                                         data-severity="{{ disaster.severity }}"
+                                         data-status="{{ disaster.status }}">
 
-                                    <div class="p-6">
-                                        <!-- Header Badges & ID -->
-                                        <div class="flex items-center justify-between gap-2 mb-3.5 pb-3 border-b border-gray-100">
-                                            <div class="flex flex-wrap items-center gap-1.5">
-                                                <span class="badge-curved text-white shadow-xs {% if disaster.severity in ('Urgent', 'High') %}bg-brand-red{% elif disaster.severity == 'Medium' %}bg-amber-600{% else %}bg-green-700{% endif %}">
-                                                    {{ disaster.severity }}
-                                                </span>
-                                                <span class="badge-curved bg-brand-navy text-white">
-                                                    {{ disaster.disaster_type }}
-                                                </span>
-                                            </div>
-                                            <span class="badge-curved bg-gray-100 text-gray-700 border border-gray-200 text-[10px] font-mono">
-                                                ID: #{{ disaster.id }}
-                                            </span>
-                                        </div>
-                                            <!-- Location & Date -->
-                                            <div class="flex items-center justify-between text-xs text-gray-500 mb-2 font-mono">
-                                                <span class="font-bold text-brand-navy uppercase truncate">
-                                                    📍 {{ disaster.place or 'Sector' }}{% if disaster.district %}, {{ disaster.district }}{% endif %}
-                                                </span>
-                                                <span class="shrink-0">{{ disaster.created_at.strftime('%d %b %Y') if disaster.created_at and disaster.created_at.strftime is defined else (disaster.created_at or 'Recent') }}</span>
-                                            </div>
-
-                                            <!-- Incident Title -->
-                                            <h3 class="text-lg font-bold text-brand-navy uppercase leading-snug mb-2 hover:text-brand-red transition">
-                                                {{ disaster.title }}
-                                            </h3>
-
-                                            <!-- Citizen Distress Message -->
-                                            <div class="bg-gray-50 p-3.5 rounded-lg border-l-3 border-brand-red border-y border-r border-gray-200 text-xs text-gray-700 italic mb-4">
-                                                “{{ disaster.description or 'No citizen message text provided.' }}”
-                                            </div>
-
-                                            <!-- Dispatched Response Task Sub-Box -->
-                                            {% if disaster.tasks %}
-                                                {% set dtask = disaster.tasks[0] %}
-                                                <div class="border border-gray-200 bg-gray-50 rounded-lg p-3 text-xs mb-3">
-                                                    <div class="flex items-center justify-between mb-1.5">
-                                                        <span class="font-bold text-brand-navy uppercase tracking-wider text-[11px] truncate">
-                                                            Task: <span class="text-brand-blue">{{ dtask.title }}</span>
-                                                        </span>
-                                                        <span class="badge-curved shrink-0 {% if dtask.status == 'active' %}bg-green-100 text-green-800 border border-green-300{% else %}bg-gray-200 text-gray-700{% endif %}">
-                                                            {{ dtask.status|capitalize }}
-                                                        </span>
-                                                    </div>
-                                                    <p class="text-gray-600 mb-2">
-                                                        Skill: <strong class="text-brand-navy">{{ dtask.skills_required or 'Rescue' }}</strong> · Responders: <strong class="text-brand-navy">{{ dtask.required_volunteer_count }}</strong>
-                                                    </p>
-                                                    <div class="flex items-center gap-2">
-                                                        <form action="/coordinator/tasks/{{ dtask.id }}/status" method="post" class="flex-1 m-0">
-                                                            {% if dtask.status == 'active' %}
-                                                                <input type="hidden" name="new_status" value="resolved">
-                                                                <button type="submit" class="btn-ripple w-full border border-gray-300 hover:bg-white bg-gray-100 text-gray-700 py-1.5 px-2 text-xs font-bold uppercase tracking-wider rounded-md transition shadow-xs">
-                                                                    Mark Resolved
-                                                                </button>
-                                                            {% else %}
-                                                                <input type="hidden" name="new_status" value="active">
-                                                                <button type="submit" class="btn-ripple w-full border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white py-1.5 px-2 text-xs font-bold uppercase tracking-wider rounded-md transition shadow-xs">
-                                                                    Re-open Task
-                                                                </button>
-                                                            {% endif %}
-                                                        </form>
-                                                        <form action="/coordinator/tasks/{{ dtask.id }}/delete" method="post" class="inline m-0" onsubmit="return confirm('Delete this response task?');">
-                                                            <button type="submit" title="Delete Task" class="p-1.5 border border-red-200 text-brand-red hover:bg-red-50 rounded-md text-xs font-bold">
-                                                                ✕
-                                                            </button>
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            {% else %}
-                                                <div class="border border-dashed border-gray-300 bg-gray-50/70 rounded-lg p-3 text-xs mb-3 flex items-center justify-between gap-2">
-                                                    <div>
-                                                        <span class="text-gray-600 font-semibold block">No response task dispatched</span>
-                                                        <span class="text-[10px] text-gray-400">Review incident and create deployment task</span>
-                                                    </div>
-                                                    <button type="button"
-                                                            onclick="openNewTaskModalForDisaster('{{ disaster.id }}', '{{ disaster.title|replace('\'', '\\\'') }}', '{{ ((disaster.place or '') + (', ' + disaster.district if disaster.district else ''))|replace('\'', '\\\'') }}', '{{ disaster.severity }}')"
-                                                            class="btn-ripple btn-curved bg-brand-navy hover:bg-[#152e59] text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition shadow-xs shrink-0 flex items-center gap-1">
-                                                        + Create Task
-                                                    </button>
-                                                </div>
-                                            {% endif %}
+                                    <!-- Notice-Board Style Top Header Band -->
+                                    <div class="px-5 py-3 flex items-center justify-between gap-2 {% if disaster.severity in ('Urgent', 'High') %}bg-brand-red text-white{% elif disaster.severity == 'Medium' %}bg-[#111111] text-white{% else %}bg-gray-200 text-[#111111]{% endif %}">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider truncate">
+                                            {{ disaster.severity }} &bull; {{ disaster.disaster_type }}
+                                        </span>
+                                        <span class="text-[11px] font-mono opacity-90 shrink-0">
+                                            #{{ disaster.id }} &middot; {{ disaster.created_at.strftime('%d %b') if disaster.created_at and disaster.created_at.strftime is defined else 'Recent' }}
+                                        </span>
                                     </div>
 
-                                    <!-- Card Action Footer -->
-                                    <div class="p-4 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs">
-                                        <span class="font-bold uppercase tracking-wider text-[11px] text-gray-600">
-                                            Status: <strong class="{% if disaster.status == 'Active' %}text-green-700{% else %}text-gray-500{% endif %}">{{ disaster.status }}</strong>
+                                    <div class="p-6 flex-1">
+                                        <div class="flex items-center justify-between text-xs text-gray-500 mb-2">
+                                            <span class="font-semibold text-[#111111] uppercase truncate inline-flex items-center gap-1.5">
+                                                <svg class="w-3.5 h-3.5 text-brand-red shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                                {{ disaster.place or 'Sector' }}{% if disaster.district %}, {{ disaster.district }}{% endif %}
+                                            </span>
+                                        </div>
+
+                                        <h3 class="text-lg font-display font-bold text-[#111111] uppercase leading-snug mb-3">
+                                            {{ disaster.title }}
+                                        </h3>
+
+                                        <blockquote class="bg-[#fdf5f5] p-3.5 rounded-[14px] border-l-2 border-brand-red text-xs text-gray-700 leading-relaxed mb-4">
+                                            "{{ disaster.description or 'No citizen message text provided.' }}"
+                                        </blockquote>
+
+                                        {% if disaster.tasks %}
+                                            {% set dtask = disaster.tasks[0] %}
+                                            <div class="bento-tile bg-gray-50/70 p-3.5 text-xs">
+                                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                                    <span class="font-bold text-[#111111] uppercase tracking-wider text-[11px] truncate">
+                                                        Task: {{ dtask.title }}
+                                                    </span>
+                                                    <span class="badge-curved shrink-0 {% if dtask.status == 'active' %}bg-[#111111] text-white{% else %}bg-gray-200 text-gray-700{% endif %}">
+                                                        {{ dtask.status|capitalize }}
+                                                    </span>
+                                                </div>
+                                                <p class="text-gray-600 mb-3">
+                                                    Skill: <strong class="text-[#111111]">{{ dtask.skills_required or 'Rescue' }}</strong> · Responders: <strong class="text-[#111111]">{{ dtask.required_volunteer_count }}</strong>
+                                                </p>
+                                                <div class="flex items-center gap-2">
+                                                    <form action="/coordinator/tasks/{{ dtask.id }}/status" method="post" class="flex-1 m-0">
+                                                        {% if dtask.status == 'active' %}
+                                                            <input type="hidden" name="new_status" value="resolved">
+                                                            <button type="submit" class="w-full border border-gray-300 hover:border-[#111111] bg-white text-[#111111] py-1.5 px-3 text-[11px] font-bold uppercase tracking-wider rounded-full transition">
+                                                                Mark Resolved
+                                                            </button>
+                                                        {% else %}
+                                                            <input type="hidden" name="new_status" value="active">
+                                                            <button type="submit" class="w-full bg-[#111111] hover:bg-brand-red text-white py-1.5 px-3 text-[11px] font-bold uppercase tracking-wider rounded-full transition">
+                                                                Re-open Task
+                                                            </button>
+                                                        {% endif %}
+                                                    </form>
+                                                    <form action="/coordinator/tasks/{{ dtask.id }}/delete" method="post" class="inline m-0" onsubmit="return confirm('Delete this response task?');">
+                                                        <button type="submit" aria-label="Delete response task" class="w-8 h-8 inline-flex items-center justify-center border border-gray-300 text-brand-red hover:bg-red-50 rounded-full text-xs font-bold transition">
+                                                            <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        {% else %}
+                                            <div class="bento-tile bg-gray-50/70 p-3.5 text-xs flex items-center justify-between gap-3">
+                                                <div>
+                                                    <span class="text-[#111111] font-semibold block">No response task yet</span>
+                                                    <span class="text-[11px] text-gray-500">Create a deployment task manually</span>
+                                                </div>
+                                                <button type="button"
+                                                        onclick="openNewTaskModalForDisaster('{{ disaster.id }}', '{{ disaster.title|replace('\'', '\\\'') }}', '{{ ((disaster.place or '') + (', ' + disaster.district if disaster.district else ''))|replace('\'', '\\\'') }}', '{{ disaster.severity }}')"
+                                                        class="bg-[#111111] hover:bg-brand-red text-white px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider rounded-full transition shrink-0">
+                                                    + Create Task
+                                                </button>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="px-6 py-3.5 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between text-xs">
+                                        <span class="font-semibold uppercase tracking-wider text-[11px] text-gray-600">
+                                            Status: <strong class="{% if disaster.status == 'Active' %}text-brand-red{% else %}text-gray-600{% endif %}">{{ disaster.status }}</strong>
                                         </span>
                                         <form action="/coordinator/disasters/{{ disaster.id }}/status" method="post" class="inline m-0">
                                             {% if disaster.status == 'Active' %}
                                                 <input type="hidden" name="new_status" value="Resolved">
-                                                <button type="submit" class="btn-ripple btn-curved bg-green-700 hover:bg-green-800 text-white px-3.5 py-1.5 text-xs font-bold shadow-xs">
-                                                    ✓ Mark Resolved
+                                                <button type="submit" class="bg-[#111111] hover:bg-brand-red text-white px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition">
+                                                    Mark Resolved
                                                 </button>
                                             {% else %}
                                                 <input type="hidden" name="new_status" value="Active">
-                                                <button type="submit" class="btn-ripple btn-curved border border-gray-300 hover:bg-white bg-gray-100 text-gray-700 px-3.5 py-1.5 text-xs font-bold shadow-xs">
-                                                    Re-open Incident
+                                                <button type="submit" class="border border-gray-300 hover:border-[#111111] bg-white text-[#111111] px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition">
+                                                    Re-open
                                                 </button>
                                             {% endif %}
                                         </form>
                                     </div>
-                                </div>
+                                </article>
                             {% endfor %}
                         </div>
 
-                        <!-- Empty Filter State -->
-                        <div id="alertEmptyFiltered" class="hidden p-8 bg-white border border-gray-200 rounded-xl text-center">
-                            <p class="text-gray-800 font-bold uppercase">No matching alerts found</p>
-                            <p class="text-gray-500 text-xs mt-1">Try clearing or modifying your filter parameters.</p>
+                        <div id="alertEmptyFiltered" class="hidden p-10 bg-white border border-gray-200 rounded-2xl text-center">
+                            <p class="text-[#111111] font-display font-bold uppercase text-lg">No matching alerts found</p>
+                            <p class="text-gray-500 text-xs mt-1">Try adjusting your search or filter selection.</p>
                         </div>
                     {% else %}
-                        <!-- Empty Database State -->
-                        <div class="bg-green-50 border border-green-200 rounded-xl p-8 text-center">
-                            <h3 class="text-green-900 font-bold uppercase text-lg">No active emergency incidents</h3>
-                            <p class="text-green-700 text-sm mt-1">All citizen distress transmissions on the public portal have been reviewed and resolved.</p>
+                        <div class="bg-white border border-gray-200 rounded-2xl p-10 text-center">
+                            <h3 class="text-[#111111] font-display font-bold uppercase text-xl">No active emergency incidents</h3>
+                            <p class="text-gray-500 text-sm mt-1">All citizen distress transmissions on the public portal have been reviewed and resolved.</p>
                         </div>
                     {% endif %}
                 </div>
             </section>
 
-
             <!-- ======================================= -->
             <!-- SECTION 2: ACTIVE DEPLOYMENTS & TASKS   -->
-            <!-- (WITH REAL DYNAMIC IMAGES FOR TASKS!)   -->
-            <!-- (NO PROGRESS BARS - BOXY METRIC CHIPS)  -->
             <!-- ======================================= -->
-            <section id="active-tasks" class="curved-panel reveal">
-                <!-- Section Header -->
-                <div class="p-6 md:p-8 border-b border-gray-200 bg-white">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                        Field Operations
-                    </span>
+            <section id="active-tasks" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+                    <div>
+                        <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1.5">
+                            Field Operations
+                        </span>
+                        <h2 class="text-3xl md:text-4xl font-display font-bold uppercase text-[#111111]">
+                            Active Deployments &amp; Tasks
+                        </h2>
+                        <p class="text-sm text-gray-600 mt-1.5">
+                            Command relief tasks, monitor responder quotas, and assign verified volunteers manually or from ranked ML suggestions.
+                        </p>
+                    </div>
 
-                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-1">
-                        <div>
-                            <h2 class="text-2xl md:text-3xl font-display font-bold uppercase text-brand-navy">
-                                Active Deployments & Tasks
-                            </h2>
-                            <p class="text-sm text-gray-500 mt-1">
-                                Command on-ground relief operations, monitor responder quotas, and assign verified volunteers.
-                            </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="relative">
+                            <label for="taskSearchInput" class="visually-hidden">Filter deployment tasks</label>
+                            <input type="search" id="taskSearchInput" placeholder="Filter tasks by name or sector..." class="w-full sm:w-60 pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-300 rounded-full text-xs font-medium text-[#111111] placeholder-gray-400 focus:outline-none focus:border-[#111111]">
+                            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         </div>
-
-                        <!-- Task Board Controls -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                            <div class="relative">
-                                <input type="text" id="taskSearchInput" placeholder="Filter tasks by name or sector..." class="w-full sm:w-60 pl-8 pr-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs font-medium text-gray-700 placeholder-gray-400 focus:outline-none focus:border-brand-navy">
-                                <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                            </div>
-                            <div id="taskFilterTabs" class="flex items-center gap-1 bg-gray-100 p-1 rounded-lg border border-gray-200">
-                                <button type="button" data-filter="all" class="filter-tab-btn active text-xs">All</button>
-                                <button type="button" data-filter="urgent" class="filter-tab-btn text-xs">Urgent</button>
-                                <button type="button" data-filter="needs-volunteers" class="filter-tab-btn text-xs">Needs Responders</button>
-                                <button type="button" data-filter="resolved" class="filter-tab-btn text-xs">Resolved</button>
-                            </div>
-                            <button onclick="openNewTaskModal()" class="btn-ripple btn-curved bg-brand-navy hover:bg-[#152e59] text-white px-4 py-2 text-xs font-bold uppercase tracking-wider transition shadow-sm">
-                                + New Task
-                            </button>
+                        <div id="taskFilterTabs" role="group" aria-label="Filter deployment tasks" class="flex items-center gap-1 bg-gray-100 p-1 rounded-full border border-gray-200">
+                            <button type="button" data-filter="all" class="filter-tab-btn active">All</button>
+                            <button type="button" data-filter="urgent" class="filter-tab-btn">Urgent</button>
+                            <button type="button" data-filter="needs-volunteers" class="filter-tab-btn">Needs Responders</button>
+                            <button type="button" data-filter="resolved" class="filter-tab-btn">Resolved</button>
                         </div>
+                        <button type="button" onclick="openNewTaskModal()" class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-brand-red text-white pl-4 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition shrink-0">
+                            <span>New Task</span>
+                            <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                            </span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Section Body: Deployments Grid without Card Images -->
-                <div class="p-6 md:p-8 bg-gray-50/60 relative overflow-hidden">
-                    <!-- Visible Atmospheric Background Image Decoration -->
-                    <div class="bg-decorated-layer opacity-10 mix-blend-multiply"
-                         style="background-image: url('https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=1600&q=80');"></div>
+                {% if tasks %}
+                    <div id="tasksGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {% for task in tasks %}
+                            {% set active_asgs = task.assignments|selectattr('status', 'ne', 'rejected')|list %}
+                            {% set is_full = (active_asgs|length >= task.required_volunteer_count) %}
+                            {% set spots_needed = task.required_volunteer_count - active_asgs|length %}
 
-                    {% if tasks %}
-                        <div id="tasksGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
-                            {% for task in tasks %}
-                                {% set active_asgs = task.assignments|selectattr('status', 'ne', 'rejected')|list %}
-                                {% set is_full = (active_asgs|length >= task.required_volunteer_count) %}
-                                {% set spots_needed = task.required_volunteer_count - active_asgs|length %}
-
-                                <div class="task-item curved-card flex flex-col justify-between border-t-4 {% if task.urgency == 'Urgent' %}border-t-brand-red{% elif task.status == 'resolved' %}border-t-gray-500{% else %}border-t-brand-blue{% endif %} reveal delay-{{ ((loop.index0 % 3) + 1) * 100 }}"
+                            <article class="task-item curved-card flex flex-col justify-between border-t-4 {% if task.urgency == 'Urgent' %}border-t-brand-red{% elif task.status == 'resolved' %}border-t-gray-400{% else %}border-t-[#111111]{% endif %}"
                                      data-urgency="{{ task.urgency }}"
                                      data-status="{{ task.status }}"
                                      data-is-full="{{ 'true' if is_full else 'false' }}">
 
-                                    <div class="p-6">
-                                        <!-- Top Badges & ID -->
-                                        <div class="flex items-center justify-between gap-2 mb-3.5 pb-3 border-b border-gray-100">
-                                            <div class="flex flex-wrap items-center gap-1.5">
-                                                <span class="badge-curved shadow-xs {% if task.urgency == 'Urgent' %}bg-brand-red text-white{% elif task.status == 'resolved' %}bg-gray-700 text-white{% else %}bg-green-700 text-white{% endif %}">
-                                                    {{ task.urgency or task.status|capitalize }}
-                                                </span>
-                                                <span class="badge-curved bg-brand-navy text-white">
-                                                    {{ task.skills_required or 'General' }}
-                                                </span>
-                                            </div>
-                                            <span class="badge-curved bg-gray-100 text-gray-700 border border-gray-200 text-[10px] font-mono">
-                                                TASK #{{ task.id }}
+                                <div class="p-6">
+                                    <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="badge-curved {% if task.urgency == 'Urgent' %}bg-brand-red text-white{% elif task.status == 'resolved' %}bg-gray-600 text-white{% else %}bg-[#111111] text-white{% endif %}">
+                                                {{ task.urgency or task.status|capitalize }}
+                                            </span>
+                                            <span class="badge-curved bg-[#fdf5f5] text-[#111111] border border-red-100">
+                                                {{ task.skills_required or 'General' }}
                                             </span>
                                         </div>
-                                            <!-- Title & Location -->
-                                            <div class="mb-2">
-                                                <h4 class="font-display font-bold uppercase text-brand-navy text-lg leading-tight hover:text-brand-red transition">
-                                                    {{ task.title }}
-                                                </h4>
-                                                <p class="text-xs text-gray-500 mt-1 font-mono">
-                                                    📍 {{ task.location or 'Kerala Sector' }}
-                                                </p>
+                                        <span class="text-[11px] font-mono text-gray-500">
+                                            TASK #{{ task.id }}
+                                        </span>
+                                    </div>
+
+                                    <h3 class="font-display font-bold uppercase text-[#111111] text-lg leading-tight">
+                                        {{ task.title }}
+                                    </h3>
+                                    <p class="text-xs text-gray-500 mt-1.5 inline-flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-brand-red shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        {{ task.location or 'Kerala Sector' }}
+                                    </p>
+
+                                    {% if task.disaster %}
+                                        <div class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 text-[10px] text-gray-700 font-semibold uppercase">
+                                            <span>Incident: {{ task.disaster.disaster_type }} ({{ task.disaster.severity }})</span>
+                                        </div>
+                                    {% endif %}
+
+                                    <p class="text-xs text-gray-600 mt-3 mb-4 leading-relaxed">
+                                        {{ task.description or 'Field relief task deployed for emergency responders.' }}
+                                    </p>
+
+                                    <div class="border border-gray-200 bg-[#fdf5f5] rounded-xl p-3.5 mb-4 grid grid-cols-2 gap-3 text-xs">
+                                        <div class="border-r border-red-100 pr-2">
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">Required Skill</span>
+                                            <span class="font-bold text-[#111111] text-sm">{{ task.skills_required or 'General' }}</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">Deployed Force</span>
+                                            <div class="flex items-center gap-2 mt-0.5">
+                                                <span class="font-bold text-[#111111] text-sm">{{ active_asgs|length }} / {{ task.required_volunteer_count }}</span>
+                                                {% if is_full %}
+                                                    <span class="badge-curved bg-[#111111] text-white text-[9px]">Full</span>
+                                                {% else %}
+                                                    <span class="badge-curved bg-brand-red text-white text-[9px]">{{ spots_needed }} Open</span>
+                                                {% endif %}
                                             </div>
+                                        </div>
+                                    </div>
 
-                                            <!-- Linked Incident Tag -->
-                                            {% if task.disaster %}
-                                                <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[10px] text-gray-700">
-                                                    <span class="font-bold text-brand-navy uppercase">Incident:</span>
-                                                    <span>{{ task.disaster.disaster_type }} ({{ task.disaster.severity }})</span>
-                                                </div>
-                                            {% endif %}
-
-                                            <!-- Description -->
-                                            <p class="text-xs text-gray-600 mb-4 leading-relaxed">
-                                                {{ task.description or 'Field relief task deployed for emergency responders.' }}
-                                            </p>
-
-                                            <!-- REFINED BOXY METRIC TILES (NO PROGRESS BARS) -->
-                                            <div class="border border-gray-200 bg-gray-50 rounded-lg p-3 mb-4 grid grid-cols-2 gap-3 text-xs">
-                                                <div class="border-r border-gray-200 pr-2">
-                                                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">Required Skill</span>
-                                                    <span class="font-bold text-brand-navy text-sm">{{ task.skills_required or 'General Support' }}</span>
-                                                </div>
-                                                <div>
-                                                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">Deployed Force</span>
-                                                    <div class="flex items-center gap-2 mt-0.5">
-                                                        <span class="font-bold text-brand-navy text-sm">{{ active_asgs|length }} / {{ task.required_volunteer_count }}</span>
-                                                        {% if is_full %}
-                                                            <span class="badge-curved bg-green-100 text-green-800 border border-green-300 text-[9px]">Full</span>
-                                                        {% else %}
-                                                            <span class="badge-curved bg-amber-100 text-amber-800 border border-amber-300 text-[9px]">{{ spots_needed }} Needed</span>
-                                                        {% endif %}
+                                    <!-- Assigned Responders -->
+                                    <div class="pt-3 border-t border-gray-100 mb-4">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#111111] block mb-2">
+                                            Assigned Volunteers ({{ active_asgs|length }})
+                                        </span>
+                                        {% if active_asgs %}
+                                            <div class="space-y-1.5 max-h-32 overflow-y-auto pr-1">
+                                                {% for asg in active_asgs %}
+                                                    <div class="p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs flex items-center justify-between gap-2">
+                                                        <div class="min-w-0">
+                                                            <span class="font-bold text-[#111111] block truncate">
+                                                                {% if asg.volunteer %}{{ asg.volunteer.first_name }} {{ asg.volunteer.last_name or '' }}{% else %}Volunteer #{{ asg.volunteer_user_id }}{% endif %}
+                                                            </span>
+                                                            <span class="text-[10px] text-gray-500 block truncate font-mono">
+                                                                {% if asg.volunteer %}{{ asg.volunteer.phone or 'No phone' }} · {{ asg.volunteer.place or asg.volunteer.district or 'Kerala' }}{% else %}Field Personnel{% endif %}
+                                                            </span>
+                                                        </div>
+                                                        <span class="badge-curved {% if asg.status == 'accepted' %}bg-[#111111] text-white{% elif asg.status == 'pending' %}bg-red-50 text-brand-red border border-red-200{% else %}bg-gray-200 text-gray-700{% endif %} text-[9px]">
+                                                            {{ asg.status|capitalize }}
+                                                        </span>
                                                     </div>
+                                                {% endfor %}
+                                            </div>
+                                        {% else %}
+                                            <p class="text-xs text-gray-500">No volunteers assigned yet.</p>
+                                        {% endif %}
+                                    </div>
+
+                                    <!-- Manual & ML Suggested Assignment -->
+                                    {% if is_full %}
+                                        <div class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs text-[#111111] font-semibold">
+                                            Quota satisfied ({{ active_asgs|length }}/{{ task.required_volunteer_count }} deployed).
+                                        </div>
+                                    {% else %}
+                                        {% set assigned_vol_ids = active_asgs|map(attribute='volunteer_user_id')|list %}
+                                        {% set available_vols = volunteers|selectattr('is_approved')|rejectattr('id', 'in', assigned_vol_ids)|list %}
+
+                                        <div class="border-t border-gray-100 pt-3.5 space-y-3.5">
+                                            <div>
+                                                <div class="flex items-center justify-between mb-1.5">
+                                                    <label for="manual-vol-{{ task.id }}" class="text-[11px] font-bold uppercase tracking-wider text-[#111111]">Manual Assignment</label>
+                                                    <span class="text-[10px] font-bold text-brand-red uppercase">{{ spots_needed }} Open</span>
                                                 </div>
+                                                {% if available_vols %}
+                                                    <form action="/coordinator/tasks/assign" method="post" class="flex items-center gap-2 m-0">
+                                                        <input type="hidden" name="task_id" value="{{ task.id }}">
+                                                        <select id="manual-vol-{{ task.id }}" name="volunteer_id" required class="flex-1 min-w-0 px-3 py-2 bg-white border border-gray-300 rounded-full text-xs text-[#111111] focus:outline-none focus:border-[#111111]">
+                                                            <option value="" disabled selected>Select volunteer manually...</option>
+                                                            {% for vol in available_vols %}
+                                                                <option value="{{ vol.id }}">
+                                                                    {{ vol.first_name or vol.username }} {{ vol.last_name or '' }} ({{ [vol.skill1, vol.skill2, vol.skill3]|select|join(', ') or 'General' }} · {{ vol.place or vol.district or 'Kerala' }})
+                                                                </option>
+                                                            {% endfor %}
+                                                        </select>
+                                                        <button type="submit" class="bg-[#111111] hover:bg-brand-red text-white px-3.5 py-2 rounded-full text-[10px] uppercase font-bold tracking-wider transition shrink-0">
+                                                            Assign
+                                                        </button>
+                                                    </form>
+                                                {% else %}
+                                                    <p class="text-xs text-gray-500">No unassigned approved volunteers available.</p>
+                                                {% endif %}
                                             </div>
 
-                                            <!-- Assigned Responders -->
-                                            <div class="pt-3 border-t border-gray-100 mb-4">
-                                                <span class="text-xs font-bold uppercase tracking-wider text-brand-navy block mb-2">
-                                                    Assigned Volunteers ({{ active_asgs|length }})
-                                                </span>
-                                                {% if active_asgs %}
-                                                    <div class="space-y-1.5 max-h-32 overflow-y-auto pr-1">
-                                                        {% for asg in active_asgs %}
-                                                            <div class="p-2 bg-gray-50 border border-gray-200 rounded-md text-xs flex items-center justify-between gap-2">
+                                            <div>
+                                                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 block mb-1.5">ML Suggested Candidates</span>
+                                                {% set t_matches = task_matches.get(task.id, []) if task_matches else [] %}
+                                                {% if t_matches %}
+                                                    <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                                                        {% for m in t_matches %}
+                                                            <div class="flex items-center justify-between bg-gray-50 p-2.5 rounded-xl border border-gray-200 gap-2 text-xs">
                                                                 <div class="min-w-0">
-                                                                    <span class="font-bold text-brand-navy block truncate">
-                                                                        {% if asg.volunteer %}{{ asg.volunteer.first_name }} {{ asg.volunteer.last_name or '' }}{% else %}Volunteer #{{ asg.volunteer_user_id }}{% endif %}
-                                                                    </span>
-                                                                    <span class="text-[10px] text-gray-500 block truncate font-mono">
-                                                                        {% if asg.volunteer %}{{ asg.volunteer.phone or 'No phone' }} · {{ asg.volunteer.place or asg.volunteer.district or 'Kerala' }}{% else %}Field Personnel{% endif %}
+                                                                    <span class="font-bold text-[#111111] block truncate">{{ m.name }}</span>
+                                                                    <span class="text-gray-500 text-[10px] block truncate">
+                                                                        {{ m.city or 'Kerala' }} · {{ m.experience or 0 }} yrs · {{ (m.matched_skills or [])|join(', ') or m.skill or 'Relief' }}
                                                                     </span>
                                                                 </div>
-                                                                <span class="badge-curved {% if asg.status == 'accepted' %}bg-green-100 text-green-800{% elif asg.status == 'pending' %}bg-amber-100 text-amber-800{% else %}bg-blue-100 text-blue-800{% endif %} text-[9px]">
-                                                                    {{ asg.status|capitalize }}
-                                                                </span>
+                                                                <div class="flex items-center gap-1.5 shrink-0">
+                                                                    <span class="badge-curved bg-white border border-gray-300 text-[#111111] text-[9px]">
+                                                                        {{ m.match_score }}%
+                                                                    </span>
+                                                                    <form action="/coordinator/tasks/assign" method="post" class="inline m-0">
+                                                                        <input type="hidden" name="task_id" value="{{ task.id }}">
+                                                                        <input type="hidden" name="volunteer_id" value="{{ m.id }}">
+                                                                        <input type="hidden" name="match_score" value="{{ m.match_score }}">
+                                                                        <button type="submit" class="bg-[#111111] hover:bg-brand-red text-white px-2.5 py-1 rounded-full text-[10px] uppercase font-bold transition">
+                                                                            Assign
+                                                                        </button>
+                                                                    </form>
+                                                                </div>
                                                             </div>
                                                         {% endfor %}
                                                     </div>
                                                 {% else %}
-                                                    <p class="text-xs text-gray-400 italic">No volunteers assigned to this deployment yet.</p>
+                                                    <p class="text-xs text-gray-500">No ML suggestions available for this skill set.</p>
                                                 {% endif %}
                                             </div>
+                                        </div>
+                                    {% endif %}
+                                </div>
 
-                                            <!-- Recommended Candidates -->
-                                            {% if is_full %}
-                                                <div class="p-2.5 bg-green-50 border border-green-200 rounded-lg text-xs text-green-800 font-semibold">
-                                                    ✓ Quota fully satisfied ({{ active_asgs|length }}/{{ task.required_volunteer_count }} deployed).
-                                                </div>
-                                            {% else %}
-                                                <div class="border-t border-gray-100 pt-3">
-                                                    <div class="flex items-center justify-between mb-2">
-                                                        <span class="text-xs font-bold uppercase text-brand-navy">Recommended Candidates</span>
-                                                        <span class="text-[10px] font-bold text-brand-red uppercase">{{ spots_needed }} Open</span>
-                                                    </div>
-                                                    {% set t_matches = task_matches.get(task.id, []) if task_matches else [] %}
-                                                    {% if t_matches %}
-                                                        <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">
-                                                            {% for m in t_matches %}
-                                                                <div class="flex items-center justify-between bg-gray-50 p-2 rounded-lg border border-gray-200 gap-2 text-xs">
-                                                                    <div class="min-w-0">
-                                                                        <span class="font-bold text-brand-navy block truncate">{{ m.name }}</span>
-                                                                        <span class="text-gray-500 text-[10px] block truncate">
-                                                                            {{ m.city or 'Kerala' }} · {{ m.experience or 0 }} yrs · {{ (m.matched_skills or [])|join(', ') or m.skill or 'Relief' }}
-                                                                        </span>
-                                                                    </div>
-                                                                    <div class="flex items-center gap-1.5 shrink-0">
-                                                                        <span class="badge-curved bg-blue-100 text-blue-800 border border-blue-200 text-[9px]">
-                                                                            {{ m.match_score }}% Match
-                                                                        </span>
-                                                                        <form action="/coordinator/tasks/assign" method="post" class="inline m-0">
-                                                                            <input type="hidden" name="task_id" value="{{ task.id }}">
-                                                                            <input type="hidden" name="volunteer_id" value="{{ m.id }}">
-                                                                            <input type="hidden" name="match_score" value="{{ m.match_score }}">
-                                                                            <button type="submit" class="btn-ripple btn-curved bg-brand-navy hover:bg-[#152e59] text-white px-2 py-1 text-[10px] uppercase font-bold shadow-xs">
-                                                                                Assign
-                                                                            </button>
-                                                                        </form>
-                                                                    </div>
-                                                                </div>
-                                                            {% endfor %}
-                                                        </div>
-                                                    {% else %}
-                                                        <p class="text-xs text-gray-400 italic">No available volunteers matched for this skill set.</p>
-                                                    {% endif %}
-                                                </div>
-                                            {% endif %}
-                                    </div>
-
-                                    <!-- Card Action Footer -->
-                                    <div class="p-3 bg-gray-50 border-t border-gray-200 flex gap-2 items-center">
-                                        {% if task.status != 'resolved' %}
-                                            <form action="/coordinator/tasks/{{ task.id }}/status" method="post" class="flex-1 m-0">
-                                                <input type="hidden" name="new_status" value="resolved">
-                                                <button type="submit" class="btn-ripple btn-curved w-full border border-gray-300 hover:bg-white bg-gray-100 text-gray-700 py-1.5 text-xs font-bold uppercase tracking-wider transition shadow-xs">
-                                                    Mark Resolved
-                                                </button>
-                                            </form>
-                                        {% else %}
-                                            <form action="/coordinator/tasks/{{ task.id }}/status" method="post" class="flex-1 m-0">
-                                                <input type="hidden" name="new_status" value="active">
-                                                <button type="submit" class="btn-ripple btn-curved w-full border border-green-300 bg-green-50 text-green-800 py-1.5 text-xs font-bold uppercase tracking-wider transition shadow-xs">
-                                                    Reactivate Task
-                                                </button>
-                                            </form>
-                                        {% endif %}
-                                        <form action="/coordinator/tasks/{{ task.id }}/delete" method="post" class="inline m-0" onsubmit="return confirm('Permanently delete this task?');">
-                                            <button type="submit" title="Delete Task" class="p-1.5 border border-red-200 text-brand-red hover:bg-red-50 rounded-lg text-xs font-bold">
-                                                ✕
+                                <div class="px-6 py-3.5 bg-gray-50 border-t border-gray-100 flex gap-2 items-center">
+                                    {% if task.status != 'resolved' %}
+                                        <form action="/coordinator/tasks/{{ task.id }}/status" method="post" class="flex-1 m-0">
+                                            <input type="hidden" name="new_status" value="resolved">
+                                            <button type="submit" class="w-full border border-gray-300 hover:border-[#111111] bg-white text-[#111111] py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-full transition">
+                                                Mark Resolved
                                             </button>
                                         </form>
-                                    </div>
+                                    {% else %}
+                                        <form action="/coordinator/tasks/{{ task.id }}/status" method="post" class="flex-1 m-0">
+                                            <input type="hidden" name="new_status" value="active">
+                                            <button type="submit" class="w-full bg-[#111111] hover:bg-brand-red text-white py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-full transition">
+                                                Reactivate Task
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                    <form action="/coordinator/tasks/{{ task.id }}/delete" method="post" class="inline m-0" onsubmit="return confirm('Permanently delete this task?');">
+                                        <button type="submit" aria-label="Delete task" class="w-8 h-8 inline-flex items-center justify-center border border-gray-300 text-brand-red hover:bg-red-50 rounded-full text-xs font-bold transition">
+                                            <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                        </button>
+                                    </form>
                                 </div>
-                            {% endfor %}
-                        </div>
+                            </article>
+                        {% endfor %}
+                    </div>
 
-                        <!-- Empty Filter State -->
-                        <div id="taskEmptyFiltered" class="hidden p-8 bg-white border border-gray-200 rounded-xl text-center">
-                            <p class="text-gray-800 font-bold uppercase">No matching deployments found</p>
-                            <p class="text-gray-500 text-xs mt-1">Try adjusting your filter tabs or search keywords.</p>
-                        </div>
-                    {% else %}
-                        <div class="bg-white border border-gray-200 rounded-xl p-8 text-center shadow-xs">
-                            <h3 class="text-gray-800 font-bold uppercase text-lg">No active tasks registered</h3>
-                            <p class="text-gray-500 text-sm mt-1">There are currently no active field deployment tasks recorded in the database.</p>
-                            <button onclick="openNewTaskModal()" class="mt-4 btn-ripple btn-curved bg-brand-navy text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider shadow-sm">
-                                Create First Task
-                            </button>
-                        </div>
-                    {% endif %}
-                </div>
+                    <div id="taskEmptyFiltered" class="hidden p-10 bg-white border border-gray-200 rounded-2xl text-center">
+                        <p class="text-[#111111] font-display font-bold uppercase text-lg">No matching deployments found</p>
+                        <p class="text-gray-500 text-xs mt-1">Try adjusting your filter tabs or search keywords.</p>
+                    </div>
+                {% else %}
+                    <div class="bg-[#fdf5f5] border border-red-100 rounded-2xl p-10 text-center">
+                        <h3 class="text-[#111111] font-display font-bold uppercase text-xl">No active tasks registered</h3>
+                        <p class="text-gray-600 text-sm mt-1">Create a field deployment task manually to begin assigning responders.</p>
+                        <button type="button" onclick="openNewTaskModal()" class="mt-5 inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                            <span>Create First Task</span>
+                            <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                {% endif %}
             </section>
-
 
             <!-- ======================================= -->
             <!-- SECTION 3: VOLUNTEER ROSTER DIRECTORY   -->
-            <!-- (MATCHES ADMIN USER MANAGEMENT TABLE)   -->
+            <!-- (NO COORDINATOR SKILL UPDATION COLUMN)  -->
             <!-- ======================================= -->
-            <section id="volunteer-pool" class="curved-panel reveal">
-                <!-- Section Header -->
-                <div class="p-6 md:p-8 border-b border-gray-200 bg-white">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                        Responder Directory
-                    </span>
-
-                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-1">
+            <section id="volunteer-pool" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="curved-panel">
+                    <div class="p-6 md:p-8 border-b border-gray-200 bg-white flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-display font-bold uppercase text-brand-navy">
-                                Volunteer Roster & Profiles
+                            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1">
+                                Responder Directory
+                            </span>
+                            <h2 id="roster-table-title" class="text-2xl md:text-3xl font-display font-bold uppercase text-[#111111]">
+                                Volunteer Roster &amp; Profiles
                             </h2>
-                            <p class="text-sm text-gray-500 mt-1">
-                                Directory of vetted responders registered in the CDVH platform. Review skill competencies, location, and on-call availability.
+                            <p class="text-sm text-gray-600 mt-1">
+                                Registered responders across Kerala. Skills are self-managed by each volunteer.
                             </p>
                         </div>
 
-                        <!-- Search Input -->
-                        <div class="w-full sm:w-72">
-                            <div class="relative">
-                                <input type="text" id="volSearchInput" placeholder="Search by name, skill, district..." class="w-full pl-8 pr-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs font-medium text-gray-700 placeholder-gray-400 focus:outline-none focus:border-brand-navy">
-                                <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                            </div>
+                        <div class="w-full sm:w-72 relative">
+                            <label for="volSearchInput" class="visually-hidden">Search volunteers</label>
+                            <input type="search" id="volSearchInput" placeholder="Search by name, skill, district..." class="w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-300 rounded-full text-xs font-medium text-[#111111] placeholder-gray-400 focus:outline-none focus:border-[#111111]">
+                            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         </div>
                     </div>
-                </div>
 
-                <!-- Section Body: Classic Table with Curved Avatars -->
-                <div class="overflow-x-auto bg-white">
-                    {% if volunteers %}
-                        <table class="w-full text-sm text-left">
-                            <thead class="bg-gray-50 border-b border-gray-200">
-                                <tr>
-                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy">
-                                        Volunteer
-                                    </th>
-                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy">
-                                        Location
-                                    </th>
-                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy">
-                                        Specialized Skills
-                                    </th>
-                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy hidden md:table-cell">
-                                        Experience
-                                    </th>
-                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy hidden lg:table-cell">
-                                        Availability
-                                    </th>
-                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy text-right">
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody id="volunteerGrid" class="divide-y divide-gray-100">
-                                {% for vol in volunteers %}
-                                    <tr class="volunteer-card hover:bg-gray-50 transition"
-                                        data-search="{{ ((vol.first_name or '') ~ ' ' ~ (vol.last_name or '') ~ ' ' ~ (vol.district or '') ~ ' ' ~ (vol.place or '') ~ ' ' ~ (vol.skill1 or '') ~ ' ' ~ (vol.skill2 or '') ~ ' ' ~ (vol.skill3 or ''))|lower }}">
-
-                                        <!-- Volunteer Name & Curved Avatar -->
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div class="w-11 h-11 shrink-0 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold overflow-hidden border border-gray-200 shadow-xs">
-                                                    {% if vol.profile_image %}
-                                                        <img src="{{ vol.profile_image }}" alt="{{ vol.first_name }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
-                                                    {% else %}
-                                                        <span>{{ (((vol.first_name or '')[:1]) ~ ((vol.last_name or '')[:1]))|upper or 'V' }}</span>
-                                                    {% endif %}
-                                                </div>
-                                                <div class="min-w-0">
-                                                    <span class="font-bold text-brand-navy block truncate">
-                                                        {{ vol.first_name or 'Volunteer' }} {{ vol.last_name or '' }}
-                                                    </span>
-                                                    <span class="text-xs text-gray-500 block truncate font-mono">
-                                                        Volunteer ID: #{{ vol.id }}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </td>
-
-                                        <!-- Location -->
-                                        <td class="px-6 py-4">
-                                            <span class="badge-curved bg-gray-100 text-gray-800 border border-gray-200">
-                                                {{ vol.district or 'Kerala' }}{% if vol.place %}, {{ vol.place }}{% endif %}
-                                            </span>
-                                        </td>
-
-                                        <!-- Skills -->
-                                        <td class="px-6 py-4">
-                                            <div class="flex flex-wrap gap-1">
-                                                {% for s in [vol.skill1, vol.skill2, vol.skill3] if s %}
-                                                    <span class="badge-curved
-                                                        {% if s == 'Medical' %}bg-red-50 text-brand-red border border-red-200
-                                                        {% elif s == 'Rescue' %}bg-amber-50 text-amber-800 border border-amber-200
-                                                        {% elif s == 'Food Supply' %}bg-green-50 text-green-800 border border-green-200
-                                                        {% elif s == 'Ambulance' %}bg-blue-50 text-brand-blue border border-blue-200
-                                                        {% else %}bg-gray-100 text-gray-700 border border-gray-200{% endif %}">
-                                                        {{ s }}
-                                                    </span>
-                                                {% else %}
-                                                    <span class="text-xs text-gray-400">General Relief</span>
-                                                {% endfor %}
-                                            </div>
-                                        </td>
-
-                                        <!-- Experience -->
-                                        <td class="px-6 py-4 hidden md:table-cell text-xs font-semibold text-gray-700">
-                                            {{ vol.years_experience or 0 }} Years
-                                        </td>
-
-                                        <!-- Availability -->
-                                        <td class="px-6 py-4 hidden lg:table-cell text-xs text-gray-600 font-mono">
-                                            {% if vol.available_from and vol.available_to %}
-                                                {{ vol.available_from.strftime('%H:%M') if vol.available_from.strftime is defined else vol.available_from }} – {{ vol.available_to.strftime('%H:%M') if vol.available_to.strftime is defined else vol.available_to }}
-                                            {% else %}
-                                                Available on call
-                                            {% endif %}
-                                        </td>
-
-                                        <!-- Action: Edit Skills -->
-                                        <td class="px-6 py-4 text-right">
-                                            <button
-                                                type="button"
-                                                onclick="openCoordinatorEditSkillModal('{{ vol.id }}', '{{ vol.first_name }} {{ vol.last_name }}', '{{ vol.skill1 or '' }}', '{{ vol.skill2 or '' }}', '{{ vol.skill3 or '' }}', '{{ vol.years_experience or 0 }}')"
-                                                class="btn-ripple btn-curved border border-gray-300 hover:bg-gray-100 text-brand-navy px-3 py-1.5 text-xs font-bold transition shadow-xs"
-                                                title="Update Volunteer Skills"
-                                            >
-                                                Edit Skills
-                                            </button>
-                                        </td>
+                    <div tabindex="0" role="region" aria-labelledby="roster-table-title" class="table-wrapper bg-white">
+                        {% if volunteers %}
+                            <table class="w-full text-sm text-left">
+                                <caption class="visually-hidden">Registered disaster volunteers and their verified skills, location, experience, and availability</caption>
+                                <thead class="bg-[#fdf5f5] border-b border-gray-200">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111]">Volunteer</th>
+                                        <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111]">Location</th>
+                                        <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111]">Specialized Skills</th>
+                                        <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111] hidden md:table-cell">Experience</th>
+                                        <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111] hidden lg:table-cell">Availability</th>
                                     </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody id="volunteerGrid" class="divide-y divide-gray-100">
+                                    {% for vol in volunteers %}
+                                        <tr class="volunteer-card hover:bg-[#fdf5f5]/50 transition"
+                                            data-search="{{ ((vol.first_name or '') ~ ' ' ~ (vol.last_name or '') ~ ' ' ~ (vol.district or '') ~ ' ' ~ (vol.place or '') ~ ' ' ~ (vol.skill1 or '') ~ ' ' ~ (vol.skill2 or '') ~ ' ' ~ (vol.skill3 or ''))|lower }}">
 
-                        <!-- Empty Filter State -->
-                        <div id="volEmptyFiltered" class="hidden p-8 text-center text-gray-500 text-sm">
-                            No registered volunteers found matching your query.
-                        </div>
-                    {% else %}
-                        <div class="p-8 text-center text-gray-500 text-sm">
-                            No volunteers currently registered in the database.
-                        </div>
-                    {% endif %}
+                                            <th scope="row" class="px-6 py-4 font-normal text-left">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 shrink-0 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs overflow-hidden border border-gray-200">
+                                                        {% if vol.profile_image %}
+                                                            <img src="{{ vol.profile_image }}" alt="{{ vol.first_name or 'Volunteer' }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
+                                                        {% else %}
+                                                            <span>{{ (((vol.first_name or '')[:1]) ~ ((vol.last_name or '')[:1]))|upper or 'V' }}</span>
+                                                        {% endif %}
+                                                    </div>
+                                                    <div class="min-w-0">
+                                                        <span class="font-bold text-[#111111] block truncate">
+                                                            {{ vol.first_name or 'Volunteer' }} {{ vol.last_name or '' }}
+                                                        </span>
+                                                        <span class="text-xs text-gray-500 block truncate font-mono">
+                                                            ID #{{ vol.id }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </th>
+
+                                            <td class="px-6 py-4">
+                                                <span class="badge-curved bg-gray-100 text-[#111111] border border-gray-200">
+                                                    {{ vol.district or 'Kerala' }}{% if vol.place %}, {{ vol.place }}{% endif %}
+                                                </span>
+                                            </td>
+
+                                            <td class="px-6 py-4">
+                                                <div class="flex flex-wrap gap-1.5">
+                                                    {% for s in [vol.skill1, vol.skill2, vol.skill3] if s %}
+                                                        <span class="badge-curved {% if loop.first %}bg-[#111111] text-white{% else %}bg-[#fdf5f5] text-brand-red border border-red-200{% endif %}">
+                                                            {{ s }}
+                                                        </span>
+                                                    {% else %}
+                                                        <span class="text-xs text-gray-500">General Relief</span>
+                                                    {% endfor %}
+                                                </div>
+                                            </td>
+
+                                            <td class="px-6 py-4 hidden md:table-cell text-xs font-semibold text-[#111111]">
+                                                {{ vol.years_experience or 0 }} Years
+                                            </td>
+
+                                            <td class="px-6 py-4 hidden lg:table-cell text-xs text-gray-600 font-mono">
+                                                {% if vol.available_from and vol.available_to %}
+                                                    {{ vol.available_from.strftime('%H:%M') if vol.available_from.strftime is defined else vol.available_from }} – {{ vol.available_to.strftime('%H:%M') if vol.available_to.strftime is defined else vol.available_to }}
+                                                {% else %}
+                                                    Available on call
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+
+                            <div id="volEmptyFiltered" class="hidden p-8 text-center text-gray-500 text-sm">
+                                No registered volunteers found matching your query.
+                            </div>
+                        {% else %}
+                            <div class="p-8 text-center text-gray-500 text-sm">
+                                No volunteers currently registered in the database.
+                            </div>
+                        {% endif %}
+                    </div>
                 </div>
             </section>
 
-
             <!-- ======================================= -->
-            <!-- SECTION 4: FIELD REPORTS & READINESS    -->
-            <!-- (DECORATED BACKGROUND & BOXY/CURVED)    -->
-            <!-- (NO PROGRESS BARS - BOXY IMAGE TILES)   -->
+            <!-- SECTION 4: SECTORS SHOWCASE             -->
+            <!-- (MATCHES GET RED PR SERVICES GRID)      -->
             <!-- ======================================= -->
-            <section id="reports" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Log Field Report Form with Subtle Decorative Watermark -->
-                <div class="curved-panel p-6 md:p-8 flex flex-col justify-between relative overflow-hidden bg-white reveal-left">
-                    <!-- Subtle Decorative Background Image Watermark -->
-                    <div class="absolute right-0 top-0 w-80 h-full bg-cover bg-right opacity-[0.03] pointer-events-none"
-                         style="background-image: url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=600&q=80');">
+            <section id="sectors" class="bg-brand-blush py-14 border-y border-red-100">
+                <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1.5">
+                            Sector Readiness
+                        </span>
+                        <h2 class="text-3xl md:text-4xl font-display font-bold uppercase text-[#111111]">
+                            Sector Capacity Overview
+                        </h2>
+                        <p class="text-sm text-gray-600 mt-2">
+                            Operational readiness across specialized Kerala emergency response branches.
+                        </p>
                     </div>
 
-                    <div class="relative z-10">
-                        <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Sector 1: Medical Unit -->
+                        <article class="bento-card p-4 flex flex-col">
+                            <div class="relative rounded-[14px] overflow-hidden aspect-[16/10] bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80" alt="Medical triage unit" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 w-11 h-11 rounded-full bg-brand-red text-white border-4 border-white flex items-center justify-center shadow-sm" aria-hidden="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                                </div>
+                            </div>
+                            <div class="pt-5 pb-2 px-2 text-center flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-xl uppercase text-[#111111]">Medical Unit</h3>
+                                    <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                                        Field triage, trauma care, and emergency medication transit.
+                                    </p>
+                                </div>
+                                <div class="mt-4">
+                                    <span class="inline-block bg-[#fdf5f5] border border-red-200 text-brand-red text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                                        80% Active
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Sector 2: Search & Rescue -->
+                        <article class="bento-card p-4 flex flex-col">
+                            <div class="relative rounded-[14px] overflow-hidden aspect-[16/10] bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=600&q=80" alt="Search and rescue operations" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 w-11 h-11 rounded-full bg-brand-red text-white border-4 border-white flex items-center justify-center shadow-sm" aria-hidden="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                            </div>
+                            <div class="pt-5 pb-2 px-2 text-center flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-xl uppercase text-[#111111]">Search &amp; Rescue</h3>
+                                    <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                                        Water boat evacuation, perimeter clearing, and flood survival.
+                                    </p>
+                                </div>
+                                <div class="mt-4">
+                                    <span class="inline-block bg-[#111111] text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                                        65% Active
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Sector 3: Logistics & Supply -->
+                        <article class="bento-card p-4 flex flex-col">
+                            <div class="relative rounded-[14px] overflow-hidden aspect-[16/10] bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=600&q=80" alt="Logistics and supply distribution" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 w-11 h-11 rounded-full bg-brand-red text-white border-4 border-white flex items-center justify-center shadow-sm" aria-hidden="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                </div>
+                            </div>
+                            <div class="pt-5 pb-2 px-2 text-center flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-xl uppercase text-[#111111]">Logistics &amp; Supply</h3>
+                                    <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                                        Dry ration distribution, clean drinking water, and relief transit.
+                                    </p>
+                                </div>
+                                <div class="mt-4">
+                                    <span class="inline-block bg-gray-100 border border-gray-300 text-[#111111] text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                                        100% Deployed
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================================= -->
+            <!-- SECTION 5: LOG FIELD REPORT & SUMMARY   -->
+            <!-- (SPLIT WORKSPACE LIKE REFERENCE 2)      -->
+            <!-- ======================================= -->
+            <section id="reports" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="bento-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-gray-100">
+                    <div class="lg:col-span-7 p-6 md:p-8">
+                        <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1">
                             Operations Log
                         </span>
-                        <h3 class="text-2xl font-display font-bold uppercase text-brand-navy mb-2">
+                        <h2 id="field-report-title" class="text-2xl md:text-3xl font-display font-bold uppercase text-[#111111] mb-2">
                             Log Field Report
-                        </h3>
-                        <p class="text-sm text-gray-500 mb-6">
+                        </h2>
+                        <p class="text-sm text-gray-600 mb-6">
                             Submit verified on-ground incident updates and resource requests directly to central disaster records.
                         </p>
 
-                        <form id="reportForm" method="post" action="/coordinator/field-report" class="space-y-4">
+                        <form id="reportForm" method="post" action="/coordinator/field-report" aria-labelledby="field-report-title" class="space-y-4">
                             <div>
-                                <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Sector / Location *</label>
-                                <input type="text" name="location" placeholder="e.g. Sector 4, Near Highway Bridge, Aluva" required class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
+                                <label for="reportLocation" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Sector / Location *</label>
+                                <input id="reportLocation" type="text" name="location" placeholder="e.g. Sector 4, Near Highway Bridge, Aluva" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-[14px] text-sm text-[#111111] focus:outline-none focus:border-[#111111]">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Situation Type *</label>
-                                <select name="situation" required class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
+                                <label for="reportSituation" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Situation Type *</label>
+                                <select id="reportSituation" name="situation" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-[14px] text-sm text-[#111111] focus:outline-none focus:border-[#111111]">
                                     <option value="Medical Emergency" selected>Medical Emergency</option>
                                     <option value="Rescue Required">Rescue Required</option>
                                     <option value="Resource Request">Resource Request</option>
@@ -839,102 +890,81 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Field Notes & Assessment *</label>
-                                <textarea name="notes" rows="4" placeholder="Detail the situation, hazards, and relief requirements..." required class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy resize-none"></textarea>
+                                <label for="reportNotes" class="block text-xs font-bold text-[#111111] mb-1.5 uppercase tracking-wider">Field Notes &amp; Assessment *</label>
+                                <textarea id="reportNotes" name="notes" rows="4" placeholder="Detail the situation, hazards, and relief requirements..." required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-[14px] text-sm text-[#111111] focus:outline-none focus:border-[#111111]"></textarea>
                             </div>
-                            <button type="submit" class="btn-ripple btn-curved w-full bg-brand-navy hover:bg-[#152e59] text-white py-3 text-xs font-bold uppercase tracking-wider transition shadow-sm">
-                                Submit Official Field Report
+                            <button type="submit" class="inline-flex items-center justify-center gap-3 w-full bg-[#111111] hover:bg-brand-red text-white py-3 px-6 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                                <span>Submit Official Field Report</span>
+                                <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </span>
                             </button>
                         </form>
                     </div>
 
-                    <div id="reportStatus" class="relative z-10 hidden mt-4 p-3 bg-green-50 border border-green-300 rounded-lg text-xs text-green-800 font-semibold">
-                        Field report logged successfully in central operations log.
-                    </div>
-                </div>
+                    <!-- Right Workspace Panel (Callout + Divided Link Rows) -->
+                    <div class="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between gap-6 bg-white">
+                        <div>
+                            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-2">
+                                Coordination Guidance
+                            </span>
+                            <div class="bg-brand-red text-white rounded-[16px] p-5 mb-5">
+                                <h3 class="font-display font-bold uppercase text-lg mb-1.5">Manual Dispatch Protocol</h3>
+                                <p class="text-xs text-red-50 leading-relaxed">
+                                    Distress alerts never auto-create tasks or assign volunteers. Coordinators review every incident, dispatch tasks manually, and verify field logs in central operations.
+                                </p>
+                            </div>
 
-                <!-- Sector Overview with Real Photo Cards (NO PROGRESS BARS) -->
-                <div class="curved-panel p-6 md:p-8 flex flex-col justify-between bg-white reveal-right">
-                    <div>
-                        <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                            Sector Readiness
-                        </span>
-                        <h3 class="text-2xl font-display font-bold uppercase text-brand-navy mb-2">
-                            Sector Capacity Overview
-                        </h3>
-                        <p class="text-sm text-gray-500 mb-6">
-                            Operational capacity across specialized emergency response branches.
-                        </p>
-
-                        <!-- REAL PHOTO CARDS IN PLACE OF PROGRESS BARS -->
-                        <div class="space-y-4">
-                            <!-- Branch 1: Medical -->
-                            <div class="curved-card flex items-center p-3 gap-4 border border-gray-200">
-                                <div class="w-20 h-16 shrink-0 rounded-lg overflow-hidden bg-gray-100">
-                                    <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=400&q=80" alt="Medical Unit" class="w-full h-full object-cover">
+                            <div class="grid grid-cols-2 gap-3 mb-5">
+                                <div class="bento-tile bg-[#fdf5f5]/70 p-4 text-center">
+                                    <div class="text-3xl font-bold font-display text-[#111111] counter-num" data-counter="{{ volunteers|length }}">{{ volunteers|length }}</div>
+                                    <div class="text-[10px] uppercase font-bold tracking-wider text-gray-500 mt-1">Volunteers</div>
                                 </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <h4 class="font-bold text-brand-navy text-sm uppercase">Medical Unit</h4>
-                                        <span class="badge-curved bg-red-100 text-brand-red border border-red-200">80% Active</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 mt-0.5 truncate">
-                                        Field triage, trauma care, and emergency medication transit.
-                                    </p>
+                                <div class="bento-tile bg-[#fdf5f5]/70 p-4 text-center">
+                                    <div class="text-3xl font-bold font-display text-brand-red counter-num" data-counter="{{ active_tasks_count }}">{{ active_tasks_count }}</div>
+                                    <div class="text-[10px] uppercase font-bold tracking-wider text-gray-500 mt-1">Active Tasks</div>
                                 </div>
                             </div>
 
-                            <!-- Branch 2: Search & Rescue -->
-                            <div class="curved-card flex items-center p-3 gap-4 border border-gray-200">
-                                <div class="w-20 h-16 shrink-0 rounded-lg overflow-hidden bg-gray-100">
-                                    <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=400&q=80" alt="Rescue Operations" class="w-full h-full object-cover">
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <h4 class="font-bold text-brand-navy text-sm uppercase">Search & Rescue</h4>
-                                        <span class="badge-curved bg-amber-100 text-amber-800 border border-amber-200">65% Active</span>
+                            <div class="divide-y divide-gray-100 border-t border-gray-100">
+                                <div class="py-3 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="w-9 h-9 rounded-full bg-gray-100 text-[#111111] flex items-center justify-center shrink-0" aria-hidden="true">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <p class="text-xs font-bold text-[#111111] truncate">Incident Stream</p>
+                                            <p class="text-[11px] text-gray-500 truncate">{{ disasters|length }} reports in queue</p>
+                                        </div>
                                     </div>
-                                    <p class="text-xs text-gray-500 mt-0.5 truncate">
-                                        Water boat evacuation, perimeter clearing & flood survival.
-                                    </p>
+                                    <a href="#dl-alerts" class="px-3 py-1.5 rounded-full bg-gray-100 hover:bg-[#111111] hover:text-white text-[11px] font-bold text-[#111111] transition shrink-0">View Alerts</a>
                                 </div>
-                            </div>
-
-                            <!-- Branch 3: Logistics & Supply -->
-                            <div class="curved-card flex items-center p-3 gap-4 border border-gray-200">
-                                <div class="w-20 h-16 shrink-0 rounded-lg overflow-hidden bg-gray-100">
-                                    <img src="https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=400&q=80" alt="Logistics Unit" class="w-full h-full object-cover">
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <h4 class="font-bold text-brand-navy text-sm uppercase">Logistics & Supply</h4>
-                                        <span class="badge-curved bg-green-100 text-green-800 border border-green-200">100% Deployed</span>
+                                <div class="py-3 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="w-9 h-9 rounded-full bg-gray-100 text-[#111111] flex items-center justify-center shrink-0" aria-hidden="true">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <p class="text-xs font-bold text-[#111111] truncate">Volunteer Directory</p>
+                                            <p class="text-[11px] text-gray-500 truncate">Roster &amp; skill competencies</p>
+                                        </div>
                                     </div>
-                                    <p class="text-xs text-gray-500 mt-0.5 truncate">
-                                        Dry ration distribution, clean drinking water & transit vans.
-                                    </p>
+                                    <a href="#volunteer-pool" class="px-3 py-1.5 rounded-full bg-gray-100 hover:bg-[#111111] hover:text-white text-[11px] font-bold text-[#111111] transition shrink-0">Open Roster</a>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Statistics Summary -->
-                    <div class="border-t border-gray-200 pt-5 mt-6 grid grid-cols-2 gap-4">
-                        <div class="border border-gray-200 bg-gray-50 rounded-lg p-4 text-center">
-                            <div class="text-3xl font-bold font-display text-brand-navy counter-num" data-counter="{{ volunteers|length }}">
-                                {{ volunteers|length }}
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                                    {{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'C' }}
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-[#111111] truncate">{{ user.first_name or 'Coordinator' }} {{ user.last_name or '' }}</p>
+                                    <p class="text-[11px] text-gray-500 truncate">{{ user.department or 'Field Operations' }}</p>
+                                </div>
                             </div>
-                            <div class="text-xs uppercase font-bold tracking-wider text-gray-600 mt-1">
-                                Registered Volunteers
-                            </div>
-                        </div>
-                        <div class="border border-gray-200 bg-gray-50 rounded-lg p-4 text-center">
-                            <div class="text-3xl font-bold font-display text-brand-navy counter-num" data-counter="{{ active_tasks_count }}">
-                                {{ active_tasks_count }}
-                            </div>
-                            <div class="text-xs uppercase font-bold tracking-wider text-gray-600 mt-1">
-                                Active Deployments
-                            </div>
+                            <button type="button" onclick="openNewTaskModal()" class="bg-[#111111] hover:bg-brand-red text-white px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition shrink-0">+ New Task</button>
                         </div>
                     </div>
                 </div>
@@ -943,213 +973,152 @@
         </div>
     </main>
 
-
     <!-- ============================================= -->
-    <!-- NEW TASK MODAL (MATCHES ADMIN MODALS)         -->
+    <!-- NEW TASK NATIVE <dialog> MODAL                -->
     <!-- ============================================= -->
-    <div id="newTaskModal" class="fixed inset-0 modal-overlay z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden modal-card border border-gray-200" onclick="event.stopPropagation()">
-            <div class="bg-brand-navy p-6 text-white flex justify-between items-center">
+    <dialog id="newTaskModal" closedby="any" aria-labelledby="newTaskModalTitle">
+        <div class="bg-white rounded-2xl shadow-2xl w-full overflow-hidden border border-gray-200">
+            <div class="bg-[#111111] p-6 text-white flex justify-between items-center border-b-2 border-brand-red">
                 <div>
                     <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
                         Task Management
                     </span>
-                    <h3 class="text-xl font-display font-bold uppercase tracking-wide">
+                    <h1 id="newTaskModalTitle" class="text-xl font-display font-bold uppercase tracking-wide">
                         Create Deployment Task
-                    </h3>
+                    </h1>
                 </div>
-                <button type="button" onclick="closeNewTaskModal()" class="text-gray-400 hover:text-white text-2xl font-bold transition">&times;</button>
+                <button type="button" onclick="closeNewTaskModal()" aria-label="Close modal" class="text-gray-300 hover:text-white text-2xl font-bold leading-none transition">&times;</button>
             </div>
             <form id="createTaskForm" action="/coordinator/tasks/create" method="post" class="p-6 space-y-4">
                 <input type="hidden" name="disaster_id" id="taskDisasterId" value="">
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Task Title *</label>
-                    <input type="text" name="title" id="taskTitleInput" required placeholder="e.g. Emergency Sandbagging & Triage" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
+                    <label for="taskTitleInput" class="block text-xs font-bold text-[#111111] mb-1 uppercase tracking-wider">Task Title *</label>
+                    <input type="text" name="title" id="taskTitleInput" autofocus required placeholder="e.g. Emergency Sandbagging &amp; Triage" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm text-[#111111] focus:outline-none focus:border-[#111111]">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Location / Sector *</label>
-                    <input type="text" name="location" id="taskLocationInput" required placeholder="e.g. Chengannur Town Relief Center" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
+                    <label for="taskLocationInput" class="block text-xs font-bold text-[#111111] mb-1 uppercase tracking-wider">Location / Sector *</label>
+                    <input type="text" name="location" id="taskLocationInput" required placeholder="e.g. Chengannur Town Relief Center" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm text-[#111111] focus:outline-none focus:border-[#111111]">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Urgency Level</label>
-                        <select name="urgency" id="taskUrgencySelect" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
+                        <label for="taskUrgencySelect" class="block text-xs font-bold text-[#111111] mb-1 uppercase tracking-wider">Urgency Level</label>
+                        <select name="urgency" id="taskUrgencySelect" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] bg-white">
                             <option value="Urgent">Urgent (Immediate)</option>
                             <option value="Active" selected>Active (Normal)</option>
                             <option value="Pending">Pending (Standby)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Required Volunteers</label>
-                        <input type="number" name="required_volunteer_count" id="taskVolunteersInput" value="2" min="1" max="50" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
+                        <label for="taskVolunteersInput" class="block text-xs font-bold text-[#111111] mb-1 uppercase tracking-wider">Required Volunteers</label>
+                        <input type="number" name="required_volunteer_count" id="taskVolunteersInput" value="2" min="1" max="50" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] bg-white">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Required Skill *</label>
-                    <select name="skills_required" id="taskSkillSelect" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
+                    <label for="taskSkillSelect" class="block text-xs font-bold text-[#111111] mb-1 uppercase tracking-wider">Required Skill *</label>
+                    <select name="skills_required" id="taskSkillSelect" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111] bg-white">
                         <option value="" disabled selected>Select Primary Skill</option>
                         <option value="Medical">Medical (First Aid, CPR, Triage, Clinical Support)</option>
-                        <option value="Rescue">Rescue (Search & Rescue, Water Safety, Evacuation)</option>
+                        <option value="Rescue">Rescue (Search &amp; Rescue, Water Safety, Evacuation)</option>
                         <option value="Food Supply">Food Supply (Logistics, Ration Packing, Clean Water)</option>
                         <option value="Ambulance">Ambulance (Emergency Patient Transport, EMT Support)</option>
                         <option value="Driving">Driving (Heavy Transport, Relief Vehicles, Boat Operation)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Deployment Instructions</label>
-                    <textarea name="description" id="taskDescInput" rows="3" placeholder="Brief deployment instructions..." class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy resize-none"></textarea>
+                    <label for="taskDescInput" class="block text-xs font-bold text-[#111111] mb-1 uppercase tracking-wider">Deployment Instructions</label>
+                    <textarea name="description" id="taskDescInput" rows="3" placeholder="Brief deployment instructions..." class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111]"></textarea>
                 </div>
                 <div class="flex justify-end gap-3 pt-3 border-t border-gray-200">
-                    <button type="button" onclick="closeNewTaskModal()" class="btn-curved px-4 py-2 border border-gray-300 text-xs font-bold text-gray-700 hover:bg-gray-100 transition">Cancel</button>
-                    <button type="submit" class="btn-ripple btn-curved bg-brand-navy text-white px-5 py-2 text-xs font-bold uppercase tracking-wider transition shadow-sm">Save Task</button>
+                    <button type="button" onclick="closeNewTaskModal()" class="px-5 py-2 rounded-full border border-gray-300 text-xs font-bold uppercase text-gray-700 hover:bg-gray-100 transition">Cancel</button>
+                    <button type="submit" class="bg-[#111111] hover:bg-brand-red text-white px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition">Save Task</button>
                 </div>
             </form>
         </div>
-    </div>
-
-
-    <!-- ============================================= -->
-    <!-- EDIT VOLUNTEER SKILLS MODAL                   -->
-    <!-- ============================================= -->
-    <div id="coordinatorSkillModal" class="fixed inset-0 modal-overlay z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden modal-card border border-gray-200" onclick="event.stopPropagation()">
-            <div class="bg-brand-navy p-6 text-white flex justify-between items-center">
-                <div>
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                        Roster Management
-                    </span>
-                    <h3 class="text-xl font-display font-bold uppercase tracking-wide">
-                        Update Volunteer Skills
-                    </h3>
-                    <p class="text-xs text-gray-300 mt-1">Volunteer: <span id="coordSkillVolName" class="font-semibold text-brand-yellow"></span></p>
-                </div>
-                <button type="button" onclick="closeCoordinatorEditSkillModal()" class="text-gray-400 hover:text-white text-2xl font-bold transition">&times;</button>
-            </div>
-            <form id="coordinatorSkillForm" action="" method="post" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Primary Skill *</label>
-                    <select id="coordSkill1" name="skill1" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
-                        <option value="" disabled>Select primary skill</option>
-                        <option value="Medical">Medical (First Aid, CPR, Triage, Clinical Support)</option>
-                        <option value="Rescue">Rescue (Search & Rescue, Water Safety, Evacuation)</option>
-                        <option value="Food Supply">Food Supply (Logistics, Ration Packing, Clean Water)</option>
-                        <option value="Ambulance">Ambulance (Emergency Patient Transport, EMT Support)</option>
-                        <option value="Driving">Driving (Supply Transit, Heavy Transport, Evac Vans)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Secondary Skill</label>
-                    <select id="coordSkill2" name="skill2" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
-                        <option value="">None / Not applicable</option>
-                        <option value="Medical">Medical (First Aid, CPR, Triage, Clinical Support)</option>
-                        <option value="Rescue">Rescue (Search & Rescue, Water Safety, Evacuation)</option>
-                        <option value="Food Supply">Food Supply (Logistics, Ration Packing, Clean Water)</option>
-                        <option value="Ambulance">Ambulance (Emergency Patient Transport, EMT Support)</option>
-                        <option value="Driving">Driving (Supply Transit, Heavy Transport, Evac Vans)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Tertiary Skill</label>
-                    <select id="coordSkill3" name="skill3" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
-                        <option value="">None / Not applicable</option>
-                        <option value="Medical">Medical (First Aid, CPR, Triage, Clinical Support)</option>
-                        <option value="Rescue">Rescue (Search & Rescue, Water Safety, Evacuation)</option>
-                        <option value="Food Supply">Food Supply (Logistics, Ration Packing, Clean Water)</option>
-                        <option value="Ambulance">Ambulance (Emergency Patient Transport, EMT Support)</option>
-                        <option value="Driving">Driving (Supply Transit, Heavy Transport, Evac Vans)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1 uppercase tracking-wider">Years of Experience</label>
-                    <input type="number" id="coordSkillExp" name="years_experience" min="0" max="60" value="0" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy bg-white">
-                </div>
-                <div class="flex gap-3 pt-3">
-                    <button type="submit" class="btn-ripple btn-curved flex-1 bg-brand-navy hover:bg-[#152e59] text-white py-2.5 text-xs font-bold uppercase tracking-wider transition shadow-sm">Save Changes</button>
-                    <button type="button" onclick="closeCoordinatorEditSkillModal()" class="btn-curved flex-1 border border-gray-300 text-gray-700 py-2.5 text-xs font-bold hover:bg-gray-100 transition">Cancel</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
+    </dialog>
 
     <!-- ============================================= -->
-    <!-- FOOTER (MATCHES ADMIN & VOLUNTEER DASHBOARD) -->
+    <!-- FOOTER (BLACK & RED EDITORIAL)                -->
     <!-- ============================================= -->
-    <footer class="bg-brand-navy text-gray-300 py-12 border-t border-white/10 mt-auto reveal">
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
+    <footer class="bg-[#111111] text-gray-300 py-14 border-t border-gray-800 mt-auto">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
             <div>
-                <a href="/" aria-label="CDVH Home" class="inline-block group"><span class="font-display font-bold text-2xl text-white block mb-3 group-hover:text-brand-red transition">CDVH<span class="text-brand-red">.</span></span></a>
+                <a href="/" aria-label="CDVH Home" class="inline-block group">
+                    <span class="font-display font-bold text-2xl text-white block mb-3 group-hover:text-brand-red transition">CDVH<span class="text-brand-red">.</span></span>
+                </a>
                 <p class="text-gray-400 text-xs leading-relaxed">Community Disaster Volunteer Hub. Integrated platform for rapid emergency response coordination across Kerala.</p>
             </div>
             <div>
-                <h4 class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Platform</h4>
+                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">Quick Links</h4>
                 <ul class="space-y-2 text-gray-400 text-xs">
-                    <li><a href="#active-tasks" class="hover:text-white transition">Deployments</a></li>
-                    <li><a href="#volunteer-pool" class="hover:text-white transition">Volunteer Pool</a></li>
-                    <li><a href="/profile" class="hover:text-white transition">My Profile</a></li>
+                    <li><a href="#dl-alerts" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Emergency Alerts</a></li>
+                    <li><a href="#active-tasks" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Deployments</a></li>
+                    <li><a href="#volunteer-pool" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Volunteer Roster</a></li>
+                    <li><a href="/profile" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>My Profile</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Resources</h4>
+                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">Resources</h4>
                 <ul class="space-y-2 text-gray-400 text-xs">
-                    <li><a href="/volunteers/dashboard" class="hover:text-white transition">Volunteer View</a></li>
-                    <li><a href="/docs" class="hover:text-white transition">API Documentation</a></li>
+                    <li><a href="/volunteers/dashboard" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>Volunteer View</a></li>
+                    <li><a href="/docs" class="hover:text-white transition inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>API Documentation</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Emergency Hotline</h4>
-                <ul class="space-y-2 text-gray-400 text-xs">
-                    <li>112 · National Disaster Line</li>
-                    <li>Kerala, India</li>
+                <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs">Contact Us</h4>
+                <ul class="space-y-2.5 text-gray-400 text-xs">
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0 text-[10px] font-bold">112</span>
+                        <span>National Disaster Line</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0 text-[10px] font-bold">KL</span>
+                        <span>Kerala, India</span>
+                    </li>
                 </ul>
             </div>
         </div>
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 mt-6 pt-6 border-t border-white/5 text-center text-xs text-gray-500">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mt-10 pt-6 border-t border-white/10 text-center text-xs text-gray-500">
             &copy; 2026 Community Disaster Volunteer Hub. All rights reserved.
         </div>
     </footer>
 
-
     <!-- ============================================= -->
-    <!-- FLOATING RAG CHATBOT (PRESERVED & WORKING)   -->
+    <!-- FLOATING RAG CHATBOT                          -->
     <!-- ============================================= -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        <div id="chatWindow" class="bg-white w-[calc(100vw-2rem)] sm:w-[450px] h-[500px] rounded-xl shadow-2xl border border-gray-300 mb-4 {% if not chat_open %}hidden{% else %}flex{% endif %} flex-col overflow-hidden animate-fade-in">
-            <div class="bg-brand-navy p-4 flex justify-between items-center text-white">
+        <div id="chatWindow" class="bg-white w-[calc(100vw-2rem)] sm:w-[450px] h-[500px] rounded-2xl shadow-2xl border border-gray-200 mb-4 {% if not chat_open %}hidden{% else %}flex{% endif %} flex-col overflow-hidden">
+            <div class="bg-[#111111] p-4 flex justify-between items-center text-white border-b-2 border-brand-red">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-brand-red flex items-center justify-center font-bold">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/></svg>
+                    <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center font-bold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                     </div>
                     <div>
                         <h4 class="font-semibold text-sm">CDVH Coordinator Assistant</h4>
-                        <p class="text-[10px] text-gray-300 uppercase tracking-widest font-mono">Disaster Protocols & Guidelines</p>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest font-mono">Disaster Protocols &amp; Guidelines</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button id="chatCloseButton" type="button" class="text-gray-300 hover:text-white transition" aria-label="Close chat">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
+                <button id="chatCloseButton" type="button" class="text-gray-300 hover:text-white transition" aria-label="Close chat">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
             <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3">
-                <div class="bg-white p-3 rounded-lg border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-sm">
+                <div class="bg-white p-3 rounded-xl border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-xs">
                     Hello {{ user.first_name or 'Coordinator' }}! I am your CDVH Assistant. Ask about disaster SOPs, triage protocols, or evacuation guidelines.
                 </div>
             </div>
             <form id="chatForm" method="POST" action="/chat#chatWindow" class="p-3 bg-white border-t border-gray-200 flex gap-2">
-                <input type="text" name="question" id="chatInput" placeholder="Ask about guidelines..." required autocomplete="off" class="flex-1 px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-brand-navy">
-                <button type="submit" class="bg-brand-red hover:bg-red-700 text-white px-3 py-2 rounded-lg transition">
+                <label for="chatInput" class="visually-hidden">Ask a question</label>
+                <input type="text" name="question" id="chatInput" placeholder="Ask about guidelines..." required autocomplete="off" class="flex-1 px-3 py-2 bg-gray-100 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111]">
+                <button type="submit" aria-label="Send message" class="bg-brand-red hover:bg-[#111111] text-white px-3.5 py-2 rounded-xl transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
                 </button>
             </form>
         </div>
-        <button id="chatToggleButton" type="button" class="w-12 h-12 bg-brand-navy hover:bg-[#152e59] text-white rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 border-2 border-white" aria-label="Open chat">
+        <button id="chatToggleButton" type="button" class="w-12 h-12 bg-[#111111] hover:bg-brand-red text-white rounded-full flex items-center justify-center shadow-xl transition border-2 border-white" aria-label="Open chat">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
         </button>
     </div>
 
-    <!-- Scripts (Client UI & Filtering Only) -->
     <script src="/assets/js/animations.js"></script>
-
 </body>
 </html>

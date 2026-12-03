@@ -237,61 +237,90 @@
         if (!text) return "";
         let raw = text.trim();
 
-        // Clean up emoji bullet prefixes, smashed headers, and weird double hyphens
-        raw = raw.replace(/([📱🚨✅📄⚠️🔗]+)\s*(\*\*[^*]+?\*\*)/g, "\n\n$2");
-        raw = raw.replace(/([.!?])\s*([📱🚨✅📄⚠️🔗]+)\s*/g, "$1\n\n");
-        raw = raw.replace(/([.!?])\s*(\*\*[^*]+?\*\*)/g, "$1\n\n$2");
-        raw = raw.replace(/([📱🚨✅📄⚠️🔗]+)\s*-\s*/g, "\n- ");
-        raw = raw.replace(/\s+-\s*-\s*/g, "\n- ");
-        raw = raw.replace(/:\s*-\s*/g, ":\n- ");
-        raw = raw.replace(/^[📱🚨✅📄⚠️🔗]\s*/gm, "");
-        raw = raw.replace(/\s*[📱🚨✅📄⚠️🔗]\s*$/gm, "");
-        raw = raw.replace(/\s*[📱🚨✅📄⚠️🔗]\s*/g, " ");
-        raw = raw.replace(/^-\s*-\s*/gm, "- ");
+        // Remove replacement chars, orphan UTF-16 surrogates, and stray emojis safely (/gu)
+        raw = raw.replace(/\uFFFD/g, "");
+        raw = raw.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "");
+        raw = raw.replace(/([\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]+)\s*(\*\*[^*]+?\*\*)/gu, "\n\n$2");
+        raw = raw.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]+/gu, "");
 
-        // Basic HTML escaping
+        // Rejoin orphaned numbered list markers like "5.\n\n**Title**" -> "5. **Title**"
+        raw = raw.replace(/(^|\n)\s*(\d+\.)\s*\n+\s*/g, "$1$2 ");
+        // Break only after full sentences ending a lowercase word or ')', never after "5."
+        raw = raw.replace(/([a-z\)][.!?])\s+(\*\*[^*]+?\*\*)/g, "$1\n\n$2");
+        raw = raw.replace(/\s+-\s*-\s*/g, "\n- ");
+        raw = raw.replace(/^-\s*-\s*/gm, "- ");
+        raw = raw.replace(/^\s*---+\s*$/gm, "");
+
+        // Escape HTML safely
         let html = raw
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
 
-        // Bold formatting: **bold** or __bold__
-        html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-brand-navy">$1</strong>');
-        html = html.replace(/__(.*?)__/g, '<strong class="font-semibold text-brand-navy">$1</strong>');
+        function formatInline(s) {
+            // Inline code: `code`
+            s = s.replace(/`([^`]+)`/g, '<code class="bg-gray-100 text-[#111111] px-1 py-0.5 rounded text-xs font-mono">$1</code>');
+            // Bold: **bold** or __bold__
+            s = s.replace(/\*\*([\s\S]+?)\*\*/g, '<strong class="font-semibold text-brand-navy">$1</strong>');
+            s = s.replace(/__([\s\S]+?)__/g, '<strong class="font-semibold text-brand-navy">$1</strong>');
+            // Italic: *italic*
+            s = s.replace(/(^|[^\*])\*([^*\n]+?)\*(?!\*)/g, '$1<em class="italic text-gray-700">$2</em>');
+            // Markdown Links: [label](url)
+            s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-brand-blue font-semibold underline hover:text-blue-800">$1</a>');
+            return s;
+        }
 
-        // Headers: ### Header
-        html = html.replace(/^###\s+(.*$)/gm, '<h5 class="font-bold text-sm text-brand-navy mt-2 mb-1">$1</h5>');
-        html = html.replace(/^##\s+(.*$)/gm, '<h4 class="font-bold text-base text-brand-navy mt-2.5 mb-1">$1</h4>');
-
-        // Markdown Links: [label](url)
-        html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-brand-blue font-semibold underline hover:text-blue-800">$1</a>');
-
-        // Process lists and paragraphs
+        // Process blocks: headings, blockquotes, ul, ol, paragraphs
         const lines = html.split("\n");
-        let inList = false;
-        let out = [];
+        let listType = null; // "ul" | "ol" | null
+        const out = [];
 
-        for (let i = 0; i < lines.length; i++) {
-            let line = lines[i].trim();
-            if (line.startsWith("- ") || line.startsWith("* ")) {
-                if (!inList) {
-                    out.push('<ul class="list-disc ml-5 space-y-1 my-1.5">');
-                    inList = true;
-                }
-                out.push(`<li>${line.substring(2)}</li>`);
-            } else {
-                if (inList) {
-                    out.push('</ul>');
-                    inList = false;
-                }
-                if (line.length > 0) {
-                    out.push(`<p class="mb-2 leading-relaxed">${line}</p>`);
-                }
+        function closeList() {
+            if (listType) {
+                out.push(`</${listType}>`);
+                listType = null;
             }
         }
-        if (inList) {
-            out.push('</ul>');
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line) {
+                closeList();
+                continue;
+            }
+
+            if (/^####\s+/.test(line)) {
+                closeList();
+                out.push(`<h6 class="font-bold text-xs uppercase tracking-wide text-brand-navy mt-2 mb-1">${formatInline(line.replace(/^####\s+/, ""))}</h6>`);
+            } else if (/^###\s+/.test(line)) {
+                closeList();
+                out.push(`<h5 class="font-bold text-sm text-brand-navy mt-2 mb-1">${formatInline(line.replace(/^###\s+/, ""))}</h5>`);
+            } else if (/^##\s+/.test(line)) {
+                closeList();
+                out.push(`<h4 class="font-bold text-base text-brand-navy mt-2.5 mb-1">${formatInline(line.replace(/^##\s+/, ""))}</h4>`);
+            } else if (/^&gt;\s*/.test(line)) {
+                closeList();
+                out.push(`<blockquote class="border-l-2 border-brand-red bg-red-50/40 pl-2.5 py-1 my-1.5 text-xs text-gray-700 rounded-r">${formatInline(line.replace(/^&gt;\s*/, ""))}</blockquote>`);
+            } else if (/^([-*]|\u2013)\s+/.test(line)) {
+                if (listType !== "ul") {
+                    closeList();
+                    out.push('<ul class="list-disc ml-5 space-y-1 my-1.5">');
+                    listType = "ul";
+                }
+                out.push(`<li>${formatInline(line.replace(/^([-*]|\u2013)\s+/, ""))}</li>`);
+            } else if (/^\d+\.\s+/.test(line)) {
+                if (listType !== "ol") {
+                    closeList();
+                    out.push('<ol class="list-decimal ml-5 space-y-1 my-1.5">');
+                    listType = "ol";
+                }
+                out.push(`<li>${formatInline(line.replace(/^\d+\.\s+/, ""))}</li>`);
+            } else {
+                closeList();
+                out.push(`<p class="mb-2 leading-relaxed">${formatInline(line)}</p>`);
+            }
         }
+        closeList();
 
         return out.join("");
     }
@@ -407,8 +436,9 @@
                             typingDiv.remove();
                         }
 
-                        if (response.ok) {
-                            const data = await response.json();
+                        const data = await response.json().catch(() => null);
+
+                        if (response.ok && data) {
                             const botAnswer = data.answer || "I could not retrieve disaster guidelines at this moment.";
 
                             const botDiv = document.createElement("div");
@@ -419,7 +449,7 @@
                         } else {
                             const errDiv = document.createElement("div");
                             errDiv.className = "bg-red-50 text-red-600 p-3 rounded-lg text-xs self-start border border-red-200";
-                            errDiv.textContent = "Could not fetch guidelines right now. Please call emergency hotline 112.";
+                            errDiv.textContent = (data && data.answer) ? data.answer : "Could not fetch response right now. Please try again shortly.";
                             chatMessages.appendChild(errDiv);
                             scrollToBottom();
                         }
@@ -427,8 +457,11 @@
                         if (typingDiv && typingDiv.parentNode) {
                             typingDiv.remove();
                         }
-                        chatForm.submit();
-                        return;
+                        const errDiv = document.createElement("div");
+                        errDiv.className = "bg-red-50 text-red-600 p-3 rounded-lg text-xs self-start border border-red-200";
+                        errDiv.textContent = "Network error while contacting the assistant. Please try again.";
+                        chatMessages.appendChild(errDiv);
+                        scrollToBottom();
                     } finally {
                         if (submitBtn) submitBtn.disabled = false;
                         if (chatInput) chatInput.focus();
@@ -740,8 +773,28 @@
     }
 
     // ------------------------------------------------------------------
-    // 12. MODAL UI HANDLERS (EXPOSED GLOBALLY)
+    // 12. MODAL UI HANDLERS (NATIVE <dialog> + LEGACY FALLBACK)
     // ------------------------------------------------------------------
+    function showOverlay(modal) {
+        if (!modal) return;
+        if (typeof modal.showModal === 'function') {
+            if (!modal.open) modal.showModal();
+        } else {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+    }
+
+    function hideOverlay(modal) {
+        if (!modal) return;
+        if (typeof modal.close === 'function') {
+            if (modal.open) modal.close();
+        } else {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+
     window.openNewTaskModal = function () {
         const modal = document.getElementById('newTaskModal');
         if (modal) {
@@ -750,11 +803,9 @@
             const disasterInput = document.getElementById('taskDisasterId');
             if (disasterInput) disasterInput.value = '';
 
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.classList.add('overflow-hidden');
+            showOverlay(modal);
             const titleInput = modal.querySelector('input[name="title"]');
-            if (titleInput) setTimeout(() => titleInput.focus(), 100);
+            if (titleInput) setTimeout(() => titleInput.focus(), 60);
         }
     };
 
@@ -787,91 +838,35 @@
                 }
             }
 
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.classList.add('overflow-hidden');
-            if (titleInput) setTimeout(() => titleInput.focus(), 100);
+            showOverlay(modal);
+            if (titleInput) setTimeout(() => titleInput.focus(), 60);
         }
     };
 
     window.closeNewTaskModal = function () {
-        const modal = document.getElementById('newTaskModal');
-        if (modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.classList.remove('overflow-hidden');
-        }
-    };
-
-    window.openCoordinatorEditSkillModal = function (volId, volName, s1, s2, s3, exp) {
-        const modal = document.getElementById('coordinatorSkillModal');
-        const form = document.getElementById('coordinatorSkillForm');
-        const nameEl = document.getElementById('coordSkillVolName');
-        const s1El = document.getElementById('coordSkill1');
-        const s2El = document.getElementById('coordSkill2');
-        const s3El = document.getElementById('coordSkill3');
-        const expEl = document.getElementById('coordSkillExp');
-        if (modal && form) {
-            form.action = `/coordinator/volunteers/${volId}/skills`;
-            if (nameEl) nameEl.textContent = volName;
-            if (s1El) s1El.value = s1 || '';
-            if (s2El) s2El.value = s2 || '';
-            if (s3El) s3El.value = s3 || '';
-            if (expEl) expEl.value = exp || 0;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.classList.add('overflow-hidden');
-        }
-    };
-
-    window.closeCoordinatorEditSkillModal = function () {
-        const modal = document.getElementById('coordinatorSkillModal');
-        if (modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.classList.remove('overflow-hidden');
-        }
+        hideOverlay(document.getElementById('newTaskModal'));
     };
 
     window.openVolunteerSkillModal = function () {
-        const modal = document.getElementById("volunteerSkillModal");
-        if (modal) {
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            document.body.classList.add("overflow-hidden");
-        }
+        showOverlay(document.getElementById("volunteerSkillModal"));
     };
 
     window.closeVolunteerSkillModal = function () {
-        const modal = document.getElementById("volunteerSkillModal");
-        if (modal) {
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-            document.body.classList.remove("overflow-hidden");
-        }
+        hideOverlay(document.getElementById("volunteerSkillModal"));
     };
 
-    // Close modals on Escape key
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-            window.closeNewTaskModal();
-            window.closeCoordinatorEditSkillModal();
-            window.closeVolunteerSkillModal();
-        }
-    });
-
-    // Close modal on outside backdrop click
-    document.addEventListener("click", function (e) {
-        if (e.target && e.target.id === 'newTaskModal') {
-            window.closeNewTaskModal();
-        }
-        if (e.target && e.target.id === 'coordinatorSkillModal') {
-            window.closeCoordinatorEditSkillModal();
-        }
-        if (e.target && e.target.id === 'volunteerSkillModal') {
-            window.closeVolunteerSkillModal();
-        }
-    });
+    // Light-dismiss fallback for native <dialog closedby="any"> where unsupported
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutsideDialog = (e, dialog) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutsideDialog(e, dialog); });
+            dialog.addEventListener('pointerup', (e) => { if (pressedOutside && isOutsideDialog(e, dialog)) dialog.close(); });
+        });
+    }
 
     // ------------------------------------------------------------------
     // 13. DYNAMIC LOCATION SELECTORS (DISTRICT -> LOCALITY SYNC)

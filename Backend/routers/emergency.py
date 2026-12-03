@@ -9,7 +9,6 @@ from sqlalchemy import func, or_
 from Backend.database_dependency import get_db
 from Backend.models import Disaster, Task, User
 from Backend.dl_model import analyze_emergency_message
-from Backend.ml_model import find_volunteer_matches
 
 logger = logging.getLogger(__name__)
 
@@ -143,7 +142,7 @@ async def analyze_message_endpoint(
 
 
 # ----------------------------------------------------------------------
-# 2) EMERGENCY REPORT & AUTOMATED DISPATCH ENDPOINT
+# 2) EMERGENCY REPORT INTAKE ENDPOINT
 # ----------------------------------------------------------------------
 
 @router.post("/emergency/report")
@@ -152,15 +151,14 @@ async def report_emergency_endpoint(
     db: Session = Depends(get_db),
 ):
     """
-    Full emergency reporting endpoint:
+    Emergency reporting endpoint:
     1. Analyzes distress text using the Deep Learning model to predict:
        - What is the disaster (disaster_type)
        - How urgent is it (severity / urgency)
        - What is the need (skill required)
-    2. Registers an active Disaster record in the database.
-    3. Finds the coordinator of that place and assigns the disaster/task to them.
-    4. Creates a corresponding response Task with the predicted skill need.
-    5. Triggers the Scikit-learn ML volunteer matching engine to find candidate volunteers.
+    2. Registers an active Disaster alert in the database.
+    3. Routes the alert to the local coordinator so they can manually create
+       deployment tasks and assign volunteers from their dashboard.
     """
     district = None
     place = None

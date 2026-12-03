@@ -137,9 +137,10 @@
         .uline-link:hover { opacity: 0.75; }
 
         /* ── Campaign card ───────────────────────────── */
-        .camp-card { overflow: hidden; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
-        .camp-card img { width: 100%; height: 200px; object-fit: cover; filter: grayscale(30%); transition: filter .5s, transform .5s; }
-        .camp-card:hover img { filter: grayscale(0%); transform: scale(1.04); }
+        .camp-card { overflow: hidden; background: rgba(255,255,255,0.84); backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); border: 1px solid rgba(17,17,17,0.06); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 4px 20px -6px rgba(17,17,17,0.06); transition: transform .22s cubic-bezier(.16,1,.3,1), box-shadow .22s ease, background-color .2s ease; }
+        .camp-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.94); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 14px 32px -10px rgba(17,17,17,0.10); }
+        .camp-card img { width: 100%; height: 200px; object-fit: cover; transition: transform .5s; }
+        .camp-card:hover img { transform: scale(1.04); }
         .camp-card .img-wrap { overflow: hidden; }
 
         /* ── Sticky nav scroll shadow ────────────────── */
@@ -181,7 +182,7 @@
 <!-- ════════════════════════════════════════════
      STICKY HEADER
 ═════════════════════════════════════════════ -->
-<header id="main-header" class="bg-white sticky top-0 z-50 transition-shadow duration-300">
+<header id="main-header" class="glass-header sticky top-0 z-50 transition-shadow duration-300">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-16 py-4 flex justify-between items-center">
         <!-- Logo -->
         <a href="/" class="flex items-center gap-2 group">
@@ -204,10 +205,10 @@
 
         <!-- CTA Buttons -->
         <div class="hidden md:flex items-center gap-3">
-            <a href="/pages/login.html?mode=register" class="btn-ripple bg-brand-red text-white px-5 py-2.5 text-sm font-semibold rounded transition hover:bg-red-700 shadow-md">
+            <a href="/pages/login.html?mode=register" class="btn-ripple bg-brand-red text-white px-5 py-2.5 text-xs uppercase tracking-wider font-bold rounded-full transition hover:bg-[#111111]">
                 Register as Volunteer
             </a>
-            <a href="/pages/login.html" class="btn-ripple border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-5 py-2 text-sm font-semibold rounded transition">
+            <a href="/pages/login.html" class="btn-ripple border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white px-5 py-2 text-xs uppercase tracking-wider font-bold rounded-full transition">
                 Sign In
             </a>
         </div>
@@ -290,7 +291,7 @@
 
             <!-- ── RIGHT: Emergency Report Box ── -->
             <div class="reveal delay-300">
-                <div class="bg-white shadow-2xl border-t-4 border-brand-red relative">
+                <div class="bg-white/90 backdrop-blur-xl rounded-2xl overflow-hidden shadow-2xl border border-white/40 relative">
 
 
                     <!-- Emergency Image Banner -->
@@ -299,19 +300,19 @@
                              alt="Emergency Disaster Response"
                              class="w-full h-full object-cover"
                              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=600&q=80';">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111]/90 via-black/20 to-transparent"></div>
                         <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
                             <div>
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-yellow">Emergency Dispatch</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-red">Emergency Dispatch</span>
                                 <h4 class="font-display font-bold uppercase text-base leading-tight">Kerala Response Network</h4>
                             </div>
-                            <span class="text-[11px] bg-brand-red text-white font-semibold px-2.5 py-1 rounded">24/7 Hotline</span>
+                            <span class="text-[11px] bg-brand-red text-white font-bold px-3 py-1 rounded-full">24/7 Hotline</span>
                         </div>
                     </div>
 
                     <!-- Header -->
-                    <div class="bg-brand-navy px-6 py-4 flex items-center gap-3">
-                        <div class="w-8 h-8 bg-brand-red flex items-center justify-center flex-shrink-0">
+                    <div class="bg-[#111111] px-6 py-4 flex items-center gap-3 border-b-2 border-brand-red">
+                        <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                             </svg>
@@ -382,7 +383,7 @@
 
                         <!-- Submit -->
                         <button type="submit" id="emergencySubmitBtn"
-                                class="btn-ripple w-full bg-brand-red hover:bg-red-700 text-white py-3.5 font-bold text-sm uppercase tracking-wider transition flex justify-center items-center gap-2 shadow-lg">
+                                class="btn-ripple w-full bg-brand-red hover:bg-[#111111] text-white py-3.5 rounded-full font-bold text-xs uppercase tracking-wider transition flex justify-center items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
                             Send Alert
                         </button>
@@ -452,22 +453,22 @@
 <!-- ════════════════════════════════════════════
      FEATURED CAMPAIGNS
 ═════════════════════════════════════════════ -->
-<section id="campaigns" class="py-24 bg-brand-beige">
+<section id="campaigns" class="py-24 bg-blush">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-16">
 
         <!-- Section header -->
         <div class="text-center mb-14 reveal">
-            <span class="text-brand-blue text-xs font-bold uppercase tracking-[0.2em]">We Need Your Help</span>
-            <h2 class="font-display font-bold uppercase text-4xl md:text-5xl text-brand-navy mt-2 mb-4">Featured Campaigns</h2>
-            <p class="text-gray-500 text-sm max-w-xl mx-auto">Every day, we help hundreds of people across Kerala. Here are only some of our campaigns.</p>
+            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em]">We Need Your Help</span>
+            <h2 class="font-display font-bold uppercase text-4xl md:text-5xl text-[#111111] mt-2 mb-4">Featured Campaigns</h2>
+            <p class="text-gray-600 text-sm max-w-xl mx-auto">Every day, we help hundreds of people across Kerala. Here are active relief operations.</p>
         </div>
 
         <!-- Campaign grid -->
         <div id="homeCampaignsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {% if campaigns %}
                 {% for camp in campaigns %}
-                <div class="camp-card bg-white rounded-lg overflow-hidden shadow-soft group hover:-translate-y-1.5 transition duration-300 reveal {% if loop.index0 > 0 %}delay-{{ loop.index0 * 200 }}{% endif %} active">
-                    <div class="h-48 overflow-hidden relative">
+                <div class="camp-card bg-white rounded-2xl overflow-hidden border border-gray-200 p-4 group hover:-translate-y-1 transition duration-300 reveal {% if loop.index0 > 0 %}delay-{{ loop.index0 * 200 }}{% endif %} active">
+                    <div class="h-48 rounded-xl overflow-hidden relative">
                         <!-- Campaign disaster image rendered directly in HTML -->
                         {% set dtype = (camp.disaster_type or 'emergency')|lower %}
                         {% if 'fire' in dtype %}
@@ -479,88 +480,101 @@
                         {% else %}
                             <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=600&q=80" alt="{{ camp.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         {% endif %}
+                        <span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-brand-red text-white border-4 border-white flex items-center justify-center shadow-sm" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </span>
                     </div>
-                    <div class="p-6">
-                        <div class="flex gap-2 mb-3">
-                            <span class="text-xs {% if (camp.severity or '')|lower in ['urgent', 'high'] %}bg-brand-red{% else %}bg-brand-blue{% endif %} text-white px-2 py-0.5 font-semibold uppercase tracking-wider">
+                    <div class="pt-5 px-2 pb-2">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="text-[11px] rounded-full {% if (camp.severity or '')|lower in ['urgent', 'high'] %}bg-brand-red{% else %}bg-[#111111]{% endif %} text-white px-3 py-0.5 font-bold uppercase tracking-wider">
                                 {{ camp.disaster_type or 'Emergency' }} Relief
                             </span>
-                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 font-semibold uppercase tracking-wider">
+                            <span class="text-[11px] rounded-full bg-gray-100 text-[#111111] px-3 py-0.5 font-bold uppercase tracking-wider">
                                 {{ camp.severity or 'Active' }} Priority
                             </span>
                         </div>
-                        <h3 class="font-bold text-brand-navy text-lg mb-2 leading-snug">{{ camp.title or 'Emergency Relief Mission' }}</h3>
-                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">{{ camp.description or 'Rapid response deployment assisting affected residents.' }}</p>
-                        <div class="mb-4">
-                            <div class="flex justify-between text-xs text-gray-500 mb-1">
-                                <span>📍 {{ camp.place or '' }}{% if camp.place and camp.district %}, {% endif %}{{ camp.district or 'Kerala' }}</span>
-                                <span class="text-green-600 font-semibold">⚡ {{ camp.status or 'Active' }} Ops</span>
+                        <h3 class="font-display font-bold uppercase text-[#111111] text-xl mb-2 leading-snug">{{ camp.title or 'Emergency Relief Mission' }}</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ camp.description or 'Rapid response deployment assisting affected residents.' }}</p>
+                        <div class="mb-4 pt-3 border-t border-gray-100">
+                            <div class="flex justify-between text-xs text-gray-600">
+                                <span class="font-medium">{{ camp.place or '' }}{% if camp.place and camp.district %}, {% endif %}{{ camp.district or 'Kerala' }}</span>
+                                <span class="text-brand-red font-bold uppercase">{{ camp.status or 'Active' }} Ops</span>
                             </div>
                         </div>
-                        <a href="/pages/login.html" class="text-brand-red text-xs font-bold uppercase tracking-wider hover:underline">Deploy Support →</a>
+                        <a href="/pages/login.html" class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition">Deploy Support →</a>
                     </div>
                 </div>
                 {% endfor %}
             {% else %}
                 <!-- Campaign 1 Fallback -->
-                <div class="camp-card bg-white rounded-lg overflow-hidden shadow-soft group hover:-translate-y-1.5 transition duration-300 reveal active">
-                    <div class="h-48 overflow-hidden relative">
+                <div class="camp-card bg-white rounded-2xl overflow-hidden border border-gray-200 p-4 group hover:-translate-y-1 transition duration-300 reveal active">
+                    <div class="h-48 rounded-xl overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=600&q=80" alt="Forest Fire Relief" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=600&q=80';">
+                        <span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-brand-red text-white border-4 border-white flex items-center justify-center shadow-sm" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </span>
                     </div>
-                    <div class="p-6">
+                    <div class="pt-5 px-2 pb-2">
                         <div class="flex gap-2 mb-3">
-                            <span class="text-xs bg-brand-red text-white px-2 py-0.5 font-semibold uppercase tracking-wider">Fire Relief</span>
+                            <span class="text-[11px] rounded-full bg-brand-red text-white px-3 py-0.5 font-bold uppercase tracking-wider">Fire Relief</span>
                         </div>
-                        <h3 class="font-bold text-brand-navy text-lg mb-2 leading-snug">Wayanad Forest Fire Emergency Relief</h3>
-                        <p class="text-gray-500 text-sm mb-4">Providing shelter, food, and medical support to families displaced by the Wayanad forest fires.</p>
-                        <div class="mb-3">
-                            <div class="flex justify-between text-xs text-gray-500 mb-1"><span>📍 Meppadi, Wayanad</span><span class="text-green-600 font-semibold">⚡ Active Ops</span></div>
+                        <h3 class="font-display font-bold uppercase text-[#111111] text-xl mb-2 leading-snug">Wayanad Forest Fire Emergency Relief</h3>
+                        <p class="text-gray-600 text-sm mb-4">Providing shelter, food, and medical support to families displaced by the Wayanad forest fires.</p>
+                        <div class="mb-4 pt-3 border-t border-gray-100">
+                            <div class="flex justify-between text-xs text-gray-600"><span>Meppadi, Wayanad</span><span class="text-brand-red font-bold uppercase">Active Ops</span></div>
                         </div>
-                        <a href="/pages/login.html" class="text-brand-red text-xs font-bold uppercase tracking-wider hover:underline">Deploy Support →</a>
+                        <a href="/pages/login.html" class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition">Deploy Support →</a>
                     </div>
                 </div>
 
                 <!-- Campaign 2 Fallback -->
-                <div class="camp-card bg-white rounded-lg overflow-hidden shadow-soft group hover:-translate-y-1.5 transition duration-300 reveal delay-200 active">
-                    <div class="h-48 overflow-hidden relative">
+                <div class="camp-card bg-white rounded-2xl overflow-hidden border border-gray-200 p-4 group hover:-translate-y-1 transition duration-300 reveal delay-200 active">
+                    <div class="h-48 rounded-xl overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=600&q=80" alt="Flood Response" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=600&q=80';">
+                        <span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-brand-red text-white border-4 border-white flex items-center justify-center shadow-sm" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </span>
                     </div>
-                    <div class="p-6">
+                    <div class="pt-5 px-2 pb-2">
                         <div class="flex gap-2 mb-3">
-                            <span class="text-xs bg-brand-blue text-white px-2 py-0.5 font-semibold uppercase tracking-wider">Flood Response</span>
+                            <span class="text-[11px] rounded-full bg-[#111111] text-white px-3 py-0.5 font-bold uppercase tracking-wider">Flood Response</span>
                         </div>
-                        <h3 class="font-bold text-brand-navy text-lg mb-2 leading-snug">Kuttanad Flood Rescue & Rehabilitation</h3>
-                        <p class="text-gray-500 text-sm mb-4">Rescue operations and long-term rehabilitation for families affected by recurring Kuttanad floods.</p>
-                        <div class="mb-3">
-                            <div class="flex justify-between text-xs text-gray-500 mb-1"><span>📍 Kuttanad, Alappuzha</span><span class="text-green-600 font-semibold">⚡ Active Ops</span></div>
+                        <h3 class="font-display font-bold uppercase text-[#111111] text-xl mb-2 leading-snug">Kuttanad Flood Rescue &amp; Rehabilitation</h3>
+                        <p class="text-gray-600 text-sm mb-4">Rescue operations and long-term rehabilitation for families affected by recurring Kuttanad floods.</p>
+                        <div class="mb-4 pt-3 border-t border-gray-100">
+                            <div class="flex justify-between text-xs text-gray-600"><span>Kuttanad, Alappuzha</span><span class="text-brand-red font-bold uppercase">Active Ops</span></div>
                         </div>
-                        <a href="/pages/login.html" class="text-brand-blue text-xs font-bold uppercase tracking-wider hover:underline">Deploy Support →</a>
+                        <a href="/pages/login.html" class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition">Deploy Support →</a>
                     </div>
                 </div>
 
                 <!-- Campaign 3 Fallback -->
-                <div class="camp-card bg-white rounded-lg overflow-hidden shadow-soft group hover:-translate-y-1.5 transition duration-300 reveal delay-400 active">
-                    <div class="h-48 overflow-hidden relative">
+                <div class="camp-card bg-white rounded-2xl overflow-hidden border border-gray-200 p-4 group hover:-translate-y-1 transition duration-300 reveal delay-400 active">
+                    <div class="h-48 rounded-xl overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80" alt="Landslide" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=600&q=80';">
+                        <span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-brand-red text-white border-4 border-white flex items-center justify-center shadow-sm" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </span>
                     </div>
-                    <div class="p-6">
+                    <div class="pt-5 px-2 pb-2">
                         <div class="flex gap-2 mb-3">
-                            <span class="text-xs bg-brand-navy text-white px-2 py-0.5 font-semibold uppercase tracking-wider">Landslide</span>
+                            <span class="text-[11px] rounded-full bg-[#111111] text-white px-3 py-0.5 font-bold uppercase tracking-wider">Landslide</span>
                         </div>
-                        <h3 class="font-bold text-brand-navy text-lg mb-2 leading-snug">Idukki Landslide Victims Support Fund</h3>
-                        <p class="text-gray-500 text-sm mb-4">Emergency food, medical aid, and temporary shelter for displaced tribal communities in Idukki.</p>
-                        <div class="mb-3">
-                            <div class="flex justify-between text-xs text-gray-500 mb-1"><span>📍 Munnar, Idukki</span><span class="text-green-600 font-semibold">⚡ Active Ops</span></div>
+                        <h3 class="font-display font-bold uppercase text-[#111111] text-xl mb-2 leading-snug">Idukki Landslide Victims Support Fund</h3>
+                        <p class="text-gray-600 text-sm mb-4">Emergency food, medical aid, and temporary shelter for displaced tribal communities in Idukki.</p>
+                        <div class="mb-4 pt-3 border-t border-gray-100">
+                            <div class="flex justify-between text-xs text-gray-600"><span>Munnar, Idukki</span><span class="text-brand-red font-bold uppercase">Active Ops</span></div>
                         </div>
-                        <a href="/pages/login.html" class="text-brand-navy text-xs font-bold uppercase tracking-wider hover:underline">Deploy Support →</a>
+                        <a href="/pages/login.html" class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition">Deploy Support →</a>
                     </div>
                 </div>
             {% endif %}
         </div>
 
         <div class="text-center mt-12 reveal">
-            <a href="/pages/login.html" class="btn-ripple inline-block bg-brand-navy text-white px-8 py-3.5 font-semibold text-sm uppercase tracking-wide hover:bg-[#152e59] transition rounded shadow-lg">
-                View All Campaigns
+            <a href="/pages/login.html" class="btn-ripple inline-flex items-center gap-2.5 bg-[#111111] text-white pl-7 pr-3 py-3 font-bold text-xs uppercase tracking-wider hover:bg-brand-red transition rounded-full">
+                <span>View All Campaigns</span>
+                <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">→</span>
             </a>
         </div>
     </div>
@@ -652,24 +666,24 @@
 <!-- ════════════════════════════════════════════
      VOLUNTEER SECTION — AI Matched Profiles
 ═════════════════════════════════════════════ -->
-<section id="volunteer" class="py-24 bg-brand-beige">
+<section id="volunteer" class="py-24 bg-blush">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-16">
         <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
             <div>
                 <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em]">Verified Roster &amp; Live Profiles</span>
-                <h2 class="font-display font-bold uppercase text-4xl text-brand-navy mt-1">Real Disaster Volunteers</h2>
-                <p class="text-gray-500 text-sm mt-1">Live profiles of registered volunteers ready for disaster deployment across Kerala districts.</p>
+                <h2 class="font-display font-bold uppercase text-4xl text-[#111111] mt-1">Real Disaster Volunteers</h2>
+                <p class="text-gray-600 text-sm mt-1">Live profiles of registered volunteers ready for disaster deployment across Kerala districts.</p>
             </div>
-            <span class="text-xs text-gray-500 flex items-center gap-1.5 mt-3 md:mt-0">
-                <span class="inline-block w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span> {{ volunteers|length }} Verified Active
+            <span class="text-xs font-semibold text-[#111111] bg-white border border-gray-200 px-3.5 py-1.5 rounded-full flex items-center gap-2 mt-3 md:mt-0">
+                <span class="inline-block w-2 h-2 bg-brand-red rounded-full"></span> {{ volunteers|length }} Verified Active
             </span>
         </div>
 
         <div id="homeVolunteerGrid" class="grid grid-cols-1 sm:grid-cols-2 {% if volunteers|length > 2 %}lg:grid-cols-3 xl:grid-cols-4{% else %}lg:grid-cols-2 max-w-4xl mx-auto{% endif %} gap-6">
             {% if volunteers %}
                 {% for vol in volunteers %}
-                <div class="bg-white rounded-xl overflow-hidden shadow-soft border border-gray-100 group hover:-translate-y-2 hover:shadow-xl transition-all duration-300 reveal {% if loop.index0 > 0 %}delay-{{ loop.index0 * 100 }}{% endif %} active flex flex-col">
-                    <div class="overflow-hidden h-60 relative bg-gray-100">
+                <div class="bg-white/85 backdrop-blur-md rounded-[20px] overflow-hidden border border-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_20px_-6px_rgba(17,17,17,0.06)] p-4 group hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_14px_32px_-10px_rgba(17,17,17,0.10)] transition-all duration-300 reveal {% if loop.index0 > 0 %}delay-{{ loop.index0 * 100 }}{% endif %} active flex flex-col">
+                    <div class="overflow-hidden h-56 rounded-[14px] relative bg-gray-100">
                         <!-- Profile images handled directly in HTML -->
                         {% if vol.profile_image %}
                             <img src="{{ vol.profile_image }}" alt="{{ vol.first_name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
@@ -678,57 +692,54 @@
                         {% else %}
                             <img src="/assets/uploads/avatars/user_{{ ((vol.id - 1) % 4) + 1 }}.jpg" alt="{{ vol.first_name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
                         {% endif %}
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none"></div>
 
-                        <!-- Top Badges in HTML -->
-                        <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                            <span class="{% if vol.is_approved %}bg-green-600/90{% else %}bg-amber-600/90{% endif %} backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
-                                {% if vol.is_approved %}Verified Volunteer{% else %}Registered Volunteer{% endif %}
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-[#111111]/90 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                {% if vol.is_approved %}Verified{% else %}Registered{% endif %}
                             </span>
                         </div>
 
                         <div class="absolute top-3 right-3">
-                            <span class="bg-brand-navy/90 backdrop-blur text-brand-yellow text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm border border-white/10">
-                                {% if vol.is_approved %}Available Now{% else %}Pending{% endif %}
+                            <span class="bg-brand-red text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                {% if vol.is_approved %}Available{% else %}Pending{% endif %}
                             </span>
                         </div>
 
                         <!-- Bottom Name & Location on Image -->
                         <div class="absolute bottom-3 left-3 right-3 text-white">
-                            <h4 class="font-display font-bold text-xl uppercase tracking-wide leading-tight drop-shadow-sm">
+                            <h4 class="font-display font-bold text-xl uppercase tracking-wide leading-tight">
                                 {{ vol.first_name }} {{ vol.last_name or '' }}
                             </h4>
-                            <p class="text-xs text-gray-200 flex items-center gap-1 mt-0.5 drop-shadow-sm">
-                                <svg class="w-3.5 h-3.5 text-brand-red flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
-                                <span>{{ vol.place or '' }}{% if vol.place and vol.district %}, {% endif %}{{ vol.district or 'Kerala' }}</span>
+                            <p class="text-xs text-gray-200 mt-0.5">
+                                {{ vol.place or '' }}{% if vol.place and vol.district %}, {% endif %}{{ vol.district or 'Kerala' }}
                             </p>
                         </div>
                     </div>
 
-                    <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div class="pt-4 px-1 pb-1 flex-1 flex flex-col justify-between">
                         <div>
                             <!-- Skills -->
                             <div class="mb-4">
                                 <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 block mb-1.5">Specialized Skills</span>
                                 <div class="flex flex-wrap gap-1.5">
                                     {% if vol.skill1 %}
-                                    <span class="text-[11px] font-bold px-2.5 py-1 bg-brand-navy text-white rounded shadow-xs uppercase tracking-wider">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 bg-[#111111] text-white rounded-full uppercase tracking-wider">
                                         {{ vol.skill1 }}
                                     </span>
                                     {% endif %}
                                     {% if vol.skill2 %}
-                                    <span class="text-[11px] font-bold px-2.5 py-1 bg-brand-navy text-white rounded shadow-xs uppercase tracking-wider">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 bg-[#fdf5f5] text-brand-red border border-red-200 rounded-full uppercase tracking-wider">
                                         {{ vol.skill2 }}
                                     </span>
                                     {% endif %}
                                     {% if vol.skill3 %}
-                                    <span class="text-[11px] font-bold px-2.5 py-1 bg-brand-navy text-white rounded shadow-xs uppercase tracking-wider">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 bg-gray-100 text-[#111111] rounded-full uppercase tracking-wider">
                                         {{ vol.skill3 }}
                                     </span>
                                     {% endif %}
                                     {% if not vol.skill1 and not vol.skill2 and not vol.skill3 %}
-                                    <span class="text-[11px] font-bold px-2.5 py-1 bg-brand-navy text-white rounded shadow-xs uppercase tracking-wider">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 bg-[#111111] text-white rounded-full uppercase tracking-wider">
                                         General Relief
                                     </span>
                                     {% endif %}
@@ -736,30 +747,30 @@
                             </div>
 
                             <!-- Details list directly from DB model -->
-                            <ul class="text-xs text-gray-600 space-y-2.5 border-t border-gray-100 pt-3.5">
+                            <ul class="text-xs text-gray-600 space-y-2 border-t border-gray-100 pt-3">
                                 <li class="flex items-center justify-between">
-                                    <span class="text-gray-400 font-medium">Experience:</span>
-                                    <span class="font-semibold text-brand-navy">{{ vol.years_experience or 0 }} Year{{ 's' if (vol.years_experience or 0) != 1 else '' }} in Field</span>
+                                    <span class="text-gray-500 font-medium">Experience:</span>
+                                    <span class="font-semibold text-[#111111]">{{ vol.years_experience or 0 }} Year{{ 's' if (vol.years_experience or 0) != 1 else '' }}</span>
                                 </li>
                                 <li class="flex items-center justify-between">
-                                    <span class="text-gray-400 font-medium">Blood Group:</span>
-                                    <span class="font-bold text-brand-red bg-red-50 border border-red-100 px-2 py-0.5 rounded text-[11px]">🩸 {{ vol.blood_group or 'O+' }}</span>
+                                    <span class="text-gray-500 font-medium">Blood Group:</span>
+                                    <span class="font-bold text-brand-red bg-[#fdf5f5] border border-red-200 px-2.5 py-0.5 rounded-full text-[11px]">{{ vol.blood_group or 'O+' }}</span>
                                 </li>
                                 <li class="flex items-center justify-between">
-                                    <span class="text-gray-400 font-medium">Readiness:</span>
-                                    <span class="font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded text-[11px]">✓ {% if vol.is_approved %}Active Responder{% else %}Registered{% endif %}</span>
+                                    <span class="text-gray-500 font-medium">Readiness:</span>
+                                    <span class="font-semibold text-[#111111] bg-gray-100 px-2.5 py-0.5 rounded-full text-[11px]">{% if vol.is_approved %}Active Responder{% else %}Registered{% endif %}</span>
                                 </li>
                                 {% if vol.previous_experience %}
-                                <li class="pt-2 border-t border-gray-50 text-[11px] text-gray-500 italic line-clamp-2">
+                                <li class="pt-2 border-t border-gray-100 text-[11px] text-gray-500 italic line-clamp-2">
                                     "{{ vol.previous_experience }}"
                                 </li>
                                 {% endif %}
                             </ul>
                         </div>
 
-                        <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                            <span class="text-gray-400">ID #00{{ vol.id }}</span>
-                            <a href="/pages/login.html" class="text-brand-navy font-bold hover:text-brand-red transition flex items-center gap-1">
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                            <span class="text-gray-400 font-mono">ID #00{{ vol.id }}</span>
+                            <a href="/pages/login.html" class="text-[#111111] font-bold hover:text-brand-red transition flex items-center gap-1">
                                 Deploy Profile →
                             </a>
                         </div>
@@ -767,22 +778,22 @@
                 </div>
                 {% endfor %}
             {% else %}
-                <div class="col-span-full bg-white rounded-xl p-12 text-center shadow-soft border border-gray-100 max-w-xl mx-auto">
-                    <div class="w-16 h-16 bg-brand-navy/5 text-brand-navy rounded-full flex items-center justify-center mx-auto mb-4">
+                <div class="col-span-full bg-white rounded-2xl p-12 text-center border border-gray-200 max-w-xl mx-auto">
+                    <div class="w-16 h-16 bg-[#fdf5f5] text-brand-red rounded-full flex items-center justify-center mx-auto mb-4">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </div>
-                    <h3 class="font-display font-bold uppercase text-2xl text-brand-navy mb-2">No Volunteers Registered Yet</h3>
+                    <h3 class="font-display font-bold uppercase text-2xl text-[#111111] mb-2">No Volunteers Registered Yet</h3>
                     <p class="text-sm text-gray-500 mb-6">Be the first to step forward and register to assist communities during Kerala disaster operations.</p>
-                    <a href="/pages/login.html?mode=register" class="btn-ripple inline-block bg-brand-red text-white px-6 py-3 font-semibold text-xs uppercase tracking-wider rounded shadow hover:bg-red-700 transition">Register as Volunteer</a>
+                    <a href="/pages/login.html?mode=register" class="btn-ripple inline-block bg-brand-red text-white px-6 py-3 font-bold text-xs uppercase tracking-wider rounded-full hover:bg-[#111111] transition">Register as Volunteer</a>
                 </div>
             {% endif %}
         </div>
 
         <div class="text-center mt-12 reveal">
-            <a href="/pages/login.html?mode=register" class="btn-ripple inline-block bg-brand-red text-white hover:bg-red-700 px-8 py-3.5 font-bold text-xs uppercase tracking-widest transition rounded shadow-lg mr-3">
+            <a href="/pages/login.html?mode=register" class="btn-ripple inline-block bg-brand-red text-white hover:bg-[#111111] px-8 py-3.5 font-bold text-xs uppercase tracking-widest transition rounded-full mr-3">
                 Join as Volunteer
             </a>
-            <a href="/pages/login.html" class="btn-ripple inline-block border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-8 py-3 font-semibold text-xs uppercase tracking-widest transition rounded">
+            <a href="/pages/login.html" class="btn-ripple inline-block border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white px-8 py-3 font-bold text-xs uppercase tracking-widest transition rounded-full">
                 Coordinator Sign In
             </a>
         </div>
@@ -792,81 +803,76 @@
 <!-- ════════════════════════════════════════════
      NLP / AI ENGINE (Navy)
 ═════════════════════════════════════════════ -->
-<section id="nlp-engine" class="py-24 bg-brand-navy relative overflow-hidden">
-    <!-- Decorative circles -->
-    <div class="absolute -top-32 -right-32 w-96 h-96 bg-brand-blue/10 rounded-full pointer-events-none"></div>
-    <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-brand-red/10 rounded-full pointer-events-none"></div>
-
+<section id="nlp-engine" class="py-24 bg-[#111111] relative overflow-hidden">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-16 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <!-- Left -->
         <div class="reveal-left">
-            <span class="text-brand-yellow text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Deep Learning Engine</span>
+            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Deep Learning Engine</span>
             <h2 class="font-display font-bold uppercase text-4xl md:text-5xl text-white leading-tight mb-6">How Our AI Understands Emergencies</h2>
-            <p class="text-gray-400 text-sm leading-relaxed mb-8">
-                Our platform uses TensorFlow and Keras with an LSTM architecture to process incoming distress messages. The NLP module performs tokenisation, embedding, and LSTM processing to automatically classify intents and extract required volunteer skills.
+            <p class="text-gray-300 text-sm leading-relaxed mb-8">
+                Our platform uses a Multi-Head Neural Network (MLPClassifier) with TF-IDF features to classify emergency messages and extract required volunteer skills, urgency, and disaster types.
             </p>
             <div class="flex gap-8">
                 <div>
-                    <div class="font-display font-bold text-3xl text-brand-red">LSTM</div>
-                    <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Model Architecture</div>
+                    <div class="font-display font-bold text-3xl text-brand-red">MLP</div>
+                    <div class="text-[10px] uppercase tracking-widest text-gray-400 mt-1">3-Head Network</div>
                 </div>
                 <div class="w-px bg-white/10 self-stretch"></div>
                 <div>
-                    <div class="font-display font-bold text-3xl text-brand-red">Softmax</div>
-                    <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Classification Layer</div>
+                    <div class="font-display font-bold text-3xl text-brand-red">TF-IDF</div>
+                    <div class="text-[10px] uppercase tracking-widest text-gray-400 mt-1">Text Vectorizer</div>
                 </div>
                 <div class="w-px bg-white/10 self-stretch"></div>
                 <div>
-                    <div class="font-display font-bold text-3xl text-brand-red">FAISS</div>
-                    <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Vector Search (RAG)</div>
+                    <div class="font-display font-bold text-3xl text-brand-red">ChromaDB</div>
+                    <div class="text-[10px] uppercase tracking-widest text-gray-400 mt-1">Vector Search (RAG)</div>
                 </div>
             </div>
         </div>
 
         <!-- Right: NLP Demo Box -->
         <div class="reveal-right">
-            <div class="bg-white p-8 relative shadow-2xl">
-                <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-red"></div>
+            <div class="bg-white/90 backdrop-blur-md rounded-[20px] p-8 relative shadow-2xl border border-white/40">
                 <div class="mb-4 pb-4 border-b border-gray-100">
                     <p id="nlpDemoInputText" class="text-sm text-gray-700 italic mb-2">"{{ dl_sample.input_text if dl_sample else 'There are injured people at the flood shelter near the main bridge. We need bandages and someone who knows CPR immediately.' }}"</p>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-brand-navy">Deep Learning NLP Input</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#111111]">Deep Learning NLP Input</span>
                 </div>
 
                 <!-- Interactive Test Sample Pills (Jinja Powered) -->
                 <div class="mb-5">
-                    <span class="text-[10px] uppercase font-bold text-gray-400 tracking-wider block mb-2">Test Live Neural Network Prompts:</span>
+                    <span class="text-[10px] uppercase font-bold text-gray-500 tracking-wider block mb-2">Test Live Neural Network Prompts:</span>
                     <div class="flex flex-wrap gap-2 text-xs">
-                        <a href="/?prompt=flood#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'flood' %}bg-brand-red text-white{% else %}bg-gray-100 text-gray-700 hover:bg-brand-red hover:text-white{% endif %} px-2.5 py-1 rounded transition font-medium">
-                            🌊 Flood Rescue
+                        <a href="/?prompt=flood#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'flood' %}bg-brand-red text-white{% else %}bg-gray-100 text-[#111111] hover:bg-[#111111] hover:text-white{% endif %} px-3.5 py-1.5 rounded-full transition font-semibold">
+                            Flood Rescue
                         </a>
-                        <a href="/?prompt=medical#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'medical' %}bg-brand-red text-white{% else %}bg-gray-100 text-gray-700 hover:bg-brand-red hover:text-white{% endif %} px-2.5 py-1 rounded transition font-medium">
-                            🩺 Medical Critical
+                        <a href="/?prompt=medical#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'medical' %}bg-brand-red text-white{% else %}bg-gray-100 text-[#111111] hover:bg-[#111111] hover:text-white{% endif %} px-3.5 py-1.5 rounded-full transition font-semibold">
+                            Medical Critical
                         </a>
-                        <a href="/?prompt=food#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'food' %}bg-brand-red text-white{% else %}bg-gray-100 text-gray-700 hover:bg-brand-red hover:text-white{% endif %} px-2.5 py-1 rounded transition font-medium">
-                            🍱 Food Supply
+                        <a href="/?prompt=food#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'food' %}bg-brand-red text-white{% else %}bg-gray-100 text-[#111111] hover:bg-[#111111] hover:text-white{% endif %} px-3.5 py-1.5 rounded-full transition font-semibold">
+                            Food Supply
                         </a>
-                        <a href="/?prompt=landslide#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'landslide' %}bg-brand-red text-white{% else %}bg-gray-100 text-gray-700 hover:bg-brand-red hover:text-white{% endif %} px-2.5 py-1 rounded transition font-medium">
-                            ⛰️ Landslide
+                        <a href="/?prompt=landslide#nlp-engine" class="nlp-sample-btn {% if active_prompt == 'landslide' %}bg-brand-red text-white{% else %}bg-gray-100 text-[#111111] hover:bg-[#111111] hover:text-white{% endif %} px-3.5 py-1.5 rounded-full transition font-semibold">
+                            Landslide
                         </a>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-gray-50 border border-gray-100 p-4 text-center">
-                        <div class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Detected Intent</div>
-                        <div id="nlpIntentVal" class="text-sm font-bold text-brand-navy">{{ dl_sample.intent if dl_sample else 'Rescue Request (Flood)' }}</div>
+                    <div class="bg-[#fdf5f5] border border-red-100 rounded-xl p-4 text-center">
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Detected Intent</div>
+                        <div id="nlpIntentVal" class="text-sm font-bold text-[#111111]">{{ dl_sample.intent if dl_sample else 'Rescue Request (Flood)' }}</div>
                     </div>
-                    <div class="bg-gray-50 border border-gray-100 p-4 text-center">
-                        <div class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Urgency Level</div>
+                    <div class="bg-[#fdf5f5] border border-red-100 rounded-xl p-4 text-center">
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Urgency Level</div>
                         <div id="nlpUrgencyVal" class="text-sm font-bold text-brand-red">{{ dl_sample.urgency if dl_sample else 'HIGH Priority' }}</div>
                     </div>
-                    <div class="bg-gray-50 border border-gray-100 p-4 text-center">
-                        <div class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Extracted Skill</div>
-                        <div id="nlpSkillVal" class="text-sm font-bold text-brand-navy">{{ dl_sample.skill if dl_sample else 'Rescue' }}</div>
+                    <div class="bg-[#fdf5f5] border border-red-100 rounded-xl p-4 text-center">
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Extracted Skill</div>
+                        <div id="nlpSkillVal" class="text-sm font-bold text-[#111111]">{{ dl_sample.skill if dl_sample else 'Rescue' }}</div>
                     </div>
-                    <div class="bg-gray-50 border border-gray-100 p-4 text-center">
-                        <div class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">DL Confidence</div>
-                        <div id="nlpConfidenceVal" class="text-sm font-bold text-green-600">{{ dl_sample.confidence if dl_sample else '80.2% Neural Net Conf.' }}</div>
+                    <div class="bg-[#fdf5f5] border border-red-100 rounded-xl p-4 text-center">
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1">DL Confidence</div>
+                        <div id="nlpConfidenceVal" class="text-sm font-bold text-[#111111]">{{ dl_sample.confidence if dl_sample else '80.2% Neural Net Conf.' }}</div>
                     </div>
                 </div>
             </div>
@@ -941,28 +947,28 @@
 <!-- ════════════════════════════════════════════
      PRE-FOOTER CTA
 ═════════════════════════════════════════════ -->
-<section class="py-20 bg-brand-beige border-t border-gray-200">
+<section class="py-20 bg-[#fdf5f5] border-t border-red-100">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div class="reveal-left">
-            <h2 class="font-display font-bold uppercase text-4xl md:text-5xl text-brand-navy mb-4">Start Your Volunteer Journey Here.</h2>
-            <p class="text-gray-500 text-sm mb-6">Register your profile, list your skills, and let our ML matching system connect you to urgent tasks when disasters strike.</p>
-            <ul class="space-y-3 text-sm font-medium text-brand-navy">
+            <h2 class="font-display font-bold uppercase text-4xl md:text-5xl text-[#111111] mb-4">Start Your Volunteer Journey Here.</h2>
+            <p class="text-gray-600 text-sm mb-6">Register your profile, list your skills, and let coordinators match you to urgent tasks when disasters strike.</p>
+            <ul class="space-y-3 text-sm font-medium text-[#111111]">
                 <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> Secure profile management with JWT</li>
                 <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> Real-time alert notifications</li>
                 <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> Connect directly with coordinators</li>
             </ul>
         </div>
 
-        <div class="bg-white p-10 shadow-soft border-t-4 border-brand-red text-center flex flex-col items-center reveal-right">
-            <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-6">
-                <svg class="w-8 h-8 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <div class="bg-white rounded-2xl p-10 border border-gray-200 shadow-sm text-center flex flex-col items-center reveal-right">
+            <div class="w-14 h-14 bg-brand-red text-white rounded-full flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
             </div>
-            <h3 class="font-display font-bold uppercase text-2xl text-brand-navy mb-3">Ready to Make a Difference?</h3>
-            <p class="text-gray-500 text-sm mb-8 max-w-xs">Join our network of over 1.5K+ active volunteers. Your skills can save lives during the next disaster.</p>
-            <a href="/pages/login.html?mode=register" class="btn-ripple inline-block bg-brand-red text-white px-8 py-3.5 font-bold text-sm uppercase tracking-wide hover:bg-red-700 transition shadow-lg rounded">
+            <h3 class="font-display font-bold uppercase text-2xl text-[#111111] mb-3">Ready to Make a Difference?</h3>
+            <p class="text-gray-600 text-sm mb-8 max-w-xs">Join our Kerala volunteer network. Your skills can save lives during the next disaster.</p>
+            <a href="/pages/login.html?mode=register" class="btn-ripple inline-block bg-[#111111] text-white px-8 py-3.5 font-bold text-xs uppercase tracking-wider hover:bg-brand-red transition rounded-full">
                 Register as a Volunteer
             </a>
-            <p class="text-xs text-gray-400 mt-4">Registration takes less than 2 minutes.</p>
+            <p class="text-xs text-gray-500 mt-4">Registration takes less than 2 minutes.</p>
         </div>
     </div>
 </section>
@@ -970,7 +976,7 @@
 <!-- ════════════════════════════════════════════
      FOOTER
 ═════════════════════════════════════════════ -->
-<footer class="bg-brand-navy text-gray-300 py-14 border-t border-white/10">
+<footer class="bg-[#111111] text-gray-300 py-14 border-t border-gray-800">
     <div class="max-w-[1600px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
         <div>
             <a href="/" aria-label="CDVH Home" class="inline-block group"><span class="font-display font-bold text-2xl text-white block mb-3 group-hover:text-brand-red transition">CDVH<span class="text-brand-red">.</span></span></a>
@@ -1069,7 +1075,7 @@
     </div>
 
     <!-- Toggle Button -->
-    <button id="chatToggleButton" type="button" class="w-14 h-14 bg-brand-navy hover:bg-[#152e59] text-white rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 border-2 border-white" aria-label="Open chat">
+    <button id="chatToggleButton" type="button" class="w-14 h-14 bg-[#111111] hover:bg-brand-red text-white rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 border-2 border-white" aria-label="Open chat">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
     </button>
 </div>
@@ -1078,6 +1084,6 @@
 <!-- ════════════════════════════════════════════
      JAVASCRIPT (ANIMATIONS ONLY)
 ═════════════════════════════════════════════ -->
-<script src="/assets/js/animations.js?v=9"></script>
+<script src="/assets/js/animations.js?v=10"></script>
 </body>
 </html>

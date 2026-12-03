@@ -18,7 +18,7 @@ from Backend.auth.config import SECRET_KEY, ALGORITHM
 logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-FRONTEND_DIR = BASE_DIR / "frontend"
+FRONTEND_DIR = BASE_DIR / "Frontend"
 PAGES_DIR = FRONTEND_DIR / "pages"
 UPLOADS_DIR = FRONTEND_DIR / "assets" / "uploads" / "avatars"
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
@@ -29,38 +29,59 @@ templates = Jinja2Templates(directory=[str(FRONTEND_DIR), str(PAGES_DIR)])
 def render_markdown_filter(text: str) -> str:
     if not text:
         return ""
-    raw = text.strip()
-    raw = re.sub(r'([📱🚨✅📄⚠️🔗]+)\s*(\*\*[^*]+?\*\*)', r'\n\n\2', raw)
-    raw = re.sub(r'([.!?])\s*([📱🚨✅📄⚠️🔗]+)\s*', r'\1\n\n', raw)
-    raw = re.sub(r'([.!?])\s*(\*\*[^*]+?\*\*)', r'\1\n\n\2', raw)
-    raw = re.sub(r'([📱🚨✅📄⚠️🔗]+)\s*-\s*', r'\n- ', raw)
-    raw = re.sub(r'\s+-\s*-\s*', r'\n- ', raw)
-    raw = re.sub(r':\s*-\s*', r':\n- ', raw)
-    raw = re.sub(r'^[📱🚨✅📄⚠️🔗]\s*', '', raw, flags=re.MULTILINE)
-    raw = re.sub(r'\s*[📱🚨✅📄⚠️🔗]\s*$', '', raw, flags=re.MULTILINE)
-    raw = re.sub(r'\s*[📱🚨✅📄⚠️🔗]\s*', ' ', raw)
+    raw = text.strip().replace("\ufffd", "")
+    raw = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+", "", raw)
+    raw = re.sub(r"(^|\n)\s*(\d+\.)\s*\n+\s*", r"\1\2 ", raw)
+    raw = re.sub(r"([a-z\)][.!?])\s+(\*\*[^*]+?\*\*)", r"\1\n\n\2", raw)
+    raw = re.sub(r"\s+-\s*-\s*", "\n- ", raw)
+    raw = re.sub(r"^-\s*-\s*", "- ", raw, flags=re.MULTILINE)
     escaped = html_lib.escape(raw)
-    escaped = re.sub(r"\*\*(.*?)\*\*", r'<strong class="font-semibold text-brand-navy">\1</strong>', escaped)
-    escaped = re.sub(r"__(.*?)__", r'<strong class="font-semibold text-brand-navy">\1</strong>', escaped)
-    escaped = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer" class="text-brand-blue font-semibold underline hover:text-blue-800">\1</a>', escaped)
+
+    def _inline(s: str) -> str:
+        s = re.sub(r"\*\*(.*?)\*\*", r'<strong class="font-semibold text-brand-navy">\1</strong>', s)
+        s = re.sub(r"__(.*?)__", r'<strong class="font-semibold text-brand-navy">\1</strong>', s)
+        s = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r'<em class="italic text-gray-700">\1</em>', s)
+        s = re.sub(
+            r"\[([^\]]+)\]\((https?://[^\s)]+)\)",
+            r'<a href="\2" target="_blank" rel="noopener noreferrer" class="text-brand-blue font-semibold underline hover:text-blue-800">\1</a>',
+            s,
+        )
+        return s
+
     lines = escaped.split("\n")
     out = []
-    in_list = False
+    list_type = None
+
+    def _close_list():
+        nonlocal list_type
+        if list_type:
+            out.append(f"</{list_type}>")
+            list_type = None
+
     for line in lines:
         s = line.strip()
-        if s.startswith("- ") or s.startswith("* "):
-            if not in_list:
+        if not s:
+            _close_list()
+            continue
+        if s.startswith("&gt;"):
+            _close_list()
+            out.append(f'<blockquote class="border-l-2 border-brand-red pl-2.5 my-1.5 text-xs text-gray-700">{_inline(s[4:].strip())}</blockquote>')
+        elif re.match(r"^(?:[-*]|\u2013)\s+", s):
+            if list_type != "ul":
+                _close_list()
                 out.append('<ul class="list-disc ml-5 space-y-1 my-1.5">')
-                in_list = True
-            out.append(f"<li>{s[2:]}</li>")
+                list_type = "ul"
+            out.append(f"<li>{_inline(re.sub(r'^(?:[-*]|\u2013)\s+', '', s))}</li>")
+        elif re.match(r"^\d+\.\s+", s):
+            if list_type != "ol":
+                _close_list()
+                out.append('<ol class="list-decimal ml-5 space-y-1 my-1.5">')
+                list_type = "ol"
+            out.append(f"<li>{_inline(re.sub(r'^\d+\.\s+', '', s))}</li>")
         else:
-            if in_list:
-                out.append("</ul>")
-                in_list = False
-            if s:
-                out.append(f'<p class="mb-2 leading-relaxed">{s}</p>')
-    if in_list:
-        out.append("</ul>")
+            _close_list()
+            out.append(f'<p class="mb-2 leading-relaxed">{_inline(s)}</p>')
+    _close_list()
     return "\n".join(out)
 
 

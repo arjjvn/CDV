@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b1b36">
+    <meta name="theme-color" content="#111111">
 
     <title>CDVH | Admin Dashboard</title>
 
@@ -12,7 +12,6 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <script>
-        // Immediately kick user to login if navigating back to protected page after logout
         window.addEventListener("pageshow", function (event) {
             var navEntries = (window.performance && window.performance.getEntriesByType) ? window.performance.getEntriesByType("navigation") : [];
             var isBackForward = (navEntries.length > 0 && navEntries[0].type === "back_forward") ||
@@ -24,31 +23,30 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script>
-        tailwind.config = {theme: {extend: {
+        tailwind.config = {
+            theme: {
+                extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        display: ['Oswald', 'sans-serif']
+                        display: ['Oswald', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
                     },
                     colors: {
                         brand: {
-                            navy: '#0b1b36',
+                            navy: '#111111',
+                            ink: '#111111',
                             red: '#e62429',
-                            blue: '#2a7bbd',
+                            blue: '#111111',
                             yellow: '#f0c040',
-                            beige: '#f8f5f0',
-                            textDark: '#1a1a1a',
+                            blush: '#fdf5f5',
+                            textDark: '#111111',
                             textMuted: '#6b7280'
                         }
-                    },
-                    boxShadow: {
-                        card: '0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03)',
-                        float: '0 10px 40px -10px rgba(0,0,0,0.15)'
                     }
                 }
             }
@@ -56,1003 +54,545 @@
     </script>
 
     <link rel="stylesheet" href="/assets/css/admin.css">
-
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-
-        .btn-ripple {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-ripple::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(255,255,255,0.15);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-        }
-
-        .btn-ripple:hover::after {
-            transform: scaleX(1);
-        }
-    </style>
-    <style>
-        /* ===== CDVH motion & surface kit (additive; no template changes) ===== */
-        :root{--fx-ease:cubic-bezier(.22,1,.36,1)}
-        .fx-card{--c:#2a7bbd;--mx:50%;--my:0%;position:relative;transition:transform .45s var(--fx-ease),box-shadow .4s,border-color .3s}
-        .fx-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 12%,transparent),transparent 60%)}
-        .fx-card:hover::after{opacity:1}
-        .fx-card:hover{box-shadow:0 2px 4px rgba(11,27,54,.05),0 24px 40px -22px rgba(11,27,54,.35)!important}
-        .fx-edge::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:4px 0 0 4px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 35%,#fff))}
-        .fx-row{transition:background .25s}
-        .fx-row:hover{background:#f4f8fc!important}
-        .fx-row td:first-child{transition:box-shadow .25s}
-        .fx-row:hover td:first-child{box-shadow:inset 3px 0 0 #2a7bbd}
-        .fx-field{transition:transform .3s var(--fx-ease),box-shadow .3s,border-color .3s}
-        .fx-field:hover{transform:translateY(-2px);border-color:rgba(42,123,189,.45)!important;box-shadow:0 14px 24px -16px rgba(11,27,54,.3)}
-        .fx-skill{background-image:linear-gradient(135deg,#0b1b36,#1b3764);transition:transform .25s var(--fx-ease),box-shadow .25s}
-        .fx-skill:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 18px -10px rgba(11,27,54,.7)}
-        .fx-rip-host{position:relative;overflow:hidden}
-        .fx-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:fxRip .6s ease-out forwards;pointer-events:none}
-        .fx-busy{pointer-events:none;opacity:.7}
-        .fx-shake{animation:fxShake .5s var(--fx-ease)}
-        .fx-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-        .fx-orbs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.3;animation:fxDrift 20s ease-in-out infinite alternate}
-        .fx-orbs i:nth-child(1){width:360px;height:360px;left:-80px;top:-60px;background:#2a7bbd}
-        .fx-orbs i:nth-child(2){width:300px;height:300px;right:-60px;bottom:-40px;background:#e62429;animation-delay:-7s}
-        .fx-orbs i:nth-child(3){width:220px;height:220px;left:55%;top:20%;background:#f0c040;opacity:.2;animation-delay:-13s}
-        .fx-lift{position:relative;z-index:1}
-        .Register-main :is(input,select,textarea){transition:box-shadow .25s,border-color .25s}
-        .Register-main :is(input,select,textarea):focus{box-shadow:0 0 0 4px rgba(42,123,189,.15)!important;border-color:#2a7bbd!important}
-        #volunteerSkillModal:not(.hidden){animation:fxFade .25s ease-out}
-        #volunteerSkillModal:not(.hidden)>div{animation:fxPop .5s var(--fx-ease)}
-        @keyframes fxRip{to{transform:scale(1);opacity:0}}
-        @keyframes fxShake{15%{transform:translateX(-7px)}35%{transform:translateX(6px)}55%{transform:translateX(-4px)}75%{transform:translateX(2px)}}
-        @keyframes fxDrift{to{transform:translate(60px,40px) scale(1.15)}}
-        @keyframes fxFade{from{opacity:0}}
-        @keyframes fxPop{from{opacity:0;transform:translateY(16px) scale(.96)}}
-        @media (prefers-reduced-motion:reduce){.fx-orbs i,.fx-shake,#volunteerSkillModal,#volunteerSkillModal>div{animation:none!important}.fx-card,.fx-field,.fx-skill{transition-duration:.01ms!important}}
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #111111; }
     </style>
 </head>
 
-<body class="bg-[#f8f9fa] text-brand-textDark flex flex-col min-h-screen relative">
+<body class="bg-white text-[#111111] flex flex-col min-h-screen relative">
 
-    <div class="site-bg-overlay" aria-hidden="true"></div>
+    <a href="#main-content" class="visually-hidden bg-[#111111] text-white px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full top-3 left-3 z-50">Skip to main content</a>
 
-    <!-- ============================================= -->
     <!-- HEADER -->
-    <!-- ============================================= -->
-
-    <header class="bg-white border-b border-gray-100 sticky top-0 z-40">
-
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16 py-4
-                    flex justify-between items-center gap-5">
-
-            <a href="/" class="flex items-center gap-3"
-               aria-label="CDVH Home">
-
+    <header class="glass-header sticky top-0 z-40">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex justify-between items-center gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0" aria-label="CDVH Home">
                 <div class="grid grid-cols-2 gap-1" aria-hidden="true">
-                    <span class="w-3.5 h-3.5 bg-brand-red"></span>
-                    <span class="w-3.5 h-3.5 bg-brand-navy"></span>
-                    <span class="w-3.5 h-3.5 bg-brand-navy"></span>
-                    <span class="w-3.5 h-3.5 bg-brand-red"></span>
+                    <span class="w-3 h-3 bg-brand-red"></span>
+                    <span class="w-3 h-3 bg-[#111111]"></span>
+                    <span class="w-3 h-3 bg-[#111111]"></span>
+                    <span class="w-3 h-3 bg-brand-red"></span>
                 </div>
-
-                <span class="text-2xl font-display font-bold text-brand-navy">
+                <span class="text-2xl font-display font-bold tracking-tight text-[#111111]">
                     CDVH<span class="text-brand-red">.</span>
                 </span>
-
             </a>
 
-            <nav class="hidden md:flex gap-6 text-sm font-medium">
-
-                <a href="#overview"
-                   class="text-brand-red font-semibold">
-                    Overview
-                </a>
-
-                <a href="#approvals"
-                   class="hover:text-brand-red">
-                    Coordinator Approvals
-                </a>
-
-                <a href="#user-management"
-                   class="hover:text-brand-red">
-                    User Management
-                </a>
-
-                <a href="#system-status"
-                   class="hover:text-brand-red">
-                    System Status
-                </a>
-
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#111111]">
+                <a href="#overview" class="text-brand-red font-semibold">Overview</a>
+                <a href="#approvals" class="hover:text-brand-red transition">Coordinator Approvals</a>
+                <a href="#user-management" class="hover:text-brand-red transition">User Management</a>
+                <a href="#system-status" class="hover:text-brand-red transition">System Status</a>
+                <a href="/profile" class="hover:text-brand-red transition">Profile</a>
             </nav>
 
-            <div class="flex items-center gap-4 border-l pl-4">
-
+            <div class="flex items-center gap-3.5">
                 <div class="hidden sm:block text-right">
-
-                    <div class="text-sm font-bold text-brand-navy">
-                        {{ user.first_name or 'Administrator' }}
-                        {{ user.last_name or '' }}
+                    <div class="text-xs font-bold text-[#111111]">
+                        {{ user.first_name or 'Administrator' }} {{ user.last_name or '' }}
                     </div>
-
-                    <div class="text-[10px] uppercase tracking-wider
-                                font-semibold text-brand-red">
+                    <div class="text-[10px] uppercase tracking-wider font-bold text-brand-red">
                         Administrator
                     </div>
-
                 </div>
 
-                <a href="/profile" class="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold overflow-hidden border-2 border-white shadow-sm" title="Admin Profile">
+                <a href="/profile" class="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs overflow-hidden border border-gray-200 hover:ring-2 hover:ring-brand-red transition" title="Admin Profile">
                     {% if user.profile_image %}
-                        <img src="{{ user.profile_image }}" alt="{{ user.first_name }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
+                        <img src="{{ user.profile_image }}" alt="{{ user.first_name or 'Admin' }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
                     {% else %}
                         <span>{{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'A' }}</span>
                     {% endif %}
                 </a>
 
-                <a id="logoutButton" href="/auth/logout" onclick="try{localStorage.clear();sessionStorage.clear();}catch(e){}" class="btn-ripple border border-gray-200 hover:border-brand-red hover:text-brand-red px-3 py-2 rounded text-xs font-semibold">
-                    Sign out
+                <a id="logoutButton" href="/auth/logout" onclick="try{localStorage.clear();sessionStorage.clear();}catch(e){}" class="inline-flex items-center gap-2 bg-[#111111] hover:bg-brand-red text-white pl-4 pr-2 py-1.5 rounded-full text-xs font-semibold transition">
+                    <span>Sign out</span>
+                    <span class="w-6 h-6 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </span>
                 </a>
-
             </div>
-
         </div>
-
     </header>
 
-
-    <!-- ============================================= -->
     <!-- MAIN -->
-    <!-- ============================================= -->
+    <main id="main-content" tabindex="-1" class="flex-1 pb-20">
 
-    <main class="flex-1 pb-16">
+        <!-- HERO (FULL-WIDTH PHOTO + DIRECTIONAL OPACITY + PICTURES) -->
+        <section id="overview" class="w-full relative overflow-hidden bg-[#111111] min-h-[450px] flex items-center mb-12 border-b-4 border-brand-red">
+            <img
+                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=85"
+                alt="Disaster operations command desk"
+                class="absolute inset-0 w-full h-full object-cover opacity-70"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1800&q=85';"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#111111]/92 via-[#111111]/72 to-[#111111]/30"></div>
 
-        <!-- HERO -->
-        <section id="overview">
-
-            <div class="flex flex-col md:flex-row
-                        min-h-[400px] bg-brand-navy overflow-hidden">
-
-                <div class="w-full md:w-[60%] text-white
-                            px-6 py-14 md:px-16 lg:px-28
-                            flex flex-col justify-center">
-
-                    <span class="text-brand-red uppercase font-bold
-                                 tracking-widest text-xs mb-4 reveal">
+            <div class="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="text-brand-red uppercase font-bold tracking-[0.2em] text-xs mb-4 block">
                         Admin Control Center
                     </span>
-
-                    <h1 class="text-4xl md:text-6xl
-                               font-display font-bold uppercase reveal delay-100">
-
-                        Platform<br>
-                        <span class="text-brand-yellow">
-                            Command Hub.
-                        </span>
-
+                    <h1 class="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-6xl leading-[1.15] text-white tracking-tight">
+                        <span class="inline-block bg-white text-[#111111] px-2.5 py-0.5 mr-1 mb-1">PLATFORM</span>
+                        <span class="inline-block bg-brand-red text-white px-2.5 py-0.5 mr-1 mb-1">COMMAND</span>
+                        <span class="block mt-1">ADMINISTRATION HUB.</span>
                     </h1>
-
-                    <p class="text-gray-300 leading-relaxed
-                              max-w-xl mt-5 reveal delay-200">
-
-                        Welcome back,
-                        {{ user.first_name or 'Administrator' }}.
-
-                        Manage registered accounts, review coordinator
-                        registrations, and monitor CDVH system integration.
-
+                    <p class="text-gray-100 leading-relaxed max-w-xl mt-5 text-sm sm:text-base">
+                        Welcome back, {{ user.first_name or 'Administrator' }}. Manage registered accounts, approve coordinator registrations, and inspect system components.
                     </p>
-
-                    <div class="flex flex-wrap gap-4 mt-7 reveal delay-300">
-
-                        <a href="#approvals"
-                           class="btn-ripple bg-brand-red text-white
-                                  px-6 py-3 rounded text-sm font-bold">
-                            Review Approvals →
+                    <div class="flex flex-wrap items-center gap-3 mt-7">
+                        <a href="#approvals" class="inline-flex items-center gap-2.5 bg-white hover:bg-gray-100 text-[#111111] pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition shadow-md">
+                            <span>Review Approvals</span>
+                            <span class="w-7 h-7 rounded-full bg-brand-red text-white inline-flex items-center justify-center" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </span>
                         </a>
-
-                        <a href="#user-management"
-                           class="border border-white/40 text-white
-                                  px-6 py-3 rounded text-sm font-semibold">
-                            Manage Users
+                        <a href="#user-management" class="inline-flex items-center gap-2.5 bg-[#111111]/60 backdrop-blur-sm border border-white/50 hover:bg-white/15 text-white pl-5 pr-2 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                            <span>Manage Users</span>
+                            <span class="w-7 h-7 rounded-full bg-white text-[#111111] inline-flex items-center justify-center" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </span>
                         </a>
-
                     </div>
 
+                    <!-- Account Stats (Frosted Glass) -->
+                    <div class="mt-8 inline-grid grid-cols-4 gap-5 sm:gap-8 glass-dark rounded-2xl px-5 py-3.5 text-white">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold">{{ total_users }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Accounts</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold text-brand-red">{{ pending_coordinators|length }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Pending</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold">{{ total_volunteers }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Volunteers</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-display font-bold">{{ total_coordinators }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-300">Coordinators</div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="hidden md:block md:w-[40%] bg-brand-red reveal-right">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
-                        alt="CDVH administration and operations"
-                        class="w-full h-full object-cover border-l-8 border-white"
-                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=80';">
-
+                <!-- Right: Multi-Photo Collage -->
+                <div class="lg:col-span-5 hidden md:block">
+                    <div class="relative max-w-md ml-auto">
+                        <div class="rounded-2xl overflow-hidden border-4 border-white shadow-2xl aspect-[4/3] bg-[#111111]">
+                            <img
+                                src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=900&q=85"
+                                alt="Kerala volunteer network teamwork"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=85';"
+                            >
+                        </div>
+                        <div class="absolute -bottom-6 -left-8 w-44 rounded-xl overflow-hidden border-4 border-white shadow-xl aspect-[4/3] bg-[#111111]">
+                            <img
+                                src="https://images.unsplash.com/photo-1593113565694-c6c21e649d21?auto=format&fit=crop&w=600&q=85"
+                                alt="Field relief distribution unit"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=600&q=85';"
+                            >
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-brand-red text-white rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-wider border-2 border-white shadow-lg">
+                            System Control
+                        </div>
+                    </div>
                 </div>
-
             </div>
-
-
-            <!-- ACCOUNT STATISTICS -->
-
-            <div class="bg-brand-red text-white">
-
-                <div class="max-w-[1600px] mx-auto px-6 lg:px-16 py-8
-                            grid grid-cols-2 md:grid-cols-4
-                            gap-6 text-center">
-
-                    <div class="reveal delay-100">
-                        <div class="text-3xl lg:text-4xl
-                                    font-display font-bold">
-                            {{ total_users }}
-                        </div>
-
-                        <div class="text-xs uppercase tracking-wider mt-1">
-                            Total Accounts
-                        </div>
-                    </div>
-
-                    <div class="reveal delay-200">
-                        <div class="text-3xl lg:text-4xl
-                                    font-display font-bold">
-                            {{ total_volunteers }}
-                        </div>
-
-                        <div class="text-xs uppercase tracking-wider mt-1">
-                            Volunteers
-                        </div>
-                    </div>
-
-                    <div class="reveal delay-300">
-                        <div class="text-3xl lg:text-4xl
-                                    font-display font-bold">
-                            {{ total_coordinators }}
-                        </div>
-
-                        <div class="text-xs uppercase tracking-wider mt-1">
-                            Coordinators
-                        </div>
-                    </div>
-
-                    <div class="reveal delay-400">
-                        <div class="text-3xl lg:text-4xl
-                                    font-display font-bold text-yellow-300">
-                            {{ pending_coordinators|length }}
-                        </div>
-
-                        <div class="text-xs uppercase tracking-wider mt-1">
-                            Pending Approvals
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
         </section>
 
+        <div class="space-y-14">
 
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16
-                    mt-12 space-y-12">
-
-
-            <!-- ======================================= -->
-            <!-- COORDINATOR APPROVALS -->
-            <!-- ======================================= -->
-
-            <!-- ======================================= -->
-            <!-- COORDINATOR APPROVALS -->
-            <!-- ======================================= -->
-
-            <section id="approvals"
-                     class="bg-white rounded-xl border border-gray-100
-                            shadow-card overflow-hidden reveal">
-
-                <div class="p-6 md:p-8 border-b border-gray-100">
-
-                    <span class="text-brand-red text-xs font-bold
-                                uppercase tracking-widest">
-                        Access Control
-                    </span>
-
-                    <div class="flex flex-col sm:flex-row
-                                sm:justify-between sm:items-center
-                                gap-4 mt-2">
-
-                        <div>
-                            <h2 class="text-2xl md:text-3xl
-                                    font-display font-bold
-                                    uppercase text-brand-navy">
-                                Coordinator Approvals
-                            </h2>
-
-                            <p class="text-sm text-gray-500 mt-2">
-                                Review coordinator registration requests.
-                                Approve verified accounts or reject applications.
-                                Volunteers do not require approval.
-                            </p>
-                        </div>
-
-                        <span class="px-4 py-2 rounded bg-yellow-100
-                                    text-yellow-800 text-sm font-semibold">
-                            Pending: {{ pending_coordinators|length }}
-                        </span>
-
+            <!-- DIRECTORY PIPELINE (CHEVRON OVERVIEW) -->
+            <section class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 -mt-4">
+                <div class="bento-surface p-6 md:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <h2 class="text-lg font-display font-bold uppercase text-[#111111] tracking-wide">Account Directory Pipeline</h2>
+                        <span class="text-xs text-gray-500 font-medium">Role &amp; Access Breakdown</span>
                     </div>
-
-                </div>
-
-
-                <div class="p-6 md:p-8">
-
-                    {% if pending_coordinators %}
-
-                        <div class="space-y-4">
-
-                            {% for coordinator in pending_coordinators %}
-
-                                <div class="border border-gray-200
-                                            rounded-lg p-5
-                                            flex flex-col md:flex-row
-                                            justify-between items-start
-                                            md:items-center gap-5 reveal delay-{{ ((loop.index0 % 3) + 1) * 100 }}">
-
-                                    <!-- COORDINATOR DETAILS -->
-
-                                    <div class="min-w-0">
-
-                                        <h3 class="font-bold text-brand-navy">
-                                            {{ coordinator.first_name or '' }}
-                                            {{ coordinator.last_name or '' }}
-                                        </h3>
-
-                                        <p class="text-sm text-gray-500 mt-1 break-words">
-                                            {{ coordinator.email }}
-                                        </p>
-
-                                        <p class="text-xs text-gray-500 mt-2">
-                                            Phone:
-                                            {{ coordinator.phone or 'Not provided' }}
-                                        </p>
-
-                                        <p class="text-xs text-gray-500 mt-1">
-                                            District:
-                                            {{ coordinator.district or 'Not provided' }}
-                                        </p>
-
-                                        <p class="text-xs text-gray-500 mt-1">
-                                            Place:
-                                            {{ coordinator.place or 'Not provided' }}
-                                        </p>
-
-                                        <p class="text-xs text-gray-500 mt-1">
-                                            Organization:
-                                            {{ coordinator.organization or 'Not provided' }}
-                                        </p>
-
-                                        <p class="text-xs text-gray-500 mt-1">
-                                            Region:
-                                            {{ coordinator.region or 'Not provided' }}
-                                        </p>
-
-                                        <span class="inline-block mt-3
-                                                    px-3 py-1 rounded
-                                                    bg-yellow-100
-                                                    text-yellow-800
-                                                    text-xs font-semibold">
-                                            Awaiting Approval
-                                        </span>
-
-                                    </div>
-
-
-                                    <!-- APPROVE AND REJECT ACTIONS -->
-
-                                    <div class="flex flex-wrap gap-2 shrink-0">
-
-                                        <!-- APPROVE -->
-                                        <form
-                                            method="POST"
-                                            action="/admin/users/{{ coordinator.id }}/approve"
-                                            onsubmit="return confirm('Approve this coordinator account?');"
-                                        >
-                                            <button
-                                                type="submit"
-                                                class="bg-green-700 hover:bg-green-800
-                                                    text-white px-5 py-3 rounded
-                                                    text-sm font-semibold transition
-                                                    whitespace-nowrap"
-                                            >
-                                                ✓ Approve
-                                            </button>
-                                        </form>
-
-
-                                        <!-- REJECT -->
-                                        <form
-                                            method="POST"
-                                            action="/admin/users/{{ coordinator.id }}/reject"
-                                            onsubmit="return confirm('Are you sure you want to reject this coordinator request? The account will be permanently deleted.');"
-                                        >
-                                            <button
-                                                type="submit"
-                                                class="bg-red-600 hover:bg-red-700
-                                                    text-white px-5 py-3 rounded
-                                                    text-sm font-semibold transition
-                                                    whitespace-nowrap"
-                                            >
-                                                ✕ Reject
-                                            </button>
-                                        </form>
-
-                                    </div>
-
-                                </div>
-
-                            {% endfor %}
-
+                    <div class="chevron-bar">
+                        <div class="text-center">
+                            <div class="chevron-step bg-[#111111] text-white py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">1. Total Accounts</div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">{{ total_users }} Registered Users</p>
                         </div>
-
-                    {% else %}
-
-                        <div class="bg-green-50 border border-green-200
-                                    rounded-lg p-6">
-
-                            <p class="text-green-800 font-semibold">
-                                No pending coordinator approvals.
-                            </p>
-
-                            <p class="text-green-700 text-sm mt-1">
-                                All currently registered coordinators
-                                have been reviewed.
-                            </p>
-
+                        <div class="text-center">
+                            <div class="chevron-step bg-[#fdf5f5] border border-red-100 text-[#111111] py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">2. Volunteers</div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">{{ total_volunteers }} Active Pool</p>
                         </div>
-
-                    {% endif %}
-
+                        <div class="text-center">
+                            <div class="chevron-step bg-gray-100 text-[#111111] py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">3. Coordinators</div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">{{ total_coordinators }} District Leads</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="chevron-step bg-brand-red text-white py-3 px-4 font-display font-bold uppercase text-sm tracking-wider">4. Pending Queue</div>
+                            <p class="text-[11px] text-gray-600 mt-2 font-medium">{{ pending_coordinators|length }} Awaiting Review</p>
+                        </div>
+                    </div>
                 </div>
-
             </section>
 
+            <!-- COORDINATOR APPROVALS -->
+            <section id="approvals" class="bg-brand-blush py-12 border-y border-red-100">
+                <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                    <div class="bento-surface overflow-hidden">
+                        <div class="p-6 md:p-8 border-b border-gray-100 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+                            <div>
+                                <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1">Access Control</span>
+                                <h2 class="text-3xl md:text-4xl font-display font-bold uppercase text-[#111111]">Coordinator Approvals</h2>
+                                <p class="text-sm text-gray-600 mt-1.5">
+                                    Review coordinator registration requests. Approve verified accounts or reject applications.
+                                </p>
+                            </div>
 
-            <!-- ======================================= -->
+                            <span class="self-start sm:self-auto px-4 py-2 rounded-full bg-[#fdf5f5] border border-red-100 text-[#111111] text-xs font-bold uppercase tracking-wider">
+                                Pending: <span class="text-brand-red">{{ pending_coordinators|length }}</span>
+                            </span>
+                        </div>
+
+                        {% if pending_coordinators %}
+                            <div class="divide-y divide-gray-100">
+                                {% for coordinator in pending_coordinators %}
+                                    <div class="p-6 md:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-5 hover:bg-[#fdf5f5]/40 transition">
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-2.5 flex-wrap">
+                                                <h3 class="font-display font-bold text-xl uppercase text-[#111111]">
+                                                    {{ coordinator.first_name or '' }} {{ coordinator.last_name or '' }}
+                                                </h3>
+                                                <span class="px-3 py-0.5 rounded-full bg-[#fdf5f5] border border-red-200 text-brand-red text-[11px] font-bold uppercase">
+                                                    Awaiting Approval
+                                                </span>
+                                            </div>
+                                            <p class="text-sm text-gray-600 mt-1 break-words">{{ coordinator.email }}</p>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-1 text-xs text-gray-600 mt-3">
+                                                <span><strong class="text-[#111111]">Phone:</strong> {{ coordinator.phone or 'Not provided' }}</span>
+                                                <span><strong class="text-[#111111]">District:</strong> {{ coordinator.district or 'Not provided' }}</span>
+                                                <span><strong class="text-[#111111]">Place:</strong> {{ coordinator.place or 'Not provided' }}</span>
+                                                <span><strong class="text-[#111111]">Organization:</strong> {{ coordinator.organization or 'Not provided' }}</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                                            <form method="POST" action="/admin/users/{{ coordinator.id }}/approve" onsubmit="return confirm('Approve this coordinator account?');">
+                                                <button type="submit" class="bg-[#111111] hover:bg-green-700 text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition whitespace-nowrap">
+                                                    Approve
+                                                </button>
+                                            </form>
+                                            <form method="POST" action="/admin/users/{{ coordinator.id }}/reject" onsubmit="return confirm('Are you sure you want to reject this coordinator request? The account will be permanently deleted.');">
+                                                <button type="submit" class="border border-red-300 bg-[#fdf5f5] hover:bg-brand-red hover:text-white text-brand-red px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition whitespace-nowrap">
+                                                    Reject
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="p-8 text-center">
+                                <p class="text-[#111111] font-display font-bold uppercase text-lg">No pending coordinator approvals</p>
+                                <p class="text-gray-600 text-sm mt-1">All currently registered coordinators have been reviewed.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+
             <!-- USER MANAGEMENT -->
-            <!-- ======================================= -->
+            <section id="user-management" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="bento-surface overflow-hidden">
+                    <div class="p-6 md:p-8 border-b border-gray-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1">Account Administration</span>
+                            <h2 id="user-mgmt-heading" class="text-2xl md:text-3xl font-display font-bold uppercase text-[#111111]">User Management</h2>
+                            <p class="text-sm text-gray-600 mt-1">Search registered accounts and inspect roles and approval status.</p>
+                        </div>
 
-            <section id="user-management"
-                     class="bg-white rounded-xl border border-gray-100
-                            shadow-card overflow-hidden reveal">
-
-                <div class="p-6 md:p-8 border-b border-gray-100">
-
-                    <span class="text-brand-red text-xs font-bold
-                                 uppercase tracking-widest">
-                        Account Administration
-                    </span>
-
-                    <h2 class="text-2xl md:text-3xl font-display
-                               font-bold uppercase text-brand-navy mt-2">
-                        User Management
-                    </h2>
-
-                    <p class="text-sm text-gray-500 mt-2">
-                        Search registered users and inspect their
-                        roles and account status.
-                    </p>
-
-                    <div class="mt-5">
-
-                        <label for="userSearch"
-                               class="block text-xs font-bold uppercase
-                                      tracking-wider text-brand-navy mb-2">
-                            Search Accounts
-                        </label>
-
-                        <input
-                            id="userSearch"
-                            type="search"
-                            placeholder="Search by name, email, or role..."
-                            class="w-full sm:max-w-md px-4 py-3
-                                   bg-gray-50 border border-gray-200
-                                   rounded text-sm
-                                   focus:outline-none
-                                   focus:border-brand-navy">
-
+                        <div class="w-full sm:w-80">
+                            <label for="userSearch" class="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">Search Accounts</label>
+                            <input id="userSearch" type="search" placeholder="Search by name, email, or role..." class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-full text-sm text-[#111111] focus:outline-none focus:border-[#111111]">
+                            <p id="searchResult" class="text-xs text-gray-500 mt-2" aria-live="polite"></p>
+                        </div>
                     </div>
 
-                    <p id="searchResult"
-                       class="text-xs text-gray-500 mt-3"
-                       aria-live="polite"></p>
-
-                </div>
-
-
-                <div class="overflow-x-auto">
-
-                    <table class="w-full text-sm text-left">
-
-                        <thead class="bg-gray-50 border-b border-gray-100">
-
-                            <tr>
-                                <th class="px-6 py-4 text-xs
-                                           font-bold uppercase
-                                           tracking-wider text-brand-navy">
-                                    Account
-                                </th>
-
-                                <th class="px-6 py-4 text-xs
-                                           font-bold uppercase
-                                           tracking-wider text-brand-navy">
-                                    Role
-                                </th>
-
-                                <th class="px-6 py-4 text-xs
-                                           font-bold uppercase
-                                           tracking-wider text-brand-navy
-                                           hidden md:table-cell">
-                                    Skills
-                                </th>
-
-                                <th class="px-6 py-4 text-xs
-                                           font-bold uppercase
-                                           tracking-wider text-brand-navy">
-                                    Status
-                                </th>
-
-                                <th class="px-6 py-4 text-xs
-                                           font-bold uppercase
-                                           tracking-wider text-brand-navy">
-                                    Action
-                                </th>
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="accountsTable"
-                               class="divide-y divide-gray-100">
-
-                            {% for account in accounts %}
-
-                                <tr class="user-row hover:bg-gray-50"
-                                    data-search="{{ ((account.first_name or '') ~ ' ' ~ (account.last_name or '') ~ ' ' ~ account.email ~ ' ' ~ account.role)|lower }}">
-
-                                    <!-- NAME AND EMAIL -->
-
-                                    <td class="px-6 py-4">
-
-                                        <div class="flex items-center gap-3">
-
-                                            <div class="w-10 h-10 shrink-0 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold overflow-hidden">
-                                                {% if account.profile_image %}
-                                                    <img src="{{ account.profile_image }}" alt="{{ account.first_name }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
-                                                {% else %}
-                                                    <span>{{ ((account.first_name or '')[:1] ~ (account.last_name or '')[:1])|upper or 'U' }}</span>
-                                                {% endif %}
-                                            </div>
-
-                                            <div class="min-w-0">
-
-                                                <p class="font-semibold
-                                                          text-brand-navy">
-                                                    {{ account.first_name or '' }}
-                                                    {{ account.last_name or '' }}
-                                                </p>
-
-                                                <p class="text-xs text-gray-500
-                                                          break-words">
-                                                    {{ account.email }}
-                                                </p>
-
-                                                <p class="text-xs text-gray-400 mt-1">
-                                                    ID: {{ account.id }}
-                                                </p>
-
-                                            </div>
-
-                                        </div>
-
-                                    </td>
-
-
-                                    <!-- ROLE -->
-
-                                    <td class="px-6 py-4">
-
-                                        {% if account.role == 'admin' %}
-
-                                            <span class="px-2.5 py-1 rounded
-                                                         bg-red-100 text-red-800
-                                                         text-xs font-bold uppercase">
-                                                Admin
-                                            </span>
-
-                                        {% elif account.role == 'coordinator' %}
-
-                                            <span class="px-2.5 py-1 rounded
-                                                         bg-yellow-100
-                                                         text-yellow-800
-                                                         text-xs font-bold uppercase">
-                                                Coordinator
-                                            </span>
-
-                                        {% else %}
-
-                                            <span class="px-2.5 py-1 rounded
-                                                         bg-blue-100 text-blue-800
-                                                         text-xs font-bold uppercase">
-                                                Volunteer
-                                            </span>
-
-                                        {% endif %}
-
-                                    </td>
-
-
-                                    <!-- SKILLS -->
-
-                                    <td class="px-6 py-4 hidden md:table-cell">
-
-                                        {% if account.role == 'volunteer' %}
-
-                                            <div class="flex flex-wrap gap-1">
-
-                                                {% if account.skill1 %}
-                                                    <span class="bg-gray-100
-                                                                 px-2 py-1 rounded
-                                                                 text-xs">
-                                                        {{ account.skill1 }}
-                                                    </span>
-                                                {% endif %}
-
-                                                {% if account.skill2 %}
-                                                    <span class="bg-gray-100
-                                                                 px-2 py-1 rounded
-                                                                 text-xs">
-                                                        {{ account.skill2 }}
-                                                    </span>
-                                                {% endif %}
-
-                                                {% if account.skill3 %}
-                                                    <span class="bg-gray-100
-                                                                 px-2 py-1 rounded
-                                                                 text-xs">
-                                                        {{ account.skill3 }}
-                                                    </span>
-                                                {% endif %}
-
-                                                {% if not account.skill1
-                                                      and not account.skill2
-                                                      and not account.skill3 %}
-                                                    <span class="text-gray-400">
-                                                        Not provided
-                                                    </span>
-                                                {% endif %}
-
-                                            </div>
-
-                                        {% else %}
-
-                                            <span class="text-gray-400">—</span>
-
-                                        {% endif %}
-
-                                    </td>
-
-
-                                    <!-- ACCOUNT STATUS -->
-
-                                    <td class="px-6 py-4">
-
-                                        {% if account.role == 'volunteer' %}
-
-                                            <span class="text-green-700
-                                                         text-xs font-semibold">
-                                                Active
-                                            </span>
-
-                                        {% elif account.is_approved %}
-
-                                            <span class="text-green-700
-                                                         text-xs font-semibold">
-                                                Approved
-                                            </span>
-
-                                        {% else %}
-
-                                            <span class="text-yellow-700
-                                                         text-xs font-semibold">
-                                                Pending
-                                            </span>
-
-                                        {% endif %}
-
-                                    </td>
-
-
-                                    <!-- ACCOUNT ACTION -->
-
-                                    <td class="px-6 py-4">
-
-                                        <div class="flex items-center gap-2">
-                                            {% if account.role == 'coordinator' and not account.is_approved %}
-                                                <form method="POST" action="/admin/users/{{ account.id }}/approve" onsubmit="return confirm('Approve coordinator {{ account.first_name or account.username }}?');">
-                                                    <button type="submit" class="bg-green-700 hover:bg-green-800 text-white px-2.5 py-1.5 rounded text-xs font-semibold whitespace-nowrap">
-                                                        ✓ Approve
-                                                    </button>
-                                                </form>
-                                            {% endif %}
-
-                                            {% if account.id != user.id %}
-                                                <form method="POST" action="/admin/users/{{ account.id }}/delete" onsubmit="return confirm('Permanently delete account for {{ account.first_name or account.username }} ({{ account.email }})?');">
-                                                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition" title="Delete Account">
-                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                                        Delete
-                                                    </button>
-                                                </form>
-                                            {% else %}
-                                                <span class="text-xs text-gray-400 italic">You</span>
-                                            {% endif %}
-                                        </div>
-
-                                    </td>
-
-                                </tr>
-
-                            {% else %}
-
+                    <div tabindex="0" role="region" aria-labelledby="user-mgmt-heading" class="table-wrapper">
+                        <table class="w-full text-sm text-left">
+                            <caption class="visually-hidden">Registered platform accounts, roles, skills, approval status, and administrative actions</caption>
+                            <thead class="bg-[#fdf5f5] border-b border-gray-200">
                                 <tr>
-                                    <td colspan="5"
-                                        class="px-6 py-10 text-center
-                                               text-gray-500">
-                                        No registered accounts found.
-                                    </td>
+                                    <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111]">Account</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111]">Role</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111] hidden md:table-cell">Skills</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111]">Status</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#111111]">Action</th>
                                 </tr>
+                            </thead>
+                            <tbody id="accountsTable" class="divide-y divide-gray-100">
+                                {% for account in accounts %}
+                                    <tr class="user-row hover:bg-[#fdf5f5]/50 transition"
+                                        data-search="{{ ((account.first_name or '') ~ ' ' ~ (account.last_name or '') ~ ' ' ~ account.email ~ ' ' ~ account.role)|lower }}">
+                                        <th scope="row" class="px-6 py-4 font-normal text-left">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 shrink-0 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs overflow-hidden">
+                                                    {% if account.profile_image %}
+                                                        <img src="{{ account.profile_image }}" alt="{{ account.first_name or 'Account' }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
+                                                    {% else %}
+                                                        <span>{{ ((account.first_name or '')[:1] ~ (account.last_name or '')[:1])|upper or 'U' }}</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <p class="font-semibold text-[#111111]">{{ account.first_name or '' }} {{ account.last_name or '' }}</p>
+                                                    <p class="text-xs text-gray-500 break-words">{{ account.email }}</p>
+                                                    <p class="text-[11px] text-gray-400 font-mono mt-0.5">ID: {{ account.id }}</p>
+                                                </div>
+                                            </div>
+                                        </th>
 
-                            {% endfor %}
+                                        <td class="px-6 py-4">
+                                            {% if account.role == 'admin' %}
+                                                <span class="px-3 py-1 rounded-full bg-brand-red text-white text-[11px] font-bold uppercase">Admin</span>
+                                            {% elif account.role == 'coordinator' %}
+                                                <span class="px-3 py-1 rounded-full bg-[#111111] text-white text-[11px] font-bold uppercase">Coordinator</span>
+                                            {% else %}
+                                                <span class="px-3 py-1 rounded-full bg-gray-100 border border-gray-300 text-[#111111] text-[11px] font-bold uppercase">Volunteer</span>
+                                            {% endif %}
+                                        </td>
 
-                        </tbody>
+                                        <td class="px-6 py-4 hidden md:table-cell">
+                                            {% if account.role == 'volunteer' %}
+                                                <div class="flex flex-wrap gap-1.5">
+                                                    {% if account.skill1 %}<span class="bg-[#fdf5f5] border border-red-100 px-2.5 py-0.5 rounded-full text-xs font-medium text-[#111111]">{{ account.skill1 }}</span>{% endif %}
+                                                    {% if account.skill2 %}<span class="bg-gray-100 px-2.5 py-0.5 rounded-full text-xs font-medium text-[#111111]">{{ account.skill2 }}</span>{% endif %}
+                                                    {% if account.skill3 %}<span class="bg-gray-100 px-2.5 py-0.5 rounded-full text-xs font-medium text-[#111111]">{{ account.skill3 }}</span>{% endif %}
+                                                    {% if not account.skill1 and not account.skill2 and not account.skill3 %}
+                                                        <span class="text-gray-400 text-xs">Not provided</span>
+                                                    {% endif %}
+                                                </div>
+                                            {% else %}
+                                                <span class="text-gray-400">—</span>
+                                            {% endif %}
+                                        </td>
 
-                    </table>
+                                        <td class="px-6 py-4">
+                                            {% if account.role == 'volunteer' %}
+                                                <span class="text-[#111111] text-xs font-bold uppercase">Active</span>
+                                            {% elif account.is_approved %}
+                                                <span class="text-[#111111] text-xs font-bold uppercase">Approved</span>
+                                            {% else %}
+                                                <span class="text-brand-red text-xs font-bold uppercase">Pending</span>
+                                            {% endif %}
+                                        </td>
 
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-2">
+                                                {% if account.role == 'coordinator' and not account.is_approved %}
+                                                    <form method="POST" action="/admin/users/{{ account.id }}/approve" onsubmit="return confirm('Approve coordinator {{ account.first_name or account.username }}?');">
+                                                        <button type="submit" class="bg-[#111111] hover:bg-green-700 text-white px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">Approve</button>
+                                                    </form>
+                                                {% endif %}
+                                                {% if account.id != user.id %}
+                                                    <form method="POST" action="/admin/users/{{ account.id }}/delete" onsubmit="return confirm('Permanently delete account for {{ account.first_name or account.username }} ({{ account.email }})?');">
+                                                        <button type="submit" class="border border-red-200 bg-[#fdf5f5] hover:bg-brand-red hover:text-white text-brand-red px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 transition" title="Delete Account">
+                                                            <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                                            Delete
+                                                        </button>
+                                                    </form>
+                                                {% else %}
+                                                    <span class="text-xs text-gray-500 italic">You</span>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="5" class="px-6 py-10 text-center text-gray-500">No registered accounts found.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-
             </section>
 
-
-            <!-- ======================================= -->
-            <!-- SYSTEM STATUS -->
-            <!-- ======================================= -->
-
-            <section id="system-status"
-                     class="bg-white rounded-xl border border-gray-100
-                            shadow-card p-6 md:p-8 reveal">
-
-                <span class="text-brand-red text-xs font-bold
-                             uppercase tracking-widest">
-                    Technical Overview
-                </span>
-
-                <h2 class="text-2xl md:text-3xl font-display
-                           font-bold uppercase text-brand-navy mt-2 mb-6">
-                    System Integration Status
-                </h2>
-
-                <p class="text-sm text-gray-500 mb-6">
-                    These labels identify the project components.
-                    They do not represent live health checks.
-                </p>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2
-                            lg:grid-cols-4 gap-5">
-
-                    <div class="border rounded-lg p-5">
-                        <h3 class="font-semibold text-brand-navy">
-                            FastAPI Backend
-                        </h3>
-                        <p class="text-xs text-gray-500 mt-2">
-                            API and route handling
-                        </p>
-                        <span class="inline-block mt-4 rounded
-                                     bg-blue-100 text-blue-800
-                                     px-3 py-1 text-xs font-semibold">
-                            Configured
-                        </span>
+            <!-- SYSTEM STATUS (BENTO 2-COLUMN ICON GRID) -->
+            <section id="system-status" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="bento-surface p-6 md:p-8">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="text-brand-red text-xs font-bold uppercase tracking-[0.2em] block mb-1">Technical Overview</span>
+                        <h2 class="text-2xl md:text-3xl font-display font-bold uppercase text-[#111111]">System Integration Architecture</h2>
+                        <p class="text-sm text-gray-600 mt-1.5">Core modules powering authentication, disaster classification, and response retrieval.</p>
                     </div>
 
-                    <div class="border rounded-lg p-5">
-                        <h3 class="font-semibold text-brand-navy">
-                            PostgreSQL
-                        </h3>
-                        <p class="text-xs text-gray-500 mt-2">
-                            Account and profile storage
-                        </p>
-                        <span class="inline-block mt-4 rounded
-                                     bg-blue-100 text-blue-800
-                                     px-3 py-1 text-xs font-semibold">
-                            Configured
-                        </span>
-                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bento-tile p-5 flex items-start gap-4 hover:border-gray-300 transition bg-white">
+                            <span class="w-11 h-11 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </span>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-bold text-[#111111] uppercase text-sm">FastAPI Backend</h3>
+                                    <span class="rounded-full bg-[#111111] text-white px-3 py-0.5 text-[10px] font-bold uppercase">Configured</span>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Role-based route handlers, JWT cookie sessions, and Jinja server-side templates.</p>
+                            </div>
+                        </div>
 
-                    <div class="border rounded-lg p-5">
-                        <h3 class="font-semibold text-brand-navy">
-                            ML Volunteer Matching
-                        </h3>
-                        <p class="text-xs text-gray-500 mt-2">
-                            Matching service integration
-                        </p>
-                        <span class="inline-block mt-4 rounded
-                                     bg-gray-100 text-gray-700
-                                     px-3 py-1 text-xs font-semibold">
-                            Check Backend
-                        </span>
-                    </div>
+                        <div class="bento-tile p-5 flex items-start gap-4 hover:border-gray-300 transition bg-white">
+                            <span class="w-11 h-11 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                            </span>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-bold text-[#111111] uppercase text-sm">PostgreSQL Database</h3>
+                                    <span class="rounded-full bg-[#111111] text-white px-3 py-0.5 text-[10px] font-bold uppercase">Configured</span>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Persistent storage for users, incidents, deployment tasks, assignments, and field logs.</p>
+                            </div>
+                        </div>
 
-                    <div class="border rounded-lg p-5">
-                        <h3 class="font-semibold text-brand-navy">
-                            RAG Assistant
-                        </h3>
-                        <p class="text-xs text-gray-500 mt-2">
-                            Disaster guideline retrieval
-                        </p>
-                        <span class="inline-block mt-4 rounded
-                                     bg-gray-100 text-gray-700
-                                     px-3 py-1 text-xs font-semibold">
-                            Check Backend
-                        </span>
-                    </div>
+                        <div class="bento-tile p-5 flex items-start gap-4 hover:border-gray-300 transition bg-white">
+                            <span class="w-11 h-11 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </span>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-bold text-[#111111] uppercase text-sm">ML Volunteer Matching</h3>
+                                    <span class="rounded-full bg-[#fdf5f5] border border-red-200 text-brand-red px-3 py-0.5 text-[10px] font-bold uppercase">Active Model</span>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">HistGradientBoosting candidate ranking paired with manual coordinator assignment.</p>
+                            </div>
+                        </div>
 
+                        <div class="bento-tile p-5 flex items-start gap-4 hover:border-gray-300 transition bg-white">
+                            <span class="w-11 h-11 rounded-full bg-brand-red text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                            </span>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-bold text-[#111111] uppercase text-sm">RAG Guideline Assistant</h3>
+                                    <span class="rounded-full bg-[#fdf5f5] border border-red-200 text-brand-red px-3 py-0.5 text-[10px] font-bold uppercase">ChromaDB + Ollama</span>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Grounded Q&amp;A over indexed Kerala disaster management protocols and SOP PDFs.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
             </section>
-
 
             <!-- ADMIN PROFILE -->
-
-            <section class="bg-white rounded border border-gray-100 shadow-card p-6 md:p-8">
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-xl overflow-hidden border-2 border-brand-navy shadow-sm shrink-0">
-                            {% if user.profile_image %}
-                                <img src="{{ user.profile_image }}" alt="{{ user.first_name }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
-                            {% else %}
-                                <span>{{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'A' }}</span>
-                            {% endif %}
+            <section class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="bento-surface p-6 md:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-200">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-[#111111] text-white flex items-center justify-center font-bold text-xl overflow-hidden border border-gray-200 shrink-0">
+                                {% if user.profile_image %}
+                                    <img src="{{ user.profile_image }}" alt="{{ user.first_name or 'Administrator' }}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/assets/uploads/avatars/user_1.jpg';">
+                                {% else %}
+                                    <span>{{ (((user.first_name or '')[:1]) ~ ((user.last_name or '')[:1]))|upper or 'A' }}</span>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">System Administrator</span>
+                                <h2 class="text-2xl font-display font-bold uppercase text-[#111111]">Administrator Profile</h2>
+                            </div>
                         </div>
-                        <div>
-                            <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-1">
-                                System Administrator
-                            </span>
-                            <h2 class="text-2xl font-display font-bold uppercase text-brand-navy">
-                                Administrator Profile
-                            </h2>
+
+                        <form action="/profile/upload-photo" method="post" enctype="multipart/form-data" class="flex items-center gap-2">
+                            <label class="cursor-pointer text-xs font-bold text-[#111111] hover:text-brand-red underline underline-offset-4">
+                                <span>Upload / Change Photo</span>
+                                <input type="file" name="file" accept="image/*" class="hidden" onchange="this.form.submit()">
+                            </label>
+                            <noscript><button type="submit" class="text-xs bg-gray-200 px-2 py-0.5 rounded">Save</button></noscript>
+                        </form>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="border border-gray-200 rounded-xl bg-[#fdf5f5]/60 p-4">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Account ID</p>
+                            <p class="font-semibold text-[#111111] font-mono">{{ user.id }}</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl bg-[#fdf5f5]/60 p-4">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Name</p>
+                            <p class="font-semibold text-[#111111]">{{ user.first_name or '' }} {{ user.last_name or '' }}</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl bg-[#fdf5f5]/60 p-4">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Email</p>
+                            <p class="font-semibold text-[#111111] break-words">{{ user.email }}</p>
                         </div>
                     </div>
-
-                    <form action="/profile/upload-photo" method="post" enctype="multipart/form-data" class="flex items-center gap-2">
-                        <label class="cursor-pointer text-xs font-semibold text-brand-navy hover:text-brand-red underline">
-                            <span>Upload / Change Photo</span>
-                            <input type="file" name="file" accept="image/*" class="hidden" onchange="this.form.submit()">
-                        </label>
-                        <noscript><button type="submit" class="text-xs bg-gray-200 px-2 py-0.5 rounded">Save</button></noscript>
-                    </form>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-
-                    <div class="border rounded-lg bg-gray-50 p-5">
-                        <p class="text-xs uppercase text-gray-500 mb-2">
-                            Account ID
-                        </p>
-                        <p class="font-semibold">{{ user.id }}</p>
-                    </div>
-
-                    <div class="border rounded-lg bg-gray-50 p-5">
-                        <p class="text-xs uppercase text-gray-500 mb-2">
-                            Name
-                        </p>
-                        <p class="font-semibold">
-                            {{ user.first_name or '' }}
-                            {{ user.last_name or '' }}
-                        </p>
-                    </div>
-
-                    <div class="border rounded-lg bg-gray-50 p-5">
-                        <p class="text-xs uppercase text-gray-500 mb-2">
-                            Email
-                        </p>
-                        <p class="font-semibold break-words">
-                            {{ user.email }}
-                        </p>
-                    </div>
-
-                </div>
-
             </section>
-
         </div>
-
     </main>
 
-
-    <!-- ============================================= -->
     <!-- FOOTER -->
-    <!-- ============================================= -->
-
-    <footer class="bg-brand-navy text-gray-300 py-10 mt-auto reveal">
-
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-16">
-
-            <a href="/" aria-label="CDVH Home" class="inline-block group">
-                <span class="font-display font-bold text-2xl text-white group-hover:text-brand-red transition">
-                    CDVH<span class="text-brand-red">.</span>
-                </span>
-            </a>
-
-            <p class="text-gray-400 text-sm mt-3">
-                Community Disaster Volunteer Hub.
-                AI-assisted disaster response coordination across Kerala.
-            </p>
-
-            <div class="flex flex-wrap gap-6 mt-6 text-sm">
-
-                <a href="/" class="hover:text-white">
-                    Home
+    <footer class="bg-[#111111] text-gray-300 py-12 mt-auto border-t border-gray-800">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <a href="/" aria-label="CDVH Home" class="inline-block group">
+                    <span class="font-display font-bold text-2xl text-white group-hover:text-brand-red transition">CDVH<span class="text-brand-red">.</span></span>
                 </a>
-
-                <a href="/docs" class="hover:text-white">
-                    API Documentation
-                </a>
-
-                <a href="#approvals" class="hover:text-white">
-                    Coordinator Approvals
-                </a>
-
-                <a href="#user-management" class="hover:text-white">
-                    User Management
-                </a>
-
+                <p class="text-gray-400 text-xs mt-3 leading-relaxed">Community Disaster Volunteer Hub. Integrated disaster response coordination across Kerala.</p>
             </div>
-
-            <p class="text-xs text-gray-500 mt-8">
-                &copy; 2026 Community Disaster Volunteer Hub.
-                All rights reserved.
-            </p>
-
+            <div>
+                <h4 class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Quick Links</h4>
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-400">
+                    <a href="/" class="hover:text-white transition">Home</a>
+                    <a href="/docs" class="hover:text-white transition">API Documentation</a>
+                    <a href="#approvals" class="hover:text-white transition">Coordinator Approvals</a>
+                    <a href="#user-management" class="hover:text-white transition">User Management</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Emergency Contact</h4>
+                <p class="text-xs text-gray-400">112 · National Disaster Helpline · Kerala, India</p>
+            </div>
         </div>
-
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mt-8 pt-6 border-t border-white/10 text-xs text-gray-500 text-center">
+            &copy; 2026 Community Disaster Volunteer Hub. All rights reserved.
+        </div>
     </footer>
 
+    <!-- FLOATING CHATBOT -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="chatWindow" class="bg-white w-[calc(100vw-2rem)] sm:w-[450px] h-[500px] rounded-2xl shadow-2xl border border-gray-200 mb-4 {% if not chat_open %}hidden{% else %}flex{% endif %} flex-col overflow-hidden">
+            <div class="bg-[#111111] p-4 flex justify-between items-center text-white border-b-2 border-brand-red">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center font-bold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm">CDVH Disaster Assistant</h4>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest font-mono">Official Guidelines AI</p>
+                    </div>
+                </div>
+                <button id="chatCloseButton" type="button" class="text-gray-300 hover:text-white transition" aria-label="Close chat">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3">
+                <div class="bg-white p-3 rounded-xl border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-xs">
+                    Hello Administrator{% if user and user.first_name %} {{ user.first_name }}{% endif %}! I am your CDVH AI Assistant. Ask about disaster safety guidelines, relief camps, evacuation protocols, or administrative SOPs.
+                </div>
+            </div>
+            <form id="chatForm" method="POST" action="/chat#chatWindow" class="p-3 bg-white border-t border-gray-200 flex gap-2">
+                <label for="chatInput" class="visually-hidden">Ask a question</label>
+                <input type="text" name="question" id="chatInput" placeholder="Ask about guidelines..." required autocomplete="off" class="flex-1 px-3 py-2 bg-gray-100 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-[#111111]">
+                <button type="submit" aria-label="Send message" class="bg-brand-red hover:bg-[#111111] text-white px-3.5 py-2 rounded-xl transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </button>
+            </form>
+        </div>
 
-    <!-- ============================================= -->
-    <!-- JAVASCRIPT -->
-    <!-- ============================================= -->
+        <button id="chatToggleButton" type="button" class="w-12 h-12 bg-[#111111] hover:bg-brand-red text-white rounded-full flex items-center justify-center shadow-xl transition border-2 border-white" aria-label="Open chat">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        </button>
+    </div>
 
     <script src="/assets/js/animations.js"></script>
-
     <script>
-        // -----------------------------------------
-        // SEARCH USER ACCOUNTS
-        // -----------------------------------------
-
         const userSearch = document.getElementById("userSearch");
         const userRows = document.querySelectorAll(".user-row");
         const searchResult = document.getElementById("searchResult");
@@ -1064,91 +604,17 @@
             userRows.forEach(row => {
                 const searchableText = row.dataset.search || "";
                 const matches = searchableText.includes(query);
-
                 row.hidden = !matches;
-
-                if (matches) {
-                    visibleCount++;
-                }
+                if (matches) visibleCount++;
             });
 
-            searchResult.textContent =
-                `${visibleCount} account(s) displayed.`;
+            searchResult.textContent = `${visibleCount} account(s) displayed.`;
         }
 
-        userSearch.addEventListener("input", filterUsers);
-
-        filterUsers();
-
-
-        // -----------------------------------------
-        // LOGOUT
-        // -----------------------------------------
-
-        const logoutBtn = document.getElementById("logoutButton");
-        if (logoutBtn) {
-            logoutBtn.addEventListener("click", async (e) => {
-                e.preventDefault();
-                try {
-                    localStorage.clear();
-                    sessionStorage.clear();
-                    await fetch("/auth/logout", {
-                        method: "POST",
-                        credentials: "same-origin"
-                    });
-                } catch (error) {
-                    console.error("Logout error:", error);
-                } finally {
-                    window.location.replace("/pages/login.html");
-                }
-            });
+        if (userSearch) {
+            userSearch.addEventListener("input", filterUsers);
+            filterUsers();
         }
     </script>
-
-    <!-- ════════════════════════════════════════════
-         FLOATING CHATBOT (RAG POWERED)
-    ═════════════════════════════════════════════ -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        <div id="chatWindow" class="bg-white w-[calc(100vw-2rem)] sm:w-[450px] h-[500px] rounded-xl shadow-2xl border border-gray-200 mb-4 {% if not chat_open %}hidden{% else %}flex{% endif %} flex-col overflow-hidden animate-fade-in">
-            <div class="bg-brand-navy p-4 flex justify-between items-center text-white">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded bg-brand-red flex items-center justify-center font-bold">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-sm">CDVH Disaster Assistant</h4>
-                        <p class="text-[10px] text-gray-300 uppercase tracking-widest font-mono">Official Guidelines AI</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="chatCloseButton" type="button" class="text-gray-300 hover:text-white transition" aria-label="Close chat">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Chat Messages Container -->
-            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3">
-                <div class="bg-white p-3 rounded-lg rounded-tl-none border border-gray-200 text-sm text-gray-700 self-start max-w-[85%] shadow-sm">
-                    Hello Administrator{% if user and user.first_name %} {{ user.first_name }}{% endif %}! I am your CDVH AI Assistant. Ask about disaster safety guidelines, relief camps, evacuation protocols, or system administrative SOPs.
-                </div>
-            </div>
-
-            <!-- Chat Form (Submits via Backend POST or AJAX) -->
-            <form id="chatForm" method="POST" action="/chat#chatWindow" class="p-3 bg-white border-t border-gray-200 flex gap-2">
-                <input type="text" name="question" id="chatInput" placeholder="Ask about guidelines..." required autocomplete="off" class="flex-1 px-3 py-2 bg-gray-100 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-brand-navy">
-                <button type="submit" class="bg-brand-red hover:bg-red-700 text-white px-3 py-2 rounded transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                </button>
-            </form>
-        </div>
-
-        <!-- Toggle Button -->
-        <button id="chatToggleButton" type="button" class="w-14 h-14 bg-brand-navy hover:bg-[#152e59] text-white rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105 border-2 border-white" aria-label="Open chat">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-        </button>
-    </div>
-
-    <script src="/assets/js/animations.js"></script>
 </body>
 </html>

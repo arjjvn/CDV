@@ -4,18 +4,15 @@
    ====================================================================== */
 @import url("style.css");
 
-/* ----------------------------------------------------------------------
-   1. ROOT VARIABLES
-   ---------------------------------------------------------------------- */
 :root {
-    --navy-deep: #060e1d;
-    --navy-main: #0b1b36;
-    --navy-surface: #102344;
+    --navy-deep: #111111;
+    --navy-main: #111111;
+    --navy-surface: #1f2937;
     --red-main: #e62429;
-    --red-glow: rgba(230, 36, 41, 0.25);
-    --blue-main: #2563eb;
-    --yellow-main: #f0c040;
-    --emerald-main: #10b981;
+    --red-glow: rgba(230, 36, 41, 0.2);
+    --blue-main: #111111;
+    --yellow-main: #e62429;
+    --emerald-main: #16a34a;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 

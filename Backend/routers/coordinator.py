@@ -486,7 +486,7 @@ async def _do_task_assignment(
                 status_code=303
             )
 
-        score = float(match_score) if match_score is not None else 95.0
+        score = float(match_score) if match_score is not None else None
 
         if not existing:
             assignment = Assignment(
