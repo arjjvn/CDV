@@ -1,10 +1,5 @@
 
 import os
-
-# ==================================================
-# OFFLINE MODEL CONFIGURATION
-# ==================================================
-
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
@@ -25,11 +20,6 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from langchain_ollama import ChatOllama
-
-
-# ==================================================
-# CONFIGURATION
-# ==================================================
 
 RAG_DIR = Path(__file__).resolve().parent
 
@@ -81,9 +71,6 @@ llm_lock = threading.Lock()
 reranker_lock = threading.Lock()
 
 
-# ==================================================
-# INITIALIZE EMBEDDINGS
-# ==================================================
 
 def get_embeddings():
 
@@ -118,10 +105,6 @@ def get_embeddings():
     return _embeddings
 
 
-# ==================================================
-# INITIALIZE CHROMA
-# ==================================================
-
 def get_vector_store():
 
     global _vector_store
@@ -145,10 +128,6 @@ def get_vector_store():
 
     return _vector_store
 
-
-# ==================================================
-# INITIALIZE OLLAMA
-# ==================================================
 
 def get_llm():
 
@@ -177,9 +156,6 @@ def get_llm():
     return _llm
 
 
-# ==================================================
-# BM25 INDEX
-# ==================================================
 
 bm25 = None
 
@@ -190,9 +166,6 @@ bm25_loaded = False
 bm25_lock = threading.Lock()
 
 
-# ==================================================
-# TOKENIZATION
-# ==================================================
 
 def tokenize(text):
 
@@ -203,9 +176,6 @@ def tokenize(text):
     )
 
 
-# ==================================================
-# REFRESH BM25 INDEX
-# ==================================================
 
 def refresh_bm25_index():
 
@@ -286,9 +256,6 @@ def refresh_bm25_index():
         return len(documents)
 
 
-# ==================================================
-# ENSURE BM25 IS LOADED
-# ==================================================
 
 def ensure_bm25_loaded():
 
@@ -296,10 +263,6 @@ def ensure_bm25_loaded():
 
         refresh_bm25_index()
 
-
-# ==================================================
-# DOCUMENT IDENTIFICATION
-# ==================================================
 
 def document_key(doc):
 
@@ -319,10 +282,6 @@ def document_key(doc):
     ).hexdigest()
 
 
-# ==================================================
-# 1. DENSE RETRIEVAL
-# ==================================================
-
 def dense_search(query):
 
     store = get_vector_store()
@@ -331,11 +290,6 @@ def dense_search(query):
         query=query,
         k=DENSE_K
     )
-
-
-# ==================================================
-# 2. SPARSE RETRIEVAL - BM25
-# ==================================================
 
 def sparse_search(query):
 
@@ -364,9 +318,6 @@ def sparse_search(query):
     ]
 
 
-# ==================================================
-# 3. RECIPROCAL RANK FUSION
-# ==================================================
 
 def reciprocal_rank_fusion(
     dense_results,
@@ -422,10 +373,6 @@ def reciprocal_rank_fusion(
     return results
 
 
-# ==================================================
-# 4. CROSS-ENCODER RERANKER
-# ==================================================
-
 def load_reranker():
 
     global _reranker
@@ -467,9 +414,6 @@ def load_reranker():
     return _reranker
 
 
-# ==================================================
-# RERANK DOCUMENTS
-# ==================================================
 
 def rerank_documents(query, documents):
 
@@ -513,9 +457,6 @@ def rerank_documents(query, documents):
     return results
 
 
-# ==================================================
-# 5. COMPLETE ADVANCED RETRIEVAL
-# ==================================================
 
 def retrieve_documents(query):
 

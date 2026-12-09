@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.git/
+scratch/
+CDVH_Complete_Codebase_Reference.pdf
+cdvh_hybrid_rag_architecture.png

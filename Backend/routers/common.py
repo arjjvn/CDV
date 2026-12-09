@@ -71,13 +71,15 @@ def render_markdown_filter(text: str) -> str:
                 _close_list()
                 out.append('<ul class="list-disc ml-5 space-y-1 my-1.5">')
                 list_type = "ul"
-            out.append(f"<li>{_inline(re.sub(r'^(?:[-*]|\u2013)\s+', '', s))}</li>")
+            item_text = _inline(re.sub(r"^(?:[-*]|\u2013)\s+", "", s))
+            out.append(f"<li>{item_text}</li>")
         elif re.match(r"^\d+\.\s+", s):
             if list_type != "ol":
                 _close_list()
                 out.append('<ol class="list-decimal ml-5 space-y-1 my-1.5">')
                 list_type = "ol"
-            out.append(f"<li>{_inline(re.sub(r'^\d+\.\s+', '', s))}</li>")
+            item_text = _inline(re.sub(r"^\d+\.\s+", "", s))
+            out.append(f"<li>{item_text}</li>")
         else:
             _close_list()
             out.append(f'<p class="mb-2 leading-relaxed">{_inline(s)}</p>')

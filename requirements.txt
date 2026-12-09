@@ -1,41 +1,33 @@
 
-# FastAPI and server
 fastapi
 uvicorn[standard]
 jinja2
 python-multipart
 email-validator
-
 pwdlib[argon2]
 PyJWT
 
-# Database
 sqlalchemy
 psycopg[binary]
 python-dotenv
 
-# Core Python data / ML / DL
 numpy
 pandas
 scipy
 scikit-learn
 joblib
 
-# Existing application dependencies
 requests
 ollama
 
-# PDF and vector database
 pymupdf
 chromadb
 
-# LangChain integrations
 langchain-core
 langchain-text-splitters
 langchain-huggingface
 langchain-chroma
 langchain-ollama
 
-# Advanced RAG
 sentence-transformers
 rank-bm25
